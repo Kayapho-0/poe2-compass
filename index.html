@@ -436,6 +436,10 @@ ol.tm-list .pt{margin-left:auto; font-size:10px; color:var(--muted); flex:0 0 au
 
 p.tm-note{font-size:11px; color:var(--muted); margin-top:10px; line-height:1.6; border-top:1px dotted var(--line); padding-top:9px}
 p.tm-note b{color:var(--ink2)}
+.tm-info .tm-back{
+  margin-top:7px; appearance:none; cursor:pointer; font-family:inherit; font-size:11.5px;
+  color:var(--gold); background:none; border:0; border-bottom:1px dotted var(--gold); padding:0 0 1px;
+}
 
 /* footer */
 footer{margin-top:26px; padding-top:14px; border-top:1px solid var(--line); font-size:11.5px; color:var(--muted)}
@@ -973,7 +977,9 @@ window.POE2_KO=window.POE2_KO||{names:{},stats:{},stages:{}};
           if (label && label.length < 30) {
             ctx.font = "600 " + (kind === 2 ? 11 : 10) + "px Pretendard, system-ui, sans-serif";
             ctx.textAlign = "center"; ctx.textBaseline = "top";
-            ctx.fillStyle = on || isMark ? "rgba(247,232,196,.95)" : "rgba(182,196,220,.62)";
+            ctx.lineWidth = 3; ctx.strokeStyle = "rgba(6,9,15,.82)";
+            ctx.lineJoin = "round"; ctx.strokeText(label, px, py + r + 3);
+            ctx.fillStyle = on || isMark ? "rgba(250,236,203,.97)" : "rgba(186,200,222,.72)";
             ctx.fillText(label, px, py + r + 3);
           }
         }
@@ -998,9 +1004,11 @@ window.POE2_KO=window.POE2_KO||{names:{},stats:{},stages:{}};
         var spx = sx(sn[2]), spy = sy(sn[3]);
         ctx.beginPath(); ctx.arc(spx, spy, Math.max(8, 130 * view.s + 5), 0, Math.PI * 2);
         ctx.strokeStyle = "rgba(120,205,190,.85)"; ctx.lineWidth = 1.6; ctx.stroke();
-        ctx.fillStyle = "rgba(120,205,190,.95)";
         ctx.font = "700 10px Pretendard, system-ui, sans-serif";
         ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+        ctx.lineWidth = 3; ctx.strokeStyle = "rgba(6,9,15,.85)"; ctx.lineJoin = "round";
+        ctx.strokeText((CLASS_KO[cls] || cls) + " 시작", spx, spy - Math.max(8, 130 * view.s + 5) - 2);
+        ctx.fillStyle = "rgba(126,214,198,.98)";
         ctx.fillText((CLASS_KO[cls] || cls) + " 시작", spx, spy - Math.max(8, 130 * view.s + 5) - 2);
       }
     }
@@ -1169,7 +1177,10 @@ window.POE2_KO=window.POE2_KO||{names:{},stats:{},stages:{}};
         (koStat ? '<p class="koeff">' + esc(koStat) + '</p>' : '') +
         (ptIn > 0 ? '<p class="hint">내 경로 ' + ptIn + '번째 포인트' + (stages[stageIn] ? ' · ' + esc(stages[stageIn].stage) : '') + '</p>'
                   : '<p class="hint">내 빌드 경로에는 없는 노드입니다.</p>') +
-        '<p class="hint mono">x ' + Math.round(n.x) + ' · y ' + Math.round(n.y) + ' · id ' + n.id + '</p>';
+        '<p class="hint mono">x ' + Math.round(n.x) + ' · y ' + Math.round(n.y) + ' · id ' + n.id + '</p>' +
+        (verified ? '<button class="tm-back" type="button">‹ ' + esc(stages[Math.min(state.stage, stages.length) - 1].stage) + ' 설명으로</button>' : '');
+      var back = info.querySelector(".tm-back");
+      if (back) back.addEventListener("click", function () { showStageInfo(); });
       info.scrollIntoView({ block: "nearest", behavior: "smooth" });
       draw();
     }
