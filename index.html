@@ -25,6 +25,7 @@
   --ink:#231c12; --ink2:#584c3b; --muted:#77684e;
   --gold:#8a6a18; --gold2:#b28c2a; --gold-soft:rgba(138,106,24,.14);
   --crimson:#8d2523; --crimson-soft:rgba(141,37,35,.09);
+  --teal:#2b7d75; --teal-soft:rgba(43,125,117,.13);
   --line:#d8c6a0; --line2:#e8dcc0;
   --shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 8px 22px -14px rgba(60,42,10,.55);
   --scrim:rgba(35,28,18,.55);
@@ -36,6 +37,7 @@
     --ink:#f1e7d3; --ink2:#c8bba3; --muted:#94856c;
     --gold:#d9b158; --gold2:#eed08a; --gold-soft:rgba(217,177,88,.13);
     --crimson:#d05045; --crimson-soft:rgba(208,80,69,.12);
+    --teal:#5fcdbe; --teal-soft:rgba(95,205,190,.14);
     --line:#3a2f21; --line2:#2a2218;
     --shadow:0 1px 0 rgba(255,255,255,.035) inset, 0 10px 26px -18px #000;
     --scrim:rgba(0,0,0,.6);
@@ -370,7 +372,8 @@ button.tm-tab[aria-pressed="true"] small{color:var(--gold)}
 #tm-svg .node{cursor:pointer}
 #tm-svg .node circle.body{fill:var(--panel3); stroke:var(--line); stroke-width:1.2; transition:fill .25s, stroke .25s}
 #tm-svg .node.on circle.body{fill:var(--gold-soft); stroke:var(--gold); stroke-width:1.6}
-#tm-svg .node.now circle.body{fill:var(--gold); stroke:var(--gold2); stroke-width:2}
+#tm-svg .node.now circle.body{fill:var(--teal-soft); stroke:var(--teal); stroke-width:2.4}
+#tm-svg .node.now text{fill:var(--teal)}
 #tm-svg .node.off{opacity:.28}
 #tm-svg .node.sel circle.body{stroke:var(--crimson); stroke-width:2}
 #tm-svg .node text{fill:var(--ink2); font-family:Pretendard,sans-serif; font-size:9.5px; pointer-events:none}
