@@ -737,6 +737,111 @@ window.POE2_KO = {
   }
 };
 
+/* 자동 요약용 용어 사전 — 노드 효과 문장을 "N% 증가/감소" 형태로 옮길 때 씁니다.
+   정확한 판정은 영문 원문(인게임 툴팁)을 보세요. */
+window.POE2_KO.terms = {
+  "Attack Damage":"공격 피해", "Projectile Damage":"투사체 피해", "Evasion Rating":"회피",
+  "maximum Energy Shield":"최대 에너지 보호막", "Attack Speed":"공격 속도", "Physical Damage":"물리 피해",
+  "Area of Effect for Attacks":"공격 범위", "Skill Speed":"스킬 속도", "Skill Effect Duration":"스킬 효과 지속시간",
+  "Attack Area Damage":"공격 범위 피해", "Stun Buildup":"기절 축적", "Critical Damage Bonus":"치명타 피해 보너스",
+  "Chaos Damage":"카오스 피해", "Damage with Two Handed Weapons":"양손 무기 피해",
+  "Mana Regeneration Rate":"마나 재생 속도", "chance to Shock":"감전 확률", "Freeze Buildup":"빙결 축적",
+  "Spell Damage":"주문 피해", "Movement Speed":"이동 속도", "Elemental Damage":"원소 피해",
+  "Elemental Damage with Attacks":"공격 원소 피해", "Armour":"방어도", "Melee Damage":"근접 피해",
+  "Magnitude of Poison you inflict":"내가 거는 중독 강도", "Projectile Speed":"투사체 속도",
+  "Damage with Spears":"창 피해", "Warcry Speed":"함성 속도", "Cast Speed":"시전 속도",
+  "Warcry Cooldown Recovery Rate":"함성 재사용 대기 회복 속도", "Critical Spell Damage Bonus":"주문 치명타 피해 보너스",
+  "Damage":"피해", "Damage with Plant Skills":"식물 스킬 피해", "Impale Magnitude":"관통 강도",
+  "Cooldown Recovery Rate for throwing Traps":"덫 재사용 대기 회복 속도", "Accuracy Rating":"정확도",
+  "Blind Effect":"실명 효과", "Damage with Ambushing Skills":"매복 스킬 피해", "Poison Duration":"중독 지속시간",
+  "Lightning Damage":"번개 피해", "Area of Effect":"범위", "Damage with Crossbows":"쇠뇌 피해",
+  "Dexterity and Intelligence":"민첩·지능", "Trap Damage":"덫 피해", "Fire Damage":"화염 피해",
+  "Flammability Magnitude":"인화성 강도", "Armour, Evasion and Energy Shield":"방어도·회피·에너지 보호막",
+  "Presence Area of Effect":"프레즌스 범위", "Magnitude of Shock you inflict":"내가 거는 감전 강도",
+  "Maximum Rage":"최대 격노", "Strength and Dexterity":"힘·민첩", "Strength and Intelligence":"힘·지능",
+  "Pin Duration":"고정 지속시간", "Hazard Area of Effect":"위해 요소 범위", "Mana Cost Efficiency":"마나 소모 효율",
+  "Attack Speed with Daggers":"단검 공격 속도", "Elemental Ailment Threshold":"원소 상태이상 한계치",
+  "Life and Mana Recovery from Flasks":"플라스크 생명력·마나 회복", "Stun Threshold":"기절 한계치",
+  "Bolt Speed":"볼트 속도", "maximum Life":"최대 생명력", "maximum Mana":"최대 마나", "Cold Damage":"냉기 피해",
+  "Critical Hit Chance":"치명타 확률", "Minion Duration":"소환수 지속시간", "Area Damage":"범위 피해",
+  "Level of all Trap Skills":"모든 덫 스킬 레벨", "Trap Limit":"덫 개수 한계", "Life Regeneration rate":"생명력 재생 속도",
+  "Flask Effect Duration":"플라스크 효과 지속시간", "Damage with Swords":"검 피해", "Attack Speed with Swords":"검 공격 속도",
+  "Attack Speed with Spears":"창 공격 속도", "Shade duration":"음영 지속시간", "Shade Limit":"음영 수",
+  "Spirit":"정신력", "Block chance":"방어 확률", "Damage with Bows":"활 피해", "Accuracy Rating with Bows":"활 정확도",
+  "Damage with One Handed Weapons":"한손 무기 피해", "Attack Speed with One Handed Melee Weapons":"한손 근접 무기 공격 속도",
+  "Electrocute Buildup":"전기 처형 축적", "Immobilisation Buildup":"이동불가 축적", "Knockback Distance":"밀쳐내기 거리",
+  "Light Radius":"시야 반경", "Damage with Daggers":"단검 피해", "Cost Efficiency":"소모 효율",
+  "Attack Damage while moving":"이동 중 공격 피해", "Attack Damage while on Full Life":"생명력 최대일 때 공격 피해",
+  "Attack Damage while on Low Life":"생명력 저하 시 공격 피해",
+  "Attack Damage against Rare or Unique Enemies":"희귀·고유 적 대상 공격 피해",
+  "Damage with Hits against Blinded Enemies":"실명 적 명중 피해",
+  "Damage with Hits against Rare and Unique Enemies":"희귀·고유 적 명중 피해",
+  "Damage with Hits against Enemies affected by Ailments":"상태이상 적 명중 피해",
+  "Damage with Hits against Enemies that are on Low Life":"생명력 저하 적 명중 피해",
+  "Damage with Hits against Hindered Enemies":"방해 상태 적 명중 피해",
+  "Damage with Hits against Frozen Enemies":"빙결 적 명중 피해",
+  "Critical Damage Bonus against Unique Enemies":"고유 적 대상 치명타 피해 보너스",
+  "Critical Damage Bonus if you haven't dealt a Critical Hit Recently":"최근 치명타 없을 때 치명타 피해 보너스",
+  "Freeze Buildup with Empowered Attacks":"강화 공격 빙결 축적",
+  "Evasion Rating from Equipped Body Armour":"착용 방어구 회피", "Armour from Equipped Body Armour":"착용 방어구 방어도",
+  "Armour and Evasion Rating":"방어도·회피", "Evasion Rating if you have Energy Shield":"에너지 보호막 보유 시 회피",
+  "Movement Speed while you have Energy Shield":"에너지 보호막 보유 시 이동 속도",
+  "Life Recovery from Flasks":"플라스크 생명력 회복", "Life Recovery Rate while your Companion is in your Presence":"동료 프레즌스 시 생명력 회복",
+  "Reservation Efficiency of Companion Skills":"동료 스킬 예약 효율", "Reservation Efficiency of Minion Skills":"소환수 스킬 예약 효율",
+  "Reservation Efficiency of non-Companion Skills":"비동료 스킬 예약 효율",
+  "Effect of your Mark Skills":"징표 스킬 효과", "effect of Curses on you":"내 저주 효과",
+  "Effect of Non-Damaging Ailments on you":"내 비피해 상태이상 효과"
+  "Elemental Infusion duration":"원소 주입 지속시간", "Shock... ":"감전",
+  "Magnitude of Daze":"현기증 강도", "Magnitude of Jagged Ground you create":"생성한 톱니 지대 강도",
+  "Magnitude of Impales inflicted with Spells":"주문 관통 강도", "Withered Magnitude":"위축 강도",
+  "total Power counted by Warcries":"함성이 세는 힘 총량", "maximum Rage while Shapeshifted":"변신 중 최대 격노",
+  "Physical Damage while Shapeshifted":"변신 중 물리 피해", "Skill Speed while Shapeshifted":"변신 중 스킬 속도",
+  "Damage while Shapeshifted":"변신 중 피해", "Spell Damage while you have Arcane Surge":"비전 쇄도 중 주문 피해",
+  "Spell Damage with Spells that cost Life":"생명력 소모 주문 피해", "effect of Arcane Surge on you":"내 비전 쇄도 효과",
+  "Damage for each type of Elemental Ailment on Enemy":"적 원소 상태이상 종류당 피해",
+  "Melee Damage against Immobilised Enemies":"이동불가 적 근접 피해",
+  "Damage against Immobilised Enemies":"이동불가 적 대상 피해",
+  "Attack Damage against Maimed Enemies":"절단 적 대상 공격 피해",
+  "Duration of Damaging Ailments on Enemies":"적 피해 상태이상 지속시간",
+  "Skill Effect Duration for Plant Skills":"식물 스킬 효과 지속시간",
+  "Life Cost of Skills":"스킬 생명력 소모", "Cast Speed while on Full Mana":"마나 최대일 때 시전 속도",
+  "Area of Effect while you have Arcane Surge":"비전 쇄도 중 범위",
+  "Accuracy Rating while moving":"이동 중 정확도",
+  "Movement Speed if you've Killed Recently":"최근 처치 시 이동 속도",
+  "Attack Speed if you've killed Recently":"최근 처치 시 공격 속도",
+  "Attack Speed if you've been Hit Recently":"최근 피격 시 공격 속도",
+  "Evasion Rating if you have Hit an Enemy Recently":"최근 적 명중 시 회피",
+  "Evasion Rating if you haven't been Hit Recently":"최근 미피격 시 회피",
+  "Evasion Rating if you have been Hit Recently":"최근 피격 시 회피",
+  "Evasion Rating if you've Dodge Rolled Recently":"최근 구르기 후 회피",
+  "Stun Threshold if you've been Stunned Recently":"최근 기절 시 기절 한계치",
+  "Stun Buildup against enemies within 2 metres":"2m 내 적 대상 기절 축적",
+  "Movement Speed Penalty from using Skills while moving":"이동 중 스킬 사용 이동 패널티",
+  "Attack Speed while a Rare or Unique Enemy is in your Presence":"프레즌스 내 희귀·고유 적 시 공격 속도",
+  "Attack Speed if you've used a Flask in the past 8 seconds":"플라스크 사용 후 공격 속도",
+  "Damage if you've used a Life Flask in the past 8 seconds":"생명력 플라스크 사용 후 피해",
+  "Damage if you've dealt a Critical Hit in the past 8 seconds":"최근 치명타 후 피해",
+  "Damage if you've Killed Recently":"최근 처치 시 피해",
+  "Cast Speed if you've dealt a Critical Hit Recently":"최근 치명타 시 시전 속도",
+  "chance to inflict Ailments":"상태이상 부여 확률",
+  "chance to inflict Ailments against Rare or Unique Enemies":"희귀·고유 적 상태이상 부여 확률",
+  "Damage while your Companion is in your Presence":"동료 프레즌스 시 피해",
+  "Damage while affected by a Herald":"전령 영향 시 피해",
+  "Cold Damage while affected by Herald of Ice":"얼음 전령 시 냉기 피해",
+  "Fire Damage while affected by Herald of Ash":"잿불 전령 시 화염 피해",
+  "Lightning Damage while affected by Herald of Thunder":"천둥 전령 시 번개 피해",
+  "Level of all Chaos Skills":"모든 카오스 스킬 레벨",
+  "Movement Speed while in Stealth":"은신 중 이동 속도",
+  "Immobilisation Buildup with Ambushing Skills":"매복 스킬 이동불가 축적",
+  "Critical Damage Bonus with Ambushing Skills":"매복 스킬 치명타 피해 보너스",
+  "Projectile Stun Buildup":"투사체 기절 축적",
+  "Poison Duration":"중독 지속시간",
+  "Flask Charges gained on kill from High Alert Enemies":"경계 적 처치 시 플라스크 충전",
+  "Damage against High Alert Enemies":"경계 적 대상 피해",
+  "Life Recovery from Flasks":"플라스크 생명력 회복",
+  "Melee Damage against Immobilised Enemies":"이동불가 적 근접 피해"
+};
+
 window.POE2_KO=window.POE2_KO||{names:{},stats:{},stages:{}};
 (function(){var K={"Arcane Archery": ["비전 궁술", "활을 든 채로 마법봉을 함께 쓸 수 있게 해 줍니다(마법봉 보너스는 50% 감소)."], "Crimson Assault": ["진홍색 공격", "내가 거는 출혈이 격화(강화)되고, 기본 출혈 지속은 1초·출혈 강도는 50% 증가합니다."], "Bulwark": ["방벽", "구르기로는 피해를 회피할 수 없지만, 구르는 동안 받는 피해가 30% 감소합니다."], "Resolute Technique": ["확고한 기술", "정확도가 2배가 되고, 대신 치명타를 절대 내지 않습니다."], "Unwavering Stance": ["변함없는 자세", "가벼운 기절에 면역. 질주 중 피격은 35%만 중기절로 쌓이지만 질주 이동 속도가 절반이 됩니다."], "Blood Magic": ["혈마법", "마나가 사라지는 대신 스킬의 마나 소모가 생명력 소모로 바뀝니다."], "Giant's Blood": ["거인의 피", "양손 도끼·철퇴·검을 한 손에 들 수 있습니다. 대신 무기 요구 능력치 3배, 힘이 주는 생명력 절반."], "Avatar of Fire": ["불의 화신", "피해의 75%가 화염으로 전환되고, 비(非)화염 피해는 내지 않습니다."], "Vaal Pact": ["바알의 계약", "생명력 흡수량 50% 증가, 흡수 속도 67% 감소, 흡수 외에는 생명력 회복 불가."], "Primal Hunger": ["원시 굶주림", "최대 격노(Rage)가 100% 늘고, 격노를 쓰면 그 일부를 초당 재생합니다."], "Zealot's Oath": ["맹신자의 서약", "생명력 재생의 초과분이 에너지 보호막으로 가지만, 에너지 보호막은 재충전되지 않습니다."], "Scarred Faith": ["상처 입은 믿음", "막은 물리 피해 일부를 에너지 보호막으로 회수하지만, 에너지 보호막 재충전·재생은 막힙니다."], "Conduit": ["도관", "내가 얻을 충전(차지)을 대신 내 프레즌스 안의 아군이 얻습니다."], "Indomitable Will": ["불굴의 의지", "에너지 보호막 기반 기절·상태이상 임계값을 마나 기반으로 바꿔 줍니다."], "Mind Over Matter": ["물질보다 정신", "받는 피해를 생명력보다 마나에서 먼저 받습니다. 대신 마나 회복 50% 감소."], "Blackflame Covenant": ["검은화염 계약", "화염 주문 피해가 카오스로 전환되고, 그 점화도 카오스 피해가 됩니다."], "Eldritch Battery": ["섬뜩한 충전기", "최대 에너지 보호막 100%를 마나로 전환합니다. 대신 마나 소모가 2배."], "Eternal Youth": ["영원한 젊음", "에너지 보호막 대신 생명력이 재충전됩니다. 대신 플라스크 회복 50% 감소."], "Hollow Palm Technique": ["공허의 손아귀 기술", "양손이 비어 있으면 육척봉을 든 것처럼 공격합니다(스킬 레벨 기반 피해)."], "Resonance": ["공명", "충전을 서로 바꿔 얻습니다 — 파워↔프렌지↔인듀어런스."], "Heartstopper": ["심정지", "최근 1초 안에 지속 피해를 받았다면 지속 피해 50% 감소, 아니면 50% 증가."], "Trusted Kinship": ["신뢰의 연대감", "서로 다른 동료 2명을 데리고 다닐 수 있고, 동료 스킬의 예약 효율이 30% 오릅니다."], "Emergency Aid": ["긴급 구호", "동료가 빈사 상태가 되면 내 생명력 플라스크를 대신 씁니다."], "Glancing Blows": ["비껴내기", "회피 확률이 불운해지는 대신, 방어(Deflect) 확률이 행운이 됩니다."], "Oasis": ["오아시스", "부적(Charm)을 쓸 수 없지만 플라스크 회복이 30% 증가합니다."], "Trarthan Ingenuity": ["트라투스의 기발함", "아무 근접 무기로 수류탄 스킬을 쓸 수 있습니다. 대신 수류탄이 마나 플라스크 충전 10을 먹습니다."], "Ritual Cadence": ["의식 운율", "인보케이션 스킬이 2초마다 주문을 발동합니다. 대신 발동 중에는 에너지를 못 모읍니다."], "Wildsurge Incantation": ["야생쇄도 진언", "폭풍·식물 주문이 피해 50% 증가·비용 50% 감소·지속시간 75% 감소."], "Lord of the Wilds": ["야생의 군주", "탈리스만을 들고도 비고유 셉터를 장착합니다. 대신 정신력 50%."], "Pain Attunement": ["고통의 조율", "빈사 상태에서 적에게 맞으면 8초간 피해 20% 증가, 대신 받는 치명타 피해 50% 증가."], "Whispers of Doom": ["멸망의 속삭임", "저주를 하나 더 걸 수 있습니다. 대신 저주 발동 지연이 2배."], "Chaos Inoculation": ["카오스 면역", "최대 생명력이 1이 되는 대신 카오스 피해와 출혈에 면역이 됩니다."], "Elemental Equilibrium": ["원소 균형", "화염·번개·냉기 인퓨전 잔재를 서로 바꿔 생성합니다."], "Necromantic Talisman": ["강령술 부적", "장착한 목걸이의 모든 보너스가 나 대신 소환수에게 적용됩니다."], "Withering Disintegration": ["위축되는 분해", "내가 거는 위축이 카오스 타격 피해까지 올립니다. 대신 지속 피해는 내지 않습니다."], "Ancestral Bond": ["선대의 유대", "토템 제한이 2배가 되고 배치에 충전이 필요 없습니다. 대신 토템이 각각 정신력 75를 점유."], "Iron Reflexes": ["철의 반사신경", "회피를 전부 방어도로 바꿉니다."], "Embrace the Night": ["밤의 체화", "정신력을 잃는 대신 야경(Nightguard)으로 피해를 대신 받습니다."]};var N=window.POE2_KO.names,S=window.POE2_KO.stats;for(var k in K){N[k]=K[k][0];S[k]=K[k][1];}})();
 </script>
@@ -778,6 +883,28 @@ window.POE2_KO=window.POE2_KO||{names:{},stats:{},stages:{}};
     return { id: id, name: name, stat: stat, kind: n[5], x: n[2], y: n[3] };
   }
   function koName(name) { return (KO.names && KO.names[name]) || ""; }
+
+  var ATTR = { Strength: "힘", Dexterity: "민첩", Intelligence: "지능", "all Attributes": "모든 능력치" };
+  var TERMS = KO.terms || {};
+  function term(t) { return TERMS[t] || null; }
+  /* one-line Korean gloss of a stat line, or "" when it cannot be said safely */
+  function koLine(raw) {
+    var l = clean(raw).trim();
+    var m;
+    if ((m = l.match(/^\+(\d+(?:\.\d+)?) to any Attributes?$/))) return "모든 능력치 +" + m[1];
+    if ((m = l.match(/^\+(\d+(?:\.\d+)?) to (Strength|Dexterity|Intelligence|all Attributes)$/))) return ATTR[m[2]] + " +" + m[1];
+    if ((m = l.match(/^([+-]?\d+(?:\.\d+)?)% ?(increased|reduced|more|less) (.+)$/))) {
+      var t = term(m[3]); if (!t) return "";
+      var kind = m[2] === "increased" ? "증가" : m[2] === "reduced" ? "감소" : m[2] === "more" ? "증가(곱)" : "감소(곱)";
+      return t + " " + m[1] + "% " + kind;
+    }
+    if ((m = l.match(/^\+(\d+(?:\.\d+)?) to (.+)$/))) {
+      var t2 = term(m[2]); if (!t2) return "";
+      return t2 + " +" + m[1];
+    }
+    if ((m = l.match(/^([+-]?\d+(?:\.\d+)?)% (Surpassing|chance) .*$/))) return "";
+    return "";
+  }
 
   function el(html) { var t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -1174,7 +1301,11 @@ window.POE2_KO=window.POE2_KO||{names:{},stats:{},stages:{}};
         '<h5>' + esc(n.name) + (kn ? ' <span class="tm-ko">' + esc(kn) + '</span>' : '') +
           '<span class="tm-tag">' + esc(KIND_KO[Object.keys(KIND).find(function (k) { return KIND[k] === n.kind; })] || "패시브") + '</span></h5>' +
         (n.stat ? '<p class="eff">' + n.stat.split("\n").map(function (l) { return "· " + esc(clean(l)); }).join("<br>") + '</p>' : '<p class="eff">효과 없음(통로 노드)</p>') +
-        (koStat ? '<p class="koeff">' + esc(koStat) + '</p>' : '') +
+        (koStat ? '<p class="koeff">' + esc(koStat) + '</p>'
+                : (function () {
+                    var ls = (n.stat || "").split("\n").filter(Boolean).map(koLine).filter(Boolean);
+                    return ls.length ? '<p class="koeff">요약 · ' + esc(ls.join(" / ")) + '</p>' : "";
+                  })()) +
         (ptIn > 0 ? '<p class="hint">내 경로 ' + ptIn + '번째 포인트' + (stages[stageIn] ? ' · ' + esc(stages[stageIn].stage) : '') + '</p>'
                   : '<p class="hint">내 빌드 경로에는 없는 노드입니다.</p>') +
         '<p class="hint mono">x ' + Math.round(n.x) + ' · y ' + Math.round(n.y) + ' · id ' + n.id + '</p>' +
