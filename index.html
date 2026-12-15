@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>POE2 입문 나침반 — 직업·스타터 빌드 30초 추천 (1.0 기준)</title>
+<title>POE2 입문 나침반</title>
 <meta name="description" content="패스 오브 엑자일 2(1.0) 입문자용 직업·스타터 빌드 30초 추천, 10개 클래스 도감, 액트별 생존 체크리스트. 2026-12-15 기준 패치 1.0.0.2.">
 <meta name="theme-color" content="#12100d">
 <link rel="canonical" href="https://kayapho-0.github.io/poe2-compass/">
@@ -340,6 +340,62 @@ button.cta{
 }
 button.cta:active{transform:scale(.99)}
 button.cta .ic{width:17px;height:17px;stroke-width:2}
+
+/* ── constellation passive map ────────────────────────── */
+.tm-head{display:flex; gap:10px; align-items:center; margin-bottom:8px}
+.tm-head h3{font-family:"Do Hyeon",sans-serif; font-size:19px}
+.tm-head h3 em{font-style:normal; color:var(--gold)}
+.tm-head .kv{font-family:"JetBrains Mono",monospace; font-size:10px; letter-spacing:.14em; color:var(--muted); text-transform:uppercase}
+.tm-stages{display:flex; gap:6px; margin:0 0 10px; flex-wrap:wrap}
+button.tm-tab{
+  flex:1 1 0; min-width:0; appearance:none; cursor:pointer; font-family:inherit; font-size:12px; font-weight:700;
+  color:var(--ink2); background:var(--panel3); border:1px solid var(--line); border-radius:9px; padding:8px 6px;
+  display:flex; flex-direction:column; gap:1px; align-items:center; line-height:1.25;
+}
+button.tm-tab small{font-family:"JetBrains Mono",monospace; font-size:9.5px; color:var(--muted); font-weight:400}
+button.tm-tab[aria-pressed="true"]{border-color:var(--gold); color:var(--gold); background:var(--gold-soft)}
+button.tm-tab[aria-pressed="true"] small{color:var(--gold)}
+.tm-wrap{
+  position:relative; border:1px solid var(--line); border-radius:13px; overflow:hidden;
+  background:
+    radial-gradient(70% 70% at 50% 48%, var(--gold-soft), transparent 70%),
+    linear-gradient(180deg, var(--panel) 0%, var(--panel2) 100%);
+}
+#tm-svg{display:block; width:100%; height:auto; touch-action:none; cursor:grab}
+#tm-svg.dragging{cursor:grabbing}
+#tm-svg .ring{fill:none; stroke:var(--line); stroke-width:.7; stroke-dasharray:2 5; opacity:.55}
+#tm-svg .ring-lbl{fill:var(--muted); font-family:"JetBrains Mono",monospace; font-size:8.5px; letter-spacing:.04em}
+#tm-svg .link{stroke:var(--line); stroke-width:1; fill:none; opacity:.75}
+#tm-svg .link.spine{stroke:var(--gold); stroke-width:1.6; opacity:.35; stroke-dasharray:3 4}
+#tm-svg .node{cursor:pointer}
+#tm-svg .node circle.body{fill:var(--panel3); stroke:var(--line); stroke-width:1.2; transition:fill .25s, stroke .25s}
+#tm-svg .node.on circle.body{fill:var(--gold-soft); stroke:var(--gold); stroke-width:1.6}
+#tm-svg .node.now circle.body{fill:var(--gold); stroke:var(--gold2); stroke-width:2}
+#tm-svg .node.off{opacity:.28}
+#tm-svg .node.sel circle.body{stroke:var(--crimson); stroke-width:2}
+#tm-svg .node text{fill:var(--ink2); font-family:Pretendard,sans-serif; font-size:9.5px; pointer-events:none}
+#tm-svg .node.on text{fill:var(--ink)}
+#tm-svg .node .cap{font-family:"JetBrains Mono",monospace; font-size:8px; fill:var(--gold)}
+#tm-svg .node.start circle.body{fill:var(--panel); stroke:var(--gold); stroke-width:2}
+#tm-svg .node.start text{font-size:10.5px; font-weight:700; fill:var(--ink)}
+#tm-svg .node.key circle.body{fill:var(--panel2)}
+#tm-svg .node.key.on circle.body{fill:var(--gold-soft)}
+.tm-ctl{position:absolute; right:7px; top:7px; display:flex; gap:4px}
+.tm-ctl button{
+  appearance:none; cursor:pointer; width:26px; height:26px; border-radius:7px; border:1px solid var(--line);
+  background:var(--panel); color:var(--ink2); font-family:"JetBrains Mono",monospace; font-size:13px; line-height:1; padding:0;
+}
+.tm-ctl button:active{background:var(--panel3)}
+.tm-info{
+  margin-top:9px; border:1px solid var(--line); border-left:2px solid var(--gold); border-radius:0 10px 10px 0;
+  background:var(--panel); padding:10px 12px; min-height:76px;
+}
+.tm-info h5{font-size:13px; font-weight:700; display:flex; gap:7px; align-items:center; flex-wrap:wrap}
+.tm-info h5 .tag{font-family:"JetBrains Mono",monospace; font-size:9.5px; color:var(--gold); border:1px solid var(--gold-soft); border-radius:5px; padding:0 5px}
+.tm-info p{font-size:12.5px; color:var(--ink2); margin-top:4px; line-height:1.6}
+.tm-info p.hint{color:var(--muted); font-size:11.5px}
+.tm-note{font-size:11.5px; color:var(--muted); margin-top:9px; line-height:1.6; border-top:1px dotted var(--line); padding-top:9px}
+.tm-note b{color:var(--ink2)}
 
 /* footer */
 footer{margin-top:26px; padding-top:14px; border-top:1px solid var(--line); font-size:11.5px; color:var(--muted)}
@@ -921,6 +977,92 @@ const CHECKS = [
   ]}
 ];
 
+/* ── 별자리 패시브 맵 데이터 (1.0 실측) ─────────────────────
+   STARTS: 클래스 시작 능력치. 같은 능력치 조합은 시작 지점을 공유합니다.
+   KS: 키스톤 38종의 그룹별 최단 포인트 비용 — 1.0.0 게임 파일에서 읽은 실측치로,
+       시작점에서 그 키스톤까지 최단 경로로 쓰는 패시브 포인트입니다. */
+const STARTS = {
+  warrior:{name:"워리어",attr:"힘 15 · 민첩 7 · 지능 7",ks:"W"},
+  merc:{name:"머서너리",attr:"힘 11 · 민첩 11 · 지능 7",ks:"DM"},
+  duelist:{name:"듀얼리스트",attr:"힘 11 · 민첩 11 · 지능 7",ks:"DM"},
+  shadow:{name:"쉐도우",attr:"힘 7 · 민첩 11 · 지능 11",ks:"SM"},
+  monk:{name:"몽크",attr:"힘 7 · 민첩 11 · 지능 11",ks:"SM"},
+  witch:{name:"위치",attr:"힘 7 · 민첩 7 · 지능 15",ks:"WS"},
+  sorc:{name:"소서리스",attr:"힘 7 · 민첩 7 · 지능 15",ks:"WS"},
+  ranger:{name:"레인저",attr:"힘 7 · 민첩 15 · 지능 7",ks:"RH"},
+  huntress:{name:"헌트리스",attr:"힘 7 · 민첩 15 · 지능 7",ks:"RH"},
+  druid:{name:"드루이드",attr:"힘 11 · 민첩 7 · 지능 11",ks:"DR"}
+};
+const START_OF = { tact:"merc", trap:"shadow", chayula:"monk", martial:"monk", titan:"warrior", kitava:"warrior",
+  lich:"witch", infernal:"witch", deadeye:"ranger", pathfinder:"ranger", amazon:"huntress", spiritwalker:"huntress",
+  shaman:"druid", oracle:"druid", maa:"duelist", spark:"sorc" };
+
+const ROAD_MAP = {
+  tact:["냉기 피해","공격 속도","생명력","정신력"],
+  trap:["덫 피해","설치 속도","생명력","관통 피해"],
+  chayula:["지속 피해","생명력","카오스 피해","저항"],
+  martial:["근접 피해","공격 속도","전직 노드","기절·방어"],
+  titan:["근접 피해","공격 속도","생명력","방어구"],
+  kitava:["방패 방어","화염 저항","생명력","저항 반전"],
+  lich:["주문 피해","지속 피해","마나","저항"],
+  infernal:["소환수 피해","소환수 생존","생명력","저항"],
+  deadeye:["활 피해","이동 속도","생명력","회피"],
+  pathfinder:["중독 확률","지속 피해","생명력","플라스크"],
+  amazon:["투척 피해","공격 속도","생명력","패리"],
+  spiritwalker:["소환수 피해","동료 수","생명력","저항"],
+  shaman:["토템 피해","설치 속도","생명력","저항"],
+  oracle:["주문 피해","지속 피해","생명력","저항"],
+  maa:["출혈 확률","공격 속도","무기 세트","생명력"],
+  spark:["번개 피해","시전 속도","생명력·마나","원소 상태이상"]
+};
+
+/* [한글 이름, {RH,W,DM,DR,WS,SM}: 시작점에서의 포인트, 설명] */
+const KS = {
+  "Arcane Archery":["비전 궁술",{RH:11,W:26,DM:18,DR:26,WS:18,SM:11},"활을 든 채로 마법봉을 함께 쓸 수 있게 해 줍니다(마법봉 보너스는 50% 감소)."],
+  "Crimson Assault":["진홍색 공격",{RH:12,W:19,DM:12,DR:27,WS:27,SM:19},"내가 거는 출혈이 격화(강화)되고, 기본 출혈 지속은 1초·출혈 강도는 50% 증가합니다."],
+  "Bulwark":["방벽",{RH:19,W:12,DM:12,DR:19,WS:27,SM:27},"구르기로는 피해를 회피할 수 없지만, 구르는 동안 받는 피해가 30% 감소합니다."],
+  "Resolute Technique":["확고한 기술",{RH:25,W:13,DM:17,DR:16,WS:23,SM:31},"정확도가 2배가 되고, 대신 치명타를 절대 내지 않습니다."],
+  "Unwavering Stance":["변함없는 자세",{RH:23,W:11,DM:15,DR:15,WS:23,SM:31},"가벼운 기절에 면역. 질주 중 피격은 35%만 중기절로 쌓이지만 질주 이동 속도가 절반이 됩니다."],
+  "Blood Magic":["혈마법",{RH:29,W:14,DM:21,DR:14,WS:21,SM:29},"마나가 사라지는 대신 스킬의 마나 소모가 생명력 소모로 바뀝니다."],
+  "Giant's Blood":["거인의 피",{RH:25,W:16,DM:18,DR:20,WS:28,SM:33},"양손 도끼·철퇴·검을 한 손에 들 수 있습니다. 대신 무기 요구 능력치 3배, 힘이 주는 생명력 절반."],
+  "Avatar of Fire":["불의 화신",{RH:28,W:16,DM:20,DR:18,WS:25,SM:33},"피해의 75%가 화염으로 전환되고, 비(非)화염 피해는 내지 않습니다."],
+  "Vaal Pact":["바알의 계약",{RH:17,W:16,DM:13,DR:23,WS:31,SM:25},"생명력 흡수량 50% 증가, 흡수 속도 67% 감소, 흡수 외에는 생명력 회복 불가."],
+  "Primal Hunger":["원시 굶주림",{RH:32,W:17,DM:24,DR:17,WS:21,SM:29},"최대 격노(Rage)가 100% 늘고, 격노를 쓰면 그 일부를 초당 재생합니다."],
+  "Zealot's Oath":["맹신자의 서약",{RH:33,W:17,DM:25,DR:13,WS:17,SM:25},"생명력 재생의 초과분이 에너지 보호막으로 가지만, 에너지 보호막은 재충전되지 않습니다."],
+  "Scarred Faith":["상처 입은 믿음",{RH:29,W:13,DM:21,DR:9,WS:13,SM:21},"막은 물리 피해 일부를 에너지 보호막으로 회수하지만, 에너지 보호막 재충전·재생은 막힙니다."],
+  "Conduit":["도관",{RH:26,W:18,DM:26,DR:11,WS:11,SM:18},"내가 얻을 충전(차지)을 대신 내 프레즌스 안의 아군이 얻습니다."],
+  "Indomitable Will":["불굴의 의지",{RH:28,W:20,DM:28,DR:13,WS:13,SM:20},"에너지 보호막 기반 기절·상태이상 임계값을 마나 기반으로 바꿔 줍니다."],
+  "Mind Over Matter":["물질보다 정신",{RH:28,W:20,DM:28,DR:13,WS:13,SM:20},"받는 피해를 생명력보다 마나에서 먼저 받습니다. 대신 마나 회복 50% 감소."],
+  "Blackflame Covenant":["검은화염 계약",{RH:25,W:23,DM:31,DR:16,WS:13,SM:17},"화염 주문 피해가 카오스로 전환되고, 그 점화도 카오스 피해가 됩니다."],
+  "Eldritch Battery":["섬뜩한 충전기",{RH:21,W:29,DM:29,DR:21,WS:14,SM:14},"최대 에너지 보호막 100%를 마나로 전환합니다. 대신 마나 소모가 2배."],
+  "Eternal Youth":["영원한 젊음",{RH:17,W:33,DM:25,DR:25,WS:17,SM:13},"에너지 보호막 대신 생명력이 재충전됩니다. 대신 플라스크 회복 50% 감소."],
+  "Hollow Palm Technique":["공허의 손아귀 기술",{RH:16,W:31,DM:23,DR:25,WS:17,SM:13},"양손이 비어 있으면 육척봉을 든 것처럼 공격합니다(스킬 레벨 기반 피해)."],
+  "Resonance":["공명",{RH:17,W:31,DM:25,DR:23,WS:16,SM:13},"충전을 서로 바꿔 얻습니다 — 파워↔프렌지↔인듀어런스."],
+  "Heartstopper":["심정지",{RH:16,W:30,DM:22,DR:31,WS:23,SM:16},"최근 1초 안에 지속 피해를 받았다면 지속 피해 50% 감소, 아니면 50% 증가."],
+  "Trusted Kinship":["신뢰의 연대감",{RH:16,W:28,DM:20,DR:33,WS:25,SM:18},"서로 다른 동료 2명을 데리고 다닐 수 있고, 동료 스킬의 예약 효율이 30% 오릅니다."],
+  "Emergency Aid":["긴급 구호",{RH:17,W:21,DM:17,DR:29,WS:32,SM:24},"동료가 빈사 상태가 되면 내 생명력 플라스크를 대신 씁니다."],
+  "Glancing Blows":["비껴내기",{RH:14,W:19,DM:14,DR:27,WS:29,SM:21},"회피 확률이 불운해지는 대신, 방어(Deflect) 확률이 행운이 됩니다."],
+  "Oasis":["오아시스",{RH:14,W:21,DM:14,DR:29,WS:27,SM:19},"부적(Charm)을 쓸 수 없지만 플라스크 회복이 30% 증가합니다."],
+  "Trarthan Ingenuity":["트라투스의 기발함",{RH:16,W:16,DM:12,DR:24,WS:32,SM:24},"아무 근접 무기로 수류탄 스킬을 쓸 수 있습니다. 대신 수류탄이 마나 플라스크 충전 10을 먹습니다."],
+  "Ritual Cadence":["의식 운율",{RH:22,W:26,DM:30,DR:18,WS:14,SM:15},"인보케이션 스킬이 2초마다 주문을 발동합니다. 대신 발동 중에는 에너지를 못 모읍니다."],
+  "Wildsurge Incantation":["야생쇄도 진언",{RH:29,W:19,DM:27,DR:14,WS:14,SM:21},"폭풍·식물 주문이 피해 50% 증가·비용 50% 감소·지속시간 75% 감소."],
+  "Lord of the Wilds":["야생의 군주",{RH:34,W:19,DM:26,DR:15,WS:19,SM:27},"탈리스만을 들고도 비고유 셉터를 장착합니다. 대신 정신력 50%."],
+  "Pain Attunement":["고통의 조율",{RH:34,W:19,DM:27,DR:15,WS:19,SM:26},"빈사 상태에서 적에게 맞으면 8초간 피해 20% 증가, 대신 받는 치명타 피해 50% 증가."],
+  "Whispers of Doom":["멸망의 속삭임",{RH:26,W:27,DM:34,DR:19,WS:15,SM:19},"저주를 하나 더 걸 수 있습니다. 대신 저주 발동 지연이 2배."],
+  "Chaos Inoculation":["카오스 면역",{RH:22,W:31,DM:30,DR:23,WS:16,SM:16},"최대 생명력이 1이 되는 대신 카오스 피해와 출혈에 면역이 됩니다."],
+  "Elemental Equilibrium":["원소 균형",{RH:30,W:23,DM:31,DR:16,WS:16,SM:22},"화염·번개·냉기 인퓨전 잔재를 서로 바꿔 생성합니다."],
+  "Necromantic Talisman":["강령술 부적",{RH:28,W:24,DM:32,DR:17,WS:16,SM:20},"장착한 목걸이의 모든 보너스가 나 대신 소환수에게 적용됩니다."],
+  "Withering Disintegration":["위축되는 분해",{RH:25,W:28,DM:33,DR:20,WS:16,SM:18},"내가 거는 위축이 카오스 타격 피해까지 올립니다. 대신 지속 피해는 내지 않습니다."],
+  "Ancestral Bond":["선대의 유대",{RH:32,W:21,DM:29,DR:17,WS:17,SM:24},"토템 제한이 2배가 되고 배치에 충전이 필요 없습니다. 대신 토템이 각각 정신력 75를 점유."],
+  "Iron Reflexes":["철의 반사신경",{RH:19,W:19,DM:15,DR:26,WS:34,SM:27},"회피를 전부 방어도로 바꿉니다."],
+  "Embrace the Night":["밤의 체화",{RH:18,W:34,DM:26,DR:26,WS:18,SM:14},"정신력을 잃는 대신 야경(Nightguard)으로 피해를 대신 받습니다."]
+};
+
+function keystonesFor(startKey, n){
+  return Object.keys(KS).map(k=>({name:k, ko:KS[k][0], cost:KS[k][1][startKey], tip:KS[k][2]}))
+    .filter(k=>k.cost).sort((a,b)=>a.cost-b.cost).slice(0, n||10);
+}
+
 /* ══════════════ storage helpers ══════════════ */
 const KEY_ANS = "poe2.quiz.answers", KEY_RES = "poe2.quiz.result";
 function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
@@ -1136,6 +1278,169 @@ function roadmapBlock(b){
   return d;
 }
 
+function constellation(b){
+  const st = STARTS[START_OF[b.id]] || STARTS.warrior;
+  const keys = keystonesFor(st.ks, 10);
+  const steps = (ROADMAP[b.id] || ROAD_DEFAULT).tree;
+  const labels = ROAD_MAP[b.id] || ["주력 피해","공격 속도","생명력","저항"];
+  const W = 660, H = 600, cx = 330, cy = 296;
+
+  const spine = labels.map((l,i)=>{
+    const a = (277 + i*16.5) * Math.PI/180, r = [56,100,150,202][i];
+    return { id:"p"+i, x:cx+Math.cos(a)*r, y:cy+Math.sin(a)*r, label:l,
+             stage:[1,1,2,3][i], title:steps[i][0], tip:steps[i][1], kind:"path" };
+  });
+  const keyNodes = keys.map((k,i)=>{
+    const a = (12 + i*(236/Math.max(keys.length-1,1))) * Math.PI/180;
+    const r = 84 + (k.cost-9)*11.5;
+    return { id:"k"+i, x:cx+Math.cos(a)*r, y:cy+Math.sin(a)*r, label:k.ko,
+             stage:3, title:k.ko, cost:k.cost, name:k.name, tip:k.tip, kind:"key" };
+  });
+  const rings = [9,12,15,18].map(c=>({c, r:84+(c-9)*11.5}));
+
+  const ringHtml = rings.map(g=>`
+      <circle class="ring" cx="${cx}" cy="${cy}" r="${g.r.toFixed(1)}"></circle>
+      <text class="ring-lbl" x="${(cx+g.r*0.62).toFixed(1)}" y="${(cy+g.r*0.78).toFixed(1)}">${g.c}p</text>`).join("");
+  const spineLine = `<polyline class="link spine" points="${cx},${cy} ${spine.map(s=>`${s.x.toFixed(1)},${s.y.toFixed(1)}`).join(" ")}"></polyline>`;
+  const keyLines = keyNodes.map(k=>`<line class="link" x1="${cx}" y1="${cy}" x2="${k.x.toFixed(1)}" y2="${k.y.toFixed(1)}"></line>`).join("");
+
+  const nodeHtml = (n, extra) => {
+    const rr = n.kind==="start" ? 13 : (n.kind==="key" ? 7 : 8);
+    const left = n.x < cx-8, right = n.x > cx+8;
+    const anchor = left ? "end" : (right ? "start" : "middle");
+    const dx = left ? -(rr+5) : (right ? rr+5 : 0);
+    const dy = (left || right) ? 3.4 : (n.y < cy ? -(rr+7) : rr+13);
+    const cap = n.cost ? `<tspan class="cap" dx="3">${n.cost}p</tspan>` : "";
+    return `<g class="node ${n.kind} ${extra}" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(n.title)}">
+        <circle class="body" cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${rr}"></circle>
+        <text x="${(n.x+dx).toFixed(1)}" y="${(n.y+dy).toFixed(1)}" text-anchor="${anchor}">${esc(n.label)}${cap}</text>
+      </g>`;
+  };
+  const startNode = { id:"start", x:cx, y:cy, label:st.name, kind:"start", title:st.name+" 시작", tip:st.attr };
+
+  const d = el(`
+    <section class="panel road">
+      <div class="tm-head">
+        <svg style="width:26px;height:26px;color:var(--gold);flex:0 0 26px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><use href="#i-compass"/></svg>
+        <div style="min-width:0">
+          <div class="kv">PASSIVE TREE · 별자리 맵</div>
+          <h3><em>${esc(st.name)}</em> 시작 — 어디부터 찍나</h3>
+        </div>
+      </div>
+      <div class="tm-stages" role="group" aria-label="레벨 단계">
+        <button class="tm-tab" data-stage="1" aria-pressed="false">1단계<small>1~20</small></button>
+        <button class="tm-tab" data-stage="2" aria-pressed="false">2단계<small>21~45</small></button>
+        <button class="tm-tab" data-stage="3" aria-pressed="true">3단계<small>46+</small></button>
+      </div>
+      <div class="tm-wrap">
+        <svg id="tm-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="별자리 패시브 맵">
+          ${ringHtml}
+          ${keyLines}
+          ${spineLine}
+          ${nodeHtml(startNode, "on")}
+          ${spine.map(n=>nodeHtml(n, "")).join("")}
+          ${keyNodes.map(n=>nodeHtml(n, "")).join("")}
+        </svg>
+        <div class="tm-ctl">
+          <button data-zoom="in" aria-label="확대">+</button>
+          <button data-zoom="out" aria-label="축소">−</button>
+          <button data-zoom="fit" aria-label="화면 맞춤">⌂</button>
+        </div>
+      </div>
+      <div class="tm-info" id="tm-info">
+        <h5>${esc(st.name)} 시작 <span class="tag">시작점</span></h5>
+        <p>${esc(st.attr)}. 이 지점에서 가까운 쪽부터 찍으면 됩니다. 위쪽 금색 경로가 내 빌드가 찍을 순서, 동그라미는 시작점에서 가까운 키스톤(가운데일수록 가깝습니다)입니다. 노드를 눌러 이유를 보세요.</p>
+      </div>
+      <p class="tm-note">동그라미의 <b>위치(고리)</b>는 1.0 게임 파일에서 읽은 <b>시작점 → 키스톤 최단 포인트</b>(9·12·15·18p 고리)이고, 이름은 실제 1.0 키스톤입니다. <b>각도는 읽기 쉽게 다시 배치</b>한 것이라 게임 트리의 실제 좌표와는 다릅니다. 노드를 누르면 그 노드를 찍는 이유가 나옵니다.</p>
+      <button class="cta" id="go-chk2">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#i-shield"/></svg>
+        이 빌드로 1막 시작하기 · 생존 체크리스트
+      </button>
+    </section>`);
+
+  const svg = d.querySelector("#tm-svg");
+  const info = d.querySelector("#tm-info");
+  const nodes = [...d.querySelectorAll(".node")];
+  const all = [{...startNode, stage:1}, ...spine, ...keyNodes];
+  let stage = 3;
+
+  function applyStage(){
+    nodes.forEach(g=>{
+      const n = all.find(a=>a.id===g.dataset.id); if(!n) return;
+      g.classList.toggle("on", n.stage<=stage);
+      g.classList.toggle("off", n.stage>stage);
+      g.classList.toggle("now", n.stage===stage);
+    });
+    d.querySelectorAll(".tm-tab").forEach(t=>t.setAttribute("aria-pressed", String(Number(t.dataset.stage)===stage)));
+  }
+
+  function show(id){
+    const n = all.find(a=>a.id===id); if(!n) return;
+    nodes.forEach(g=>g.classList.toggle("sel", g.dataset.id===id));
+    if(n.kind==="start"){
+      info.innerHTML = `<h5>${esc(st.name)} 시작 <span class="tag">시작점</span></h5>
+        <p>시작 능력치 <b>${esc(st.attr)}</b>. 같은 능력치 조합의 클래스는 시작 지점을 공유합니다(예: 레인저·헌트리스). 여기서 가장 가까운 피해·방어 노드부터 채우고 필요한 방향으로 가지를 뻗습니다.</p>`;
+    } else if(n.kind==="path"){
+      info.innerHTML = `<h5>${esc(n.label)} <span class="tag">${esc(n.title)}</span></h5>
+        <p>${esc(n.tip)}</p>
+        <p class="hint">단계: ${n.stage}단계 · 내 빌드(${esc(b.cls)} → ${esc(b.asc)}) 기준 우선순위입니다.</p>`;
+    } else {
+      info.innerHTML = `<h5>${esc(n.title)} <span class="tag">키스톤 · ${n.cost}p</span></h5>
+        <p>${esc(n.tip)}</p>
+        <p class="hint">${esc(st.name)} 시작점에서 <b>${n.cost}포인트</b> 거리(1.0 실측). 대부분의 스타터는 여기까지 투자하지 않습니다 — 갈 곳을 정했을 때만.</p>`;
+    }
+  }
+
+  let suppressClick = false;
+  svg.addEventListener("click", e=>{
+    if(suppressClick){ suppressClick = false; return; }
+    const g = e.target.closest(".node"); if(g) show(g.dataset.id);
+  });
+  svg.addEventListener("keydown", e=>{
+    if(e.key!=="Enter" && e.key!==" ") return;
+    const g = e.target.closest(".node"); if(g){ e.preventDefault(); show(g.dataset.id); }
+  });
+  d.querySelectorAll(".tm-tab").forEach(t=>t.addEventListener("click",()=>{ stage = Number(t.dataset.stage); applyStage(); }));
+  const go2 = d.querySelector("#go-chk2");
+  if(go2) go2.addEventListener("click",()=>{ if(typeof window.__showView==="function") window.__showView("chk", true); });
+
+  let vb = {x:0, y:0, w:W, h:H};
+  function setVb(){ svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`); }
+  function zoom(f, px, py){
+    const nw = Math.min(W*2.2, Math.max(W*0.42, vb.w/f));
+    const k = nw/vb.w;
+    const cx2 = px==null ? vb.x+vb.w/2 : vb.x+px*vb.w;
+    const cy2 = py==null ? vb.y+vb.h/2 : vb.y+py*vb.h;
+    vb = { x: cx2-(cx2-vb.x)*k, y: cy2-(cy2-vb.y)*k, w: nw, h: vb.h*k };
+    setVb();
+  }
+  d.querySelectorAll(".tm-ctl button").forEach(btn=>btn.addEventListener("click",()=>{
+    const a = btn.dataset.zoom;
+    if(a==="in") zoom(1.35); else if(a==="out") zoom(1/1.35);
+    else { vb = {x:0,y:0,w:W,h:H}; setVb(); }
+  }));
+  svg.addEventListener("wheel", e=>{ e.preventDefault(); zoom(e.deltaY<0?1.12:1/1.12, e.offsetX/(svg.clientWidth||1), e.offsetY/(svg.clientHeight||1)); }, {passive:false});
+  let drag = null;
+  svg.addEventListener("pointerdown", e=>{
+    drag = { x:e.clientX, y:e.clientY, vb:{...vb}, moved:false };
+    svg.classList.add("dragging");
+    try{ svg.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  svg.addEventListener("pointermove", e=>{
+    if(!drag) return;
+    const sc = vb.w / (svg.clientWidth || 1);
+    if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y) > 4) drag.moved = true;
+    vb = { ...vb, x: drag.vb.x - (e.clientX-drag.x)*sc, y: drag.vb.y - (e.clientY-drag.y)*sc };
+    setVb();
+  });
+  const endDrag = ()=>{ suppressClick = !!(drag && drag.moved); drag=null; svg.classList.remove("dragging"); };
+  svg.addEventListener("pointerup", endDrag);
+  svg.addEventListener("pointercancel", endDrag);
+
+  applyStage();
+  return d;
+}
+
 function renderResult(id, extra){
   const b=BUILDS.find(v=>v.id===id)||BUILDS[0];
   const a=(extra&&extra.a)||jget(KEY_ANS)||{};
@@ -1143,6 +1448,7 @@ function renderResult(id, extra){
   const ansLine = quizAnsLine(a);
   quizHost.appendChild(el(`<div class="panel tight" style="border-style:dashed"><p style="font-size:12.5px;color:var(--ink2)">${ansLine}</p></div>`));
   quizHost.appendChild(buildCard(b,{kicker:"너를 위한 스타터", alts:(extra&&extra.alts)||b.alt, altTitle:"비슷한 대안", root:b.id}));
+  quizHost.appendChild(constellation(b));
   quizHost.appendChild(roadmapBlock(b));
   const bar=el(`<div style="display:flex;justify-content:space-between;align-items:center;margin:2px 0 6px">
       <button class="linkbtn" id="q-again">↺ 다시 진단</button>
