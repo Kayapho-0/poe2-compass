@@ -1024,9 +1024,16 @@ window.POE2_KO.terms = {
     }).join("");
 
     /* 패널을 다시 그리기 전에, 이전 트리가 전체 화면인 채로 사라졌다면
-       body 스크롤 잠금과 키 이벤트가 남지 않도록 정리한다. */
+       body 스크롤 잠금·키 이벤트·화면 밖에 뜬 오버레이가 남지 않도록 정리한다. */
     document.body.classList.remove("tm-lock");
-    document.querySelectorAll(".tm-panel.tm-fs").forEach(function (x) { x.classList.remove("tm-fs"); });
+    document.querySelectorAll(".tm-panel.tm-fs").forEach(function (x) {
+      x.classList.remove("tm-fs");
+      x.querySelectorAll(".tm-fsbtn, .tm-ctl button[data-z='fs']").forEach(function (b) {
+        b.setAttribute("aria-pressed", "false");
+        var lb = b.querySelector(".lbl"); if (lb) lb.textContent = "크게 보기";
+      });
+      if (x.parentNode === document.body) x.parentNode.removeChild(x);
+    });
 
     var d = el(
       '<section class="panel tm-panel">' +
@@ -1385,6 +1392,7 @@ window.POE2_KO.terms = {
 
     /* ── 크게 보기 / 전체 화면 ─────────────────────────── */
     var fsKeyBound = false;
+    var fsSlot = null;
     function onFsKey(ev) {
       if (!d.isConnected) { unbindFsKey(); return; }
       if (ev.key === "Escape" || ev.key === "Esc") {
@@ -1407,6 +1415,19 @@ window.POE2_KO.terms = {
       if (on === isFs()) return;
       d.classList.toggle("tm-fs", on);
       document.body.classList.toggle("tm-lock", on);
+      /* 결과 뷰의 전환 애니메이션 때문에 조상에 transform 행렬이 남아 있으면
+         position:fixed가 뷰포트가 아닌 그 조상을 기준으로 잡힌다. 오버레이 동안만
+         패널을 body로 옮겼다가(원래 자리는 주석 노드로 표시) 닫을 때 돌려놓는다. */
+      if (on) {
+        if (!fsSlot) {
+          fsSlot = document.createComment("tm-panel-slot");
+          if (d.parentNode) d.parentNode.replaceChild(fsSlot, d);
+        }
+        document.body.appendChild(d);
+      } else if (fsSlot) {
+        if (fsSlot.parentNode) fsSlot.parentNode.replaceChild(d, fsSlot);
+        fsSlot = null;
+      }
       fsBtns.forEach(function (b) {
         b.setAttribute("aria-pressed", String(on));
         b.setAttribute("aria-label", on ? "크게 보기 닫기" : "트리를 크게 보기");
