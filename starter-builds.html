@@ -72,6 +72,7 @@
     <a href="#mismatch">난이도 ≠ 성능</a>
     <a href="#cards">스타터 카드 16</a>
     <a href="#split">평가가 갈리는 전직</a>
+    <a href="#keystones">키스톤 거리</a>
     <a href="#order">선택 순서</a>
     <a href="#faq">자주 묻는 질문</a>
   </div>
@@ -341,6 +342,43 @@
     <div class="note"><b>이렇게 읽으세요</b> — 티어리스트는 리그 초반 <b>“무난하게 밀리는가”</b>를 재는 도구입니다. 엔드게임 성능이나 내 취향과는 다른 축이라, 등급 하나로 결정하지 말고 카드의 <b>초반 시점</b>과 <b>주의점</b>을 같이 보세요.</div>
   </div>
 
+  <div class="rule"><span>NEAREST KEYSTONES</span></div>
+  <h2 class="sec" id="keystones">직업별로 가장 가까운 키스톤 — 1.0 실측 포인트</h2>
+  <div class="prose">
+    <p>키스톤은 빌드의 성격을 바꾸는 큰 노드 38개입니다. 중요한 건 “강한가”보다 <b>내 시작점에서 몇 포인트 걸리는가</b>입니다. 아래는 1.0 게임 파일에서 읽은 <b>시작점 → 키스톤 최단 포인트</b>입니다(1.0.0 기준, ExileDB 키스톤 목록). 같은 능력치 조합의 클래스는 시작 지점을 공유합니다.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>시작 지점</th><th>가장 가까운 키스톤</th><th>포인트</th><th>무엇을 바꾸나</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="3"><b>워리어</b><small>힘 15 · 민 7 · 지 7</small></td><td>Unwavering Stance (변함없는 자세)</td><td><b class="num">11</b></td><td>가벼운 기절 면역·질주 피격 완화, 대신 질주 이동속도 절반</td></tr>
+        <tr><td>Bulwark (방벽)</td><td><b class="num">12</b></td><td>구르는 동안 받는 피해 30% 감소</td></tr>
+        <tr><td>Resolute Technique (확고한 기술)</td><td><b class="num">13</b></td><td>정확도 2배, 치명타는 포기</td></tr>
+
+        <tr><td rowspan="3"><b>레인저 · 헌트리스</b><small>힘 7 · 민 15 · 지 7</small></td><td>Arcane Archery (비전 궁술)</td><td><b class="num">11</b></td><td>활을 들고 마법봉 동시 사용</td></tr>
+        <tr><td>Crimson Assault (진홍색 공격)</td><td><b class="num">12</b></td><td>출혈 격화·강도 50% 증가</td></tr>
+        <tr><td>Glancing Blows (비게내기)</td><td><b class="num">14</b></td><td>회피는 불운, 방어(Deflect)는 행운</td></tr>
+
+        <tr><td rowspan="3"><b>듀얼리스트 · 머서너리</b><small>힘 11 · 민 11 · 지 7</small></td><td>Bulwark (방벽)</td><td><b class="num">12</b></td><td>구르기 피해 감소</td></tr>
+        <tr><td>Crimson Assault (진홍색 공격)</td><td><b class="num">12</b></td><td>출혈 강화</td></tr>
+        <tr><td>Trarthan Ingenuity (트라투스의 기발함)</td><td><b class="num">12</b></td><td>근접 무기로 수류탄 사용</td></tr>
+
+        <tr><td rowspan="3"><b>쉐도우 · 몽크</b><small>힘 7 · 민 11 · 지 11</small></td><td>Arcane Archery (비전 궁술)</td><td><b class="num">11</b></td><td>활 + 마법봉</td></tr>
+        <tr><td>Eternal Youth (영원한 젊음)</td><td><b class="num">13</b></td><td>생명력 재충전, 플라스크 회복 50% 감소</td></tr>
+        <tr><td>Hollow Palm Technique (공허의 손아귀)</td><td><b class="num">13</b></td><td>맨손으로 육척봉급 공격</td></tr>
+
+        <tr><td rowspan="3"><b>위치 · 소서리스</b><small>힘 7 · 민 7 · 지 15</small></td><td>Conduit (도관)</td><td><b class="num">11</b></td><td>내 충전을 아군에게</td></tr>
+        <tr><td>Blackflame Covenant (검은화염 계약)</td><td><b class="num">13</b></td><td>화염 주문 → 카오스 전환</td></tr>
+        <tr><td>Indomitable Will (불굴의 의지)</td><td><b class="num">13</b></td><td>ES 기반 기절 임계값을 마나 기반으로</td></tr>
+
+        <tr><td rowspan="3"><b>드루이드</b><small>힘 11 · 민 7 · 지 11</small></td><td>Scarred Faith (상처 입은 믿음)</td><td><b class="num">9</b></td><td>전체 38개 중 가장 가까운 키스톤</td></tr>
+        <tr><td>Conduit (도관)</td><td><b class="num">11</b></td><td>내 충전을 아군에게</td></tr>
+        <tr><td>Indomitable Will (불굴의 의지)</td><td><b class="num">13</b></td><td>ES → 마나 임계값</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><b>쓰는 법</b> — 홈의 <a href="./index.html">30초 추천</a> 결과 화면에는 이 데이터로 그린 <b>별자리 맵</b>이 있습니다. 내 클래스 시작점에서 가까운 키스톤 10개를 거리순으로 보여 주고, 1~3단계 버튼으로 찍을 순서를 확인할 수 있습니다. 키스톤은 <b>선택</b>입니다 — 11~17포인트는 작은 노드 11~17개를 포기하는 비용이라, 대부분의 스타터는 여기까지 가지 않습니다.</div>
+
   <div class="rule"><span>ORDER OF CHOICE</span></div>
   <h2 class="sec" id="order">첫 캐릭터 선택 순서 — 이 다섯 단계면 끝</h2>
   <ol class="steps">
@@ -377,6 +415,7 @@
     <h4>SOURCES</h4>
     <div class="links">
       <a href="https://www.pathofexile.com/forum/view-thread/3999366" target="_blank" rel="noopener nofollow">GGG 1.0 출시 공지</a>
+      <a href="https://exiledb.com/passives/keystones" target="_blank" rel="noopener nofollow">키스톤 거리 데이터(1.0.0)</a>
       <a href="https://poe2.mgn.gg/1-0-patch-notes" target="_blank" rel="noopener nofollow">1.0 패치노트 요약</a>
       <a href="https://metaroad.gg/poe2/meta/poe2-1-0-league-starter-tier-list" target="_blank" rel="noopener nofollow">스타터 티어 대조</a>
       <a href="https://maxroll.gg/poe2" target="_blank" rel="noopener nofollow">Maxroll</a>
