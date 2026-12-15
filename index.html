@@ -436,6 +436,84 @@ ol.tm-list .pt{margin-left:auto; font-size:10px; color:var(--muted); flex:0 0 au
 
 p.tm-note{font-size:11px; color:var(--muted); margin-top:10px; line-height:1.6; border-top:1px dotted var(--line); padding-top:9px}
 p.tm-note b{color:var(--ink2)}
+
+/* ── PC 와이드 + 크게 보기(전체 화면) ────────────────── */
+.tm-head{align-items:flex-start}
+.tm-fsbtn{
+  margin-left:auto; flex:0 0 auto; display:inline-flex; align-items:center; gap:5px;
+  appearance:none; cursor:pointer; font-family:inherit; font-size:11.5px; font-weight:700;
+  color:var(--ink2); background:var(--panel3); border:1px solid var(--line);
+  border-radius:8px; padding:6px 9px; line-height:1.15; white-space:nowrap;
+  transition:border-color .15s, color .15s, background .15s;
+}
+.tm-fsbtn svg{width:12px; height:12px; flex:0 0 12px}
+.tm-fsbtn:hover{border-color:var(--gold); color:var(--gold)}
+.tm-fsbtn[aria-pressed="true"]{border-color:var(--gold); color:var(--gold); background:var(--gold-soft)}
+
+.tm-body{display:block; min-width:0}
+.tm-main{min-width:0}
+.tm-side{min-width:0}
+.tm-sidehead{
+  display:flex; align-items:baseline; gap:8px; margin:10px 0 2px;
+  font-family:"JetBrains Mono",monospace; font-size:9.5px; letter-spacing:.13em;
+  color:var(--muted); text-transform:uppercase;
+}
+.tm-sidehead b{font-family:Pretendard,system-ui,sans-serif; font-size:12px; letter-spacing:0; color:var(--ink2); font-weight:700}
+.tm-sidehead .cnt{margin-left:auto; font-size:10px; color:var(--gold)}
+.tm-side ol.tm-list{margin-top:6px}
+.tm-side .tm-list .tx b{font-size:12.5px}
+
+@media (min-width:860px){
+  /* 트리 패널은 페이지 컨테이너보다 넓게(최대 1360px / 94vw) 펼친다 */
+  .tm-panel{
+    --tmw:min(94vw,1360px);
+    width:var(--tmw); margin-left:calc((100% - var(--tmw)) / 2); margin-right:calc((100% - var(--tmw)) / 2);
+    padding:16px 18px 14px;
+  }
+  .tm-head h3{font-size:19px}
+  .tm-search{max-width:420px}
+  .tm-body:not(.no-side){
+    display:grid; align-items:start; gap:16px;
+    grid-template-columns:minmax(0,1fr) minmax(300px,30%);
+  }
+  .tm-body:not(.no-side) .tm-sidehead{margin-top:4px}
+  .tm-side{max-height:clamp(520px,68vh,760px); overflow:auto; padding-right:2px}
+  .tm-side::-webkit-scrollbar{width:7px}
+  .tm-side::-webkit-scrollbar-thumb{background:var(--line); border-radius:4px}
+  .tm-info{max-height:190px; overflow:auto}
+}
+
+/* 전체 화면 오버레이: 95vw × 90vh */
+.tm-panel.tm-fs{
+  position:fixed; z-index:1200; top:5vh; left:2.5vw; width:95vw; height:90vh;
+  margin:0; max-width:none; padding:12px 14px 13px;
+  display:flex; flex-direction:column; overflow:hidden;
+  border-radius:16px; border-color:var(--line);
+  background:linear-gradient(180deg,var(--panel) 0%,var(--panel2) 100%);
+  box-shadow:0 40px 90px -34px rgba(0,0,0,.85), 0 0 0 1px rgba(0,0,0,.25);
+}
+.tm-panel.tm-fs .tm-head{margin-bottom:8px}
+.tm-panel.tm-fs .tm-head h3{font-size:16px}
+.tm-panel.tm-fs .tm-search{max-width:360px; margin-bottom:6px}
+.tm-panel.tm-fs .tm-stages{margin-bottom:7px}
+.tm-panel.tm-fs .tm-note{display:none}
+.tm-panel.tm-fs .tm-body{flex:1 1 auto; min-height:0; display:grid; align-items:stretch; gap:14px;
+  grid-template-columns:minmax(0,1fr) minmax(280px,320px)}
+.tm-panel.tm-fs .tm-body.no-side{grid-template-columns:minmax(0,1fr)}
+.tm-panel.tm-fs .tm-main{display:flex; flex-direction:column; min-height:0}
+.tm-panel.tm-fs .tm-wrap{flex:1 1 auto; min-height:0}
+.tm-panel.tm-fs #tm-canvas{position:absolute; left:0; top:0; width:100%; height:100%}
+.tm-panel.tm-fs .tm-info{flex:0 0 auto; margin-top:8px; max-height:150px; overflow:auto}
+.tm-panel.tm-fs .tm-side{max-height:none; min-height:0; overflow:auto}
+.tm-panel.tm-fs .tm-sidehead{margin-top:0}
+body.tm-lock{overflow:hidden}
+
+@media (max-width:859px){
+  .tm-panel.tm-fs .tm-body{display:grid; grid-template-columns:minmax(0,1fr)}
+  .tm-panel.tm-fs .tm-side{display:none}
+  .tm-panel.tm-fs .tm-search{display:none}
+  .tm-panel.tm-fs .tm-info{max-height:28vh}
+}
 .tm-info .tm-back{
   margin-top:7px; appearance:none; cursor:pointer; font-family:inherit; font-size:11.5px;
   color:var(--gold); background:none; border:0; border-bottom:1px dotted var(--gold); padding:0 0 1px;
@@ -945,6 +1023,11 @@ window.POE2_KO.terms = {
         '<b>' + esc(s.stage) + '</b><small>' + esc(stageRange(s.label)) + '</small></button>';
     }).join("");
 
+    /* 패널을 다시 그리기 전에, 이전 트리가 전체 화면인 채로 사라졌다면
+       body 스크롤 잠금과 키 이벤트가 남지 않도록 정리한다. */
+    document.body.classList.remove("tm-lock");
+    document.querySelectorAll(".tm-panel.tm-fs").forEach(function (x) { x.classList.remove("tm-fs"); });
+
     var d = el(
       '<section class="panel tm-panel">' +
         '<div class="tm-head">' +
@@ -955,24 +1038,38 @@ window.POE2_KO.terms = {
             '<div class="tm-kv">PASSIVE TREE · 1.0.0 · ' + (verified ? "인게임 좌표" : "좌표만 실측") + '</div>' +
             '<h3><em>' + esc(CLASS_KO[cls] || cls) + '</em> 시작 — 인게임 트리에서 찍을 자리</h3>' +
           '</div>' +
+          '<button class="tm-fsbtn" type="button" aria-pressed="false" aria-label="트리를 크게 보기" title="크게 보기 (Esc로 닫기)">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>' +
+            '<span class="lbl">크게 보기</span>' +
+          '</button>' +
         '</div>' +
         '<div class="tm-search">' +
           '<input id="tm-q" type="search" inputmode="search" autocomplete="off" placeholder="노드 이름 검색 (영문 · 예: Engineering Enigma)" aria-label="패시브 노드 검색">' +
           '<div class="tm-res" id="tm-res" hidden></div>' +
         '</div>' +
         (stages.length ? '<div class="tm-stages" role="group" aria-label="레벨 단계">' + stageTabs + '</div>' : '') +
-        '<div class="tm-wrap">' +
-          '<canvas id="tm-canvas" aria-label="1.0 패시브 스킬 트리"></canvas>' +
-          '<div class="tm-ctl">' +
-            '<button data-z="in" aria-label="확대">+</button>' +
-            '<button data-z="out" aria-label="축소">−</button>' +
-            '<button data-z="fit" aria-label="경로에 맞추기">⌖</button>' +
-            '<button data-z="start" aria-label="시작 지점으로">◉</button>' +
+        '<div class="tm-body' + (stages.length ? '' : ' no-side') + '">' +
+          '<div class="tm-main">' +
+            '<div class="tm-wrap">' +
+              '<canvas id="tm-canvas" aria-label="1.0 패시브 스킬 트리"></canvas>' +
+              '<div class="tm-ctl">' +
+                '<button data-z="in" aria-label="확대">+</button>' +
+                '<button data-z="out" aria-label="축소">−</button>' +
+                '<button data-z="fit" aria-label="경로에 맞추기">⌖</button>' +
+                '<button data-z="start" aria-label="시작 지점으로">◉</button>' +
+                '<button data-z="fs" aria-label="트리를 크게 보기" aria-pressed="false">⛶</button>' +
+              '</div>' +
+              '<div class="tm-hud" id="tm-hud"></div>' +
+            '</div>' +
+            '<div class="tm-info" id="tm-info"></div>' +
           '</div>' +
-          '<div class="tm-hud" id="tm-hud"></div>' +
+          (stages.length
+            ? '<aside class="tm-side">' +
+                '<div class="tm-sidehead"><b>이 단계에서 찍는 노드</b><span class="cnt" id="tm-side-cnt"></span></div>' +
+                '<ol class="tm-list" id="tm-list"></ol>' +
+              '</aside>'
+            : '') +
         '</div>' +
-        '<div class="tm-info" id="tm-info"></div>' +
-        (stages.length ? '<ol class="tm-list" id="tm-list"></ol>' : '') +
         '<p class="tm-note" id="tm-note"></p>' +
       '</section>');
 
@@ -984,19 +1081,37 @@ window.POE2_KO.terms = {
     var resBox = d.querySelector("#tm-res");
     var q = d.querySelector("#tm-q");
     var note = d.querySelector("#tm-note");
+    var sideCnt = d.querySelector("#tm-side-cnt");
+    var fsBtns = d.querySelectorAll(".tm-fsbtn, .tm-ctl button[data-z='fs']");
     var ctx = canvas.getContext("2d");
 
     /* ── geometry ─────────────────────────────────────── */
     var cw = 320, ch = 320, dpr = 1;
     var view = { s: 0.05, ox: 0, oy: 0 };
+    var WIDE = window.matchMedia("(min-width: 860px)");
+
+    function isFs() { return d.classList.contains("tm-fs"); }
 
     function resize() {
       var rect = wrap.getBoundingClientRect();
+      var full = isFs();
       cw = Math.max(220, Math.round(rect.width));
-      ch = Math.round(Math.min(Math.max(cw * 0.92, 300), Math.min(window.innerHeight * 0.62, 520)));
+      if (full) {
+        /* 전체 화면: 캔버스가 .tm-wrap을 절대배치로 꽉 채우므로 높이는 레이아웃이 정한다 */
+        ch = Math.max(240, Math.round(rect.height));
+      } else if (WIDE.matches) {
+        /* PC: 높이 clamp(520px, 68vh, 760px) */
+        ch = Math.round(Math.min(760, Math.max(520, window.innerHeight * 0.68)));
+      } else {
+        ch = Math.round(Math.min(Math.max(cw * 0.92, 300), Math.min(window.innerHeight * 0.62, 520)));
+      }
       dpr = Math.min(3, window.devicePixelRatio || 1);
       canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
-      canvas.style.width = cw + "px"; canvas.style.height = ch + "px";
+      if (full) {
+        canvas.style.width = "100%"; canvas.style.height = "100%";
+      } else {
+        canvas.style.width = cw + "px"; canvas.style.height = ch + "px";
+      }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       draw();
     }
@@ -1264,7 +1379,52 @@ window.POE2_KO.terms = {
         else if (a === "out") zoomAt(1 / 1.35, cw / 2, ch / 2);
         else if (a === "fit") fitTo(verified && order.length ? order : [startId], 0.92);
         else if (a === "start") centerOn(startId, Math.max(0.09, view.s));
+        else if (a === "fs") setFs(!isFs());
       });
+    });
+
+    /* ── 크게 보기 / 전체 화면 ─────────────────────────── */
+    var fsKeyBound = false;
+    function onFsKey(ev) {
+      if (!d.isConnected) { unbindFsKey(); return; }
+      if (ev.key === "Escape" || ev.key === "Esc") {
+        if (!isFs()) return;
+        ev.preventDefault();
+        setFs(false);
+      }
+    }
+    function bindFsKey() {
+      if (fsKeyBound) return;
+      document.addEventListener("keydown", onFsKey); fsKeyBound = true;
+    }
+    function unbindFsKey() {
+      if (!fsKeyBound) return;
+      document.removeEventListener("keydown", onFsKey); fsKeyBound = false;
+    }
+
+    function setFs(on) {
+      on = !!on;
+      if (on === isFs()) return;
+      d.classList.toggle("tm-fs", on);
+      document.body.classList.toggle("tm-lock", on);
+      fsBtns.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(on));
+        b.setAttribute("aria-label", on ? "크게 보기 닫기" : "트리를 크게 보기");
+        b.title = on ? "닫기 (Esc)" : "크게 보기 (Esc로 닫기)";
+        b.classList.toggle("on", on);
+        var lb = b.querySelector(".lbl"); if (lb) lb.textContent = on ? "닫기" : "크게 보기";
+      });
+      if (on) bindFsKey(); else unbindFsKey();
+      requestAnimationFrame(function () {
+        resize();
+        if (verified && order.length) fitStage(); else draw();
+        if (on && fsBtns.length) fsBtns[0].focus({ preventScroll: true });
+      });
+    }
+
+    fsBtns.forEach(function (b) {
+      if (b.dataset.z === "fs") return; /* ctl 버튼은 위 핸들러가 처리 */
+      b.addEventListener("click", function () { setFs(!isFs()); });
     });
 
     /* ── info panel ────────────────────────────────────── */
@@ -1331,6 +1491,7 @@ window.POE2_KO.terms = {
     function renderList() {
       if (!verified || !list) return;
       var marks = stageMarks();
+      if (sideCnt) sideCnt.textContent = marks.length ? marks.length + "개" : "";
       if (!marks.length) { list.innerHTML = ""; return; }
       list.innerHTML = marks.map(function (m, i) {
         var n = nodeInfo(m.id, cls);
