@@ -451,6 +451,7 @@ p.tm-note b{color:var(--ink2)}
 .tm-fsbtn[aria-pressed="true"]{border-color:var(--gold); color:var(--gold); background:var(--gold-soft)}
 
 .tm-body{display:block; min-width:0}
+.tm-bar{display:block}
 .tm-main{min-width:0}
 .tm-side{min-width:0}
 .tm-sidehead{
@@ -471,7 +472,10 @@ p.tm-note b{color:var(--ink2)}
     padding:16px 18px 14px;
   }
   .tm-head h3{font-size:19px}
-  .tm-search{max-width:420px}
+  .tm-bar{display:flex; gap:10px; align-items:center}
+  .tm-bar .tm-search{flex:0 0 300px; max-width:300px; margin-bottom:9px}
+  .tm-bar .tm-stages{flex:1 1 auto; min-width:0; margin-bottom:9px}
+  .tm-panel.tm-fs .tm-bar .tm-search{flex:0 0 260px; max-width:260px}
   .tm-body:not(.no-side){
     display:grid; align-items:start; gap:16px;
     grid-template-columns:minmax(0,1fr) minmax(300px,30%);
@@ -1051,11 +1055,13 @@ window.POE2_KO.terms = {
             '<span class="lbl">크게 보기</span>' +
           '</button>' +
         '</div>' +
-        '<div class="tm-search">' +
-          '<input id="tm-q" type="search" inputmode="search" autocomplete="off" placeholder="노드 이름 검색 (영문 · 예: Engineering Enigma)" aria-label="패시브 노드 검색">' +
-          '<div class="tm-res" id="tm-res" hidden></div>' +
+        '<div class="tm-bar">' +
+          '<div class="tm-search">' +
+            '<input id="tm-q" type="search" inputmode="search" autocomplete="off" placeholder="노드 이름 검색 (영문 · 예: Engineering Enigma)" aria-label="패시브 노드 검색">' +
+            '<div class="tm-res" id="tm-res" hidden></div>' +
+          '</div>' +
+          (stages.length ? '<div class="tm-stages" role="group" aria-label="레벨 단계">' + stageTabs + '</div>' : '') +
         '</div>' +
-        (stages.length ? '<div class="tm-stages" role="group" aria-label="레벨 단계">' + stageTabs + '</div>' : '') +
         '<div class="tm-body' + (stages.length ? '' : ' no-side') + '">' +
           '<div class="tm-main">' +
             '<div class="tm-wrap">' +
