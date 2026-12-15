@@ -495,8 +495,9 @@ p.tm-note b{color:var(--ink2)}
   display:flex; flex-direction:column; overflow:hidden;
   border-radius:16px; border-color:var(--line);
   background:linear-gradient(180deg,var(--panel) 0%,var(--panel2) 100%);
-  box-shadow:0 0 0 100vmax rgba(20,14,8,.55), 0 40px 90px -34px rgba(0,0,0,.85);
+  box-shadow:0 40px 90px -34px rgba(0,0,0,.85);
 }
+.tm-scrim{position:fixed; inset:0; z-index:1199; background:rgba(20,14,8,.55)}
 .tm-panel.tm-fs .tm-head{margin-bottom:8px}
 .tm-panel.tm-fs .tm-head .tm-kv{display:none}
 .tm-panel.tm-fs .tm-head h3{font-size:16px}
@@ -1040,6 +1041,7 @@ window.POE2_KO.terms = {
       });
       if (x.parentNode === document.body) x.parentNode.removeChild(x);
     });
+    document.querySelectorAll(".tm-scrim").forEach(function (s) { if (s.parentNode) s.parentNode.removeChild(s); });
 
     var d = el(
       '<section class="panel tm-panel">' +
@@ -1402,7 +1404,7 @@ window.POE2_KO.terms = {
 
     /* ── 크게 보기 / 전체 화면 ─────────────────────────── */
     var fsKeyBound = false;
-    var fsSlot = null;
+    var fsSlot = null, fsScrim = null;
     function onFsKey(ev) {
       if (!d.isConnected) { unbindFsEvents(); return; }
       if (ev.key === "Escape" || ev.key === "Esc") {
@@ -1411,20 +1413,14 @@ window.POE2_KO.terms = {
         setFs(false);
       }
     }
-    function onFsOutside(ev) {
-      if (!d.isConnected) { unbindFsEvents(); return; }
-      if (isFs() && !d.contains(ev.target)) setFs(false);
-    }
     function bindFsEvents() {
       if (fsKeyBound) return;
       document.addEventListener("keydown", onFsKey);
-      document.addEventListener("pointerdown", onFsOutside, true);
       fsKeyBound = true;
     }
     function unbindFsEvents() {
       if (!fsKeyBound) return;
       document.removeEventListener("keydown", onFsKey);
-      document.removeEventListener("pointerdown", onFsOutside, true);
       fsKeyBound = false;
     }
 
@@ -1441,10 +1437,18 @@ window.POE2_KO.terms = {
           fsSlot = document.createComment("tm-panel-slot");
           if (d.parentNode) d.parentNode.replaceChild(fsSlot, d);
         }
+        fsScrim = document.createElement("div");
+        fsScrim.className = "tm-scrim";
+        fsScrim.setAttribute("aria-hidden", "true");
+        fsScrim.addEventListener("click", function () { setFs(false); });
+        document.body.appendChild(fsScrim);
         document.body.appendChild(d);
-      } else if (fsSlot) {
-        if (fsSlot.parentNode) fsSlot.parentNode.replaceChild(d, fsSlot);
-        fsSlot = null;
+      } else {
+        if (fsScrim) { if (fsScrim.parentNode) fsScrim.parentNode.removeChild(fsScrim); fsScrim = null; }
+        if (fsSlot) {
+          if (fsSlot.parentNode) fsSlot.parentNode.replaceChild(d, fsSlot);
+          fsSlot = null;
+        }
       }
       fsBtns.forEach(function (b) {
         b.setAttribute("aria-pressed", String(on));
