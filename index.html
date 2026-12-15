@@ -1141,7 +1141,9 @@ window.POE2_KO.terms = {
         if (n[3] < miny) miny = n[3]; if (n[3] > maxy) maxy = n[3];
       }
       if (minx > maxx) return;
-      var bw = Math.max(900, maxx - minx), bh = Math.max(900, maxy - miny);
+      /* 시작점(세계반지름 130)과 노드 라벨이 화면 가장자리에서 잘리지 않도록 여유 */
+      var MG = 200;
+      var bw = Math.max(900, (maxx - minx) + MG * 2), bh = Math.max(900, (maxy - miny) + MG * 2);
       var m = pad == null ? 0.90 : pad;
       view.s = Math.min(cw / bw, ch / bh) * m;
       view.ox = (minx + maxx) / 2 - cw / (2 * view.s);
@@ -1621,7 +1623,7 @@ window.POE2_KO.terms = {
       if (!verified || !stages.length) return;
       var s = stages[Math.min(state.stage, stages.length) - 1];
       if (!s) return;
-      fitTo(order.slice(0, s.to + 1), 0.86);
+      fitTo(order.slice(0, s.to + 1), 0.94);
     }
 
     requestAnimationFrame(function () {
