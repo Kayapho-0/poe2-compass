@@ -1352,10 +1352,6 @@ function constellation(b){
         <p>${esc(st.attr)}. 이 지점에서 가까운 쪽부터 찍으면 됩니다. 위쪽 금색 경로가 내 빌드가 찍을 순서, 동그라미는 시작점에서 가까운 키스톤(가운데일수록 가깝습니다)입니다. 노드를 눌러 이유를 보세요.</p>
       </div>
       <p class="tm-note">동그라미의 <b>위치(고리)</b>는 1.0 게임 파일에서 읽은 <b>시작점 → 키스톤 최단 포인트</b>(9·12·15·18p 고리)이고, 이름은 실제 1.0 키스톤입니다. <b>각도는 읽기 쉽게 다시 배치</b>한 것이라 게임 트리의 실제 좌표와는 다릅니다. 노드를 누르면 그 노드를 찍는 이유가 나옵니다.</p>
-      <button class="cta" id="go-chk2">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#i-shield"/></svg>
-        이 빌드로 1막 시작하기 · 생존 체크리스트
-      </button>
     </section>`);
 
   const svg = d.querySelector("#tm-svg");
@@ -1401,8 +1397,6 @@ function constellation(b){
     const g = e.target.closest(".node"); if(g){ e.preventDefault(); show(g.dataset.id); }
   });
   d.querySelectorAll(".tm-tab").forEach(t=>t.addEventListener("click",()=>{ stage = Number(t.dataset.stage); applyStage(); }));
-  const go2 = d.querySelector("#go-chk2");
-  if(go2) go2.addEventListener("click",()=>{ if(typeof window.__showView==="function") window.__showView("chk", true); });
 
   let vb = {x:0, y:0, w:W, h:H};
   function setVb(){ svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`); }
