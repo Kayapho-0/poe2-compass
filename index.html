@@ -1,0 +1,1257 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>POE2 입문 나침반 — 직업·스타터 빌드 30초 추천 (1.0 기준)</title>
+<meta name="description" content="패스 오브 엑자일 2(1.0) 입문자용 직업·스타터 빌드 30초 추천, 10개 클래스 도감, 액트별 생존 체크리스트. 2026-12-15 기준 패치 1.0.0.2.">
+<meta name="theme-color" content="#12100d">
+<link rel="canonical" href="https://kayapho-0.github.io/poe2-compass/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="POE2 입문 나침반">
+<meta property="og:title" content="POE2 입문 나침반 — 직업·스타터 빌드 30초 추천">
+<meta property="og:description" content="직업 고민 30초, 액트에서 막혔을 때 3분. POE2 1.0 입문자용 카드.">
+<meta property="og:url" content="https://kayapho-0.github.io/poe2-compass/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="POE2 입문 나침반 — 직업·스타터 빌드 30초 추천">
+<meta name="twitter:description" content="질문 4개로 직업·스타터 빌드, 결과에서 패시브 로드맵까지 이어지는 POE2 1.0 입문 카드.">
+<style>
+/* ── tokens ───────────────────────────────────────────── */
+:root{
+  color-scheme: light dark;
+  --bg:#f2e9d6; --bg2:#e7dbc0;
+  --panel:#fffdf6; --panel2:#f8f0dd; --panel3:#f1e6cd;
+  --ink:#231c12; --ink2:#584c3b; --muted:#77684e;
+  --gold:#8a6a18; --gold2:#b28c2a; --gold-soft:rgba(138,106,24,.14);
+  --crimson:#8d2523; --crimson-soft:rgba(141,37,35,.09);
+  --line:#d8c6a0; --line2:#e8dcc0;
+  --shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 8px 22px -14px rgba(60,42,10,.55);
+  --scrim:rgba(35,28,18,.55);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#100e0b; --bg2:#16120d;
+    --panel:#1a1610; --panel2:#211b13; --panel3:#272016;
+    --ink:#f1e7d3; --ink2:#c8bba3; --muted:#94856c;
+    --gold:#d9b158; --gold2:#eed08a; --gold-soft:rgba(217,177,88,.13);
+    --crimson:#d05045; --crimson-soft:rgba(208,80,69,.12);
+    --line:#3a2f21; --line2:#2a2218;
+    --shadow:0 1px 0 rgba(255,255,255,.035) inset, 0 10px 26px -18px #000;
+    --scrim:rgba(0,0,0,.6);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; padding:0;
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  background:
+    radial-gradient(120% 60% at 50% -10%, var(--gold-soft), transparent 60%),
+    radial-gradient(90% 40% at 100% 0%, var(--crimson-soft), transparent 55%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+  color:var(--ink);
+  font-size:16px; line-height:1.6;
+  word-break:keep-all;
+  padding-bottom:calc(28px + env(safe-area-inset-bottom));
+}
+h1,h2,h3,h4{margin:0; line-height:1.25; font-weight:400}
+p{margin:0}
+a{color:var(--gold); text-decoration:none; border-bottom:1px solid var(--gold-soft)}
+b,strong{font-weight:700}
+.num{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace; font-variant-numeric:tabular-nums}
+
+/* ── shell ────────────────────────────────────────────── */
+.wrap{max-width:720px; margin:0 auto; padding:0 16px}
+header.mast{position:relative; overflow:hidden; padding:26px 0 14px}
+.mast .rose{
+  position:absolute; right:-46px; top:-30px; width:190px; height:190px;
+  color:var(--gold); opacity:.10; pointer-events:none;
+}
+.kicker{
+  font-family:"JetBrains Mono",monospace; font-size:10.5px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--muted); display:flex; gap:8px; align-items:center;
+}
+.kicker .dot{width:5px;height:5px;background:var(--crimson);border-radius:50%}
+h1.app{
+  font-family:"Do Hyeon","Black Han Sans",sans-serif; font-size:clamp(26px,7.6vw,34px);
+  letter-spacing:.01em; margin:8px 0 6px; color:var(--ink);
+}
+h1.app em{font-style:normal; color:var(--gold)}
+.mast p.lede{color:var(--ink2); font-size:13.5px; max-width:34em}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px}
+.chip{
+  font-family:"JetBrains Mono",monospace; font-size:10.5px; letter-spacing:.02em;
+  border:1px solid var(--line); border-radius:999px; padding:3px 9px;
+  color:var(--ink2); background:var(--panel2);
+}
+.chip.hot{border-color:var(--crimson); color:var(--crimson)}
+
+/* nav */
+nav.tabs{
+  position:sticky; top:0; z-index:20;
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  background:var(--bg);
+  background:color-mix(in srgb, var(--bg) 80%, transparent);
+  border-bottom:1px solid var(--line);
+}
+nav.tabs .inner{display:flex; max-width:720px; margin:0 auto; padding:0 8px}
+nav.tabs button{
+  flex:1 1 0; min-width:0; appearance:none; background:none; border:0; cursor:pointer;
+  font-family:Pretendard,sans-serif; font-size:13.5px; color:var(--muted);
+  padding:12px 4px 10px; position:relative; font-weight:600; letter-spacing:-.01em;
+}
+nav.tabs button[aria-selected="true"]{color:var(--ink)}
+nav.tabs button[aria-selected="true"]::after{
+  content:""; position:absolute; left:14%; right:14%; bottom:0; height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+main{padding-top:18px}
+.view{display:none}
+.view.on{display:block; animation:fade .28s ease both}
+@keyframes fade{from{opacity:0; transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ── cards / panels ───────────────────────────────────── */
+.panel{
+  background:linear-gradient(180deg,var(--panel) 0%,var(--panel2) 100%);
+  border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow);
+  padding:16px; margin-bottom:14px; position:relative;
+}
+.panel.tight{padding:13px 14px}
+.rule{display:flex; align-items:center; gap:10px; color:var(--gold); margin:22px 0 12px}
+.rule::before,.rule::after{content:""; height:1px; flex:1; background:linear-gradient(90deg,transparent,var(--line),transparent)}
+.rule span{font-family:"JetBrains Mono",monospace; font-size:10.5px; letter-spacing:.18em; text-transform:uppercase}
+.sec-title{font-family:"Do Hyeon",sans-serif; font-size:20px; margin:2px 0 4px}
+.sec-sub{font-size:12.5px; color:var(--muted); margin-bottom:12px}
+
+/* ── quiz ─────────────────────────────────────────────── */
+.quiz-shell{max-width:620px; margin:0 auto}
+.qbar{display:flex; gap:6px; margin-bottom:14px}
+.qbar i{flex:1; height:3px; border-radius:2px; background:var(--line2); transition:background .3s}
+.qbar i.on{background:var(--gold)}
+.qbar i.done{background:var(--gold2)}
+.qstep{font-family:"JetBrains Mono",monospace; font-size:10.5px; color:var(--muted); letter-spacing:.12em}
+h2.q{font-family:"Do Hyeon",sans-serif; font-size:22px; margin:6px 0 16px}
+.opts{display:grid; gap:9px}
+@media (min-width:560px){.opts.two{grid-template-columns:1fr 1fr}}
+button.opt{
+  display:flex; align-items:center; gap:12px; width:100%; text-align:left; cursor:pointer;
+  background:var(--panel); border:1px solid var(--line); border-radius:12px;
+  padding:13px 14px; color:var(--ink); font-family:inherit; font-size:15px;
+  transition:border-color .18s, transform .12s, background .18s;
+}
+button.opt:hover{border-color:var(--gold2)}
+button.opt:active{transform:scale(.985)}
+button.opt .ic{width:22px;height:22px;flex:0 0 22px;color:var(--gold);stroke-width:1.6}
+button.opt .ol{flex:1; min-width:0}
+button.opt .ol b{display:block; font-size:15px; font-weight:700}
+button.opt .ol small{display:block; color:var(--muted); font-size:11.5px; font-weight:500; margin-top:1px}
+button.opt .arw{color:var(--line); font-family:"JetBrains Mono",monospace}
+.qfoot{display:flex; justify-content:space-between; align-items:center; margin-top:14px}
+.linkbtn{
+  appearance:none;background:none;border:0;padding:6px 2px;cursor:pointer;
+  font-family:"JetBrains Mono",monospace; font-size:11.5px; letter-spacing:.06em;
+  color:var(--muted); border-bottom:1px solid transparent;
+}
+.linkbtn:hover{color:var(--gold)}
+
+/* ── result card ──────────────────────────────────────── */
+.buildcard{padding:0; overflow:hidden}
+.bc-top{
+  display:flex; gap:14px; align-items:center; padding:16px;
+  background:
+    radial-gradient(120% 140% at 0% 0%, var(--gold-soft), transparent 55%),
+    linear-gradient(180deg,var(--panel2),var(--panel));
+  border-bottom:1px solid var(--line);
+}
+.bc-compass{width:56px;height:56px;flex:0 0 56px;color:var(--gold)}
+.bc-compass .needle{transform-box:view-box; transform-origin:32px 32px}
+.bc-kicker{font-family:"JetBrains Mono",monospace; font-size:10px; letter-spacing:.16em; color:var(--muted); text-transform:uppercase}
+.bc-title{font-family:"Do Hyeon",sans-serif; font-size:24px; margin-top:2px}
+.bc-title small{font-family:Pretendard,sans-serif; font-size:12px; color:var(--muted); font-weight:500; display:block; letter-spacing:0; margin-top:2px}
+.tier{
+  margin-left:auto; align-self:flex-start; min-width:38px; text-align:center;
+  font-family:"Do Hyeon",sans-serif; font-size:22px; line-height:1;
+  padding:7px 9px 8px; border-radius:10px; border:1px solid var(--gold);
+  color:var(--gold); background:var(--gold-soft);
+}
+.tier.b{border-color:var(--line); color:var(--muted); background:var(--panel3)}
+.bc-body{padding:14px 16px 16px}
+.spec{display:grid; gap:0; margin-bottom:12px}
+.spec div{display:flex; gap:12px; padding:7px 0; border-bottom:1px dotted var(--line); font-size:13.5px}
+.spec div:last-child{border-bottom:0}
+.spec dt,.spec span.k{flex:0 0 74px; color:var(--muted); font-size:11.5px; letter-spacing:.04em; padding-top:2px}
+.spec span.v{flex:1; min-width:0}
+.gemrow{display:flex; flex-wrap:wrap; gap:5px; margin:2px 0 12px}
+.gem{
+  font-size:11.5px; padding:3px 8px; border-radius:6px;
+  background:var(--panel3); border:1px solid var(--line); color:var(--ink2);
+}
+.gem.main{border-color:var(--gold); color:var(--gold); background:var(--gold-soft); font-weight:600}
+.why{font-size:13.5px; color:var(--ink2); border-left:2px solid var(--gold2); padding-left:11px; margin-bottom:12px}
+.caution{
+  font-size:12.5px; color:var(--crimson); background:var(--crimson-soft);
+  border:1px solid color-mix(in srgb, var(--crimson) 28%, transparent);
+  border-radius:9px; padding:9px 11px; margin-bottom:8px;
+}
+.caution b{font-weight:700}
+.alt{margin-top:14px; padding-top:12px; border-top:1px solid var(--line)}
+.alt h4{font-size:11.5px; letter-spacing:.12em; color:var(--muted); font-family:"JetBrains Mono",monospace; text-transform:uppercase; margin-bottom:7px}
+.alt a{
+  display:flex; gap:10px; align-items:baseline; font-size:13px; color:var(--ink);
+  border:0; border-bottom:1px dotted var(--line); padding:7px 0; text-decoration:none;
+}
+.alt a:last-child{border-bottom:0}
+.alt a .t{font-family:"JetBrains Mono",monospace; font-size:10.5px; color:var(--gold); flex:0 0 20px}
+.alt a .m{flex:1; min-width:0}
+.alt a .m small{display:block; color:var(--muted); font-size:11px}
+
+/* ── class codex ──────────────────────────────────────── */
+.legend{
+  display:flex; gap:12px; flex-wrap:wrap; font-size:11px; color:var(--muted);
+  margin:-4px 0 12px; font-family:"JetBrains Mono",monospace;
+}
+.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:5px;vertical-align:1px}
+.class-grid{display:grid; gap:10px}
+details.cls{
+  background:linear-gradient(180deg,var(--panel),var(--panel2));
+  border:1px solid var(--line); border-radius:13px; box-shadow:var(--shadow); overflow:hidden;
+}
+details.cls[open]{border-color:var(--gold2)}
+details.cls > summary{
+  list-style:none; cursor:pointer; padding:13px 14px; display:flex; gap:12px; align-items:center;
+}
+details.cls > summary::-webkit-details-marker{display:none}
+.cls-av{
+  width:38px;height:38px;flex:0 0 38px;border-radius:10px; display:grid; place-items:center;
+  background:var(--panel3); border:1px solid var(--line); color:var(--gold);
+}
+.cls-av svg{width:20px;height:20px;stroke-width:1.6}
+.cls-nm{flex:1; min-width:0}
+.cls-nm b{font-family:"Do Hyeon",sans-serif; font-size:17px; font-weight:400; display:block}
+.cls-nm small{font-size:11px; color:var(--muted); display:block; margin-top:1px}
+.ease{display:flex; gap:3px; align-items:center}
+.ease i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.ease i.f{background:var(--gold2)}
+.ease.bad i.f{background:var(--crimson)}
+.ease-lbl{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--muted);margin-top:2px;text-align:right}
+.cls-body{padding:0 14px 14px; border-top:1px solid var(--line2); padding-top:12px}
+.asc-list{display:flex; flex-wrap:wrap; gap:5px; margin-bottom:10px}
+.asc{font-size:11.5px; padding:3px 8px; border-radius:999px; border:1px solid var(--line); color:var(--ink2); background:var(--panel3)}
+.asc.pick{border-color:var(--gold); color:var(--gold); background:var(--gold-soft); font-weight:600}
+.mini{border-top:1px dotted var(--line); padding-top:9px; margin-top:9px}
+.mini:first-of-type{border-top:0; margin-top:0; padding-top:0}
+.mini h5{
+  font-size:13.5px; margin:0 0 3px; font-weight:700; display:flex; gap:7px; align-items:center; flex-wrap:wrap;
+}
+.mini h5 .t2{
+  font-family:"JetBrains Mono",monospace; font-size:9.5px; letter-spacing:.04em;
+  padding:1px 5px; border-radius:4px; border:1px solid var(--gold); color:var(--gold);
+}
+.mini h5 .t2.b{border-color:var(--line); color:var(--muted)}
+.mini p{font-size:12.5px; color:var(--ink2)}
+.mini p.warn{color:var(--crimson); margin-top:4px}
+
+/* ── checklist ────────────────────────────────────────── */
+.triage{display:grid; gap:9px; margin-bottom:6px}
+@media (min-width:640px){.triage{grid-template-columns:1fr 1fr}}
+.tr{border:1px solid color-mix(in srgb,var(--crimson) 26%,var(--line)); border-radius:11px; padding:11px 12px; background:var(--crimson-soft)}
+.tr h4{font-size:13px; color:var(--crimson); font-weight:700; display:flex; gap:7px; align-items:center}
+.tr h4 span{font-family:"JetBrains Mono",monospace; font-size:10px; opacity:.8}
+.tr p{font-size:12.5px; color:var(--ink2); margin-top:3px}
+.tr p b{color:var(--ink)}
+
+.prog{display:flex; align-items:center; gap:12px; margin:4px 0 14px}
+.progbar{flex:1; height:6px; border-radius:4px; background:var(--line2); overflow:hidden}
+.progbar i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--gold2),var(--gold)); transition:width .35s}
+.prog .pn{font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--ink2); min-width:48px; text-align:right}
+.chk-groups{display:grid; gap:12px}
+@media (min-width:760px){.chk-groups{grid-template-columns:1fr 1fr; align-items:start}}
+@media (min-width:860px){
+  .wrap{max-width:900px}
+  nav.tabs .inner{max-width:900px}
+  .class-grid{grid-template-columns:1fr 1fr; align-items:start}
+  .quiz-shell{max-width:600px}
+}
+.act{background:linear-gradient(180deg,var(--panel),var(--panel2)); border:1px solid var(--line); border-radius:13px; box-shadow:var(--shadow); overflow:hidden}
+.act-h{display:flex; align-items:center; gap:9px; padding:11px 13px; border-bottom:1px solid var(--line2)}
+.act-h .n{font-family:"JetBrains Mono",monospace; font-size:10.5px; color:var(--gold); border:1px solid var(--line); border-radius:5px; padding:1px 5px}
+.act-h h3{font-family:"Do Hyeon",sans-serif; font-size:15.5px; flex:1}
+.act-h .c{font-family:"JetBrains Mono",monospace; font-size:10.5px; color:var(--muted)}
+ul.chk{list-style:none; margin:0; padding:6px 0}
+ul.chk li{border-bottom:1px dotted var(--line2)}
+ul.chk li:last-child{border-bottom:0}
+label.ci{display:flex; gap:10px; padding:10px 13px; cursor:pointer; align-items:flex-start}
+label.ci input{position:absolute; opacity:0; width:0; height:0}
+label.ci .bx{
+  flex:0 0 18px; width:18px; height:18px; margin-top:2px; border-radius:5px;
+  border:1.5px solid var(--line); background:var(--panel); position:relative; transition:all .18s;
+}
+label.ci .bx::after{
+  content:""; position:absolute; left:5px; top:1px; width:5px; height:10px;
+  border-right:2px solid var(--panel); border-bottom:2px solid var(--panel);
+  transform:rotate(40deg) scale(.5); transform-origin:center;
+  opacity:0; transition:opacity .16s, transform .16s;
+}
+label.ci input:checked + .bx{border-color:var(--gold); background:var(--gold)}
+label.ci input:checked + .bx::after{opacity:1; transform:rotate(40deg) scale(1)}
+label.ci .tx{flex:1; min-width:0}
+label.ci .tx b{display:block; font-size:13.5px; font-weight:600; transition:opacity .2s}
+label.ci .tx em{display:block; font-style:normal; font-size:11.5px; color:var(--gold); margin-top:2px}
+label.ci .tx small{display:block; font-size:11.5px; color:var(--muted); margin-top:2px; line-height:1.5}
+label.ci input:checked ~ .tx b{opacity:.45; text-decoration:line-through; text-decoration-color:var(--gold2)}
+label.ci input:checked ~ .tx em{opacity:.5}
+label.ci input:focus-visible + .bx{outline:2px solid var(--gold2); outline-offset:2px}
+
+/* ── roadmap (result → next step) ─────────────────────── */
+.road{margin-top:14px}
+.road-head{display:flex; gap:10px; align-items:center; margin-bottom:2px}
+.road-head .kv{font-family:"JetBrains Mono",monospace; font-size:10px; letter-spacing:.14em; color:var(--muted); text-transform:uppercase}
+.road-head h3{font-family:"Do Hyeon",sans-serif; font-size:19px; margin-top:2px}
+.road-head h3 em{font-style:normal; color:var(--gold)}
+.road-h{font-family:"JetBrains Mono",monospace; font-size:10.5px; letter-spacing:.13em; color:var(--gold); text-transform:uppercase; margin:16px 0 10px; display:flex; gap:8px; align-items:center}
+.road-h::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,var(--line),transparent)}
+ol.steps{list-style:none; margin:0; padding:0 0 0 3px; position:relative}
+ol.steps::before{content:""; position:absolute; left:14px; top:9px; bottom:16px; width:1.5px; background:linear-gradient(180deg,var(--gold2),var(--line)); opacity:.6}
+ol.steps li{position:relative; display:flex; gap:11px; padding-bottom:12px}
+ol.steps li:last-child{padding-bottom:0}
+ol.steps .node{
+  flex:0 0 23px; width:23px; height:23px; border-radius:50%; border:1.5px solid var(--gold);
+  background:var(--panel); color:var(--gold); display:grid; place-items:center;
+  font-family:"JetBrains Mono",monospace; font-size:10.5px; z-index:1;
+}
+ol.steps li:last-child .node{background:var(--gold); color:var(--panel); border-color:var(--gold)}
+ol.steps .txt{flex:1; min-width:0; padding-top:1px}
+ol.steps .txt b{display:block; font-size:12.5px; font-weight:700}
+ol.steps .txt small{display:block; font-size:12px; color:var(--ink2); line-height:1.55; margin-top:1px}
+ol.flow{list-style:none; margin:0; padding:0; display:grid; gap:7px}
+ol.flow li{display:flex; gap:9px; align-items:flex-start; border:1px solid var(--line2); border-radius:10px; background:var(--panel3); padding:8px 10px}
+ol.flow .tag{
+  flex:0 0 auto; font-family:"JetBrains Mono",monospace; font-size:10px; letter-spacing:.02em;
+  color:var(--gold); border:1px solid var(--gold-soft); background:var(--panel); border-radius:5px; padding:1px 6px; margin-top:2px;
+}
+ol.flow .txt{flex:1; min-width:0; font-size:12.5px; color:var(--ink2); line-height:1.55}
+ol.flow .txt b{color:var(--ink)}
+.road-note{font-size:11.5px; color:var(--muted); border-top:1px dotted var(--line); padding-top:9px; margin-top:12px; line-height:1.6}
+button.cta{
+  width:100%; margin-top:12px; appearance:none; cursor:pointer; font-family:inherit; font-size:14px; font-weight:700;
+  color:var(--panel); background:linear-gradient(180deg,var(--gold2),var(--gold)); border:0; border-radius:11px;
+  padding:13px 14px; display:flex; align-items:center; justify-content:center; gap:8px; box-shadow:var(--shadow);
+}
+button.cta:active{transform:scale(.99)}
+button.cta .ic{width:17px;height:17px;stroke-width:2}
+
+/* footer */
+footer{margin-top:26px; padding-top:14px; border-top:1px solid var(--line); font-size:11.5px; color:var(--muted)}
+footer h4{font-family:"JetBrains Mono",monospace; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink2); margin-bottom:7px}
+footer .links{display:flex; flex-wrap:wrap; gap:4px 14px; margin-bottom:10px}
+footer nav.pages{display:flex; flex-wrap:wrap; gap:5px 13px; margin:0 0 12px; padding:0 0 12px; border-bottom:1px dotted var(--line)}
+footer nav.pages a{font-size:12px; font-weight:600}
+footer p{line-height:1.65}
+.sig{font-family:"Do Hyeon",sans-serif; color:var(--gold); font-size:13px; margin-top:12px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-sword" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.5 9.5 14.5"/><path d="M20.5 3.5h-4M20.5 3.5v4"/><path d="m7 13 4 4"/><path d="M6 15.5 3 21l5.5-3"/></symbol>
+<symbol id="i-bow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5c7 3.5 10 9 10.5 17"/><path d="M6.5 3.5 17 20.5"/><path d="M3.5 11.5h11"/><path d="m11 8.5 3.5 3-3.5 3"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v6M12 15.5v6M4 7.3l5.2 3M14.8 13.7l5.2 3M4 16.7l5.2-3M14.8 10.3l5.2-3"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-skull" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8a7.2 7.2 0 0 1 7.2 7.2c0 2.5-1.2 3.8-2.2 4.9-.5.5-.8 1-.8 1.7v1.6H7.8v-1.6c0-.7-.3-1.2-.8-1.7-1-1.1-2.2-2.4-2.2-4.9A7.2 7.2 0 0 1 12 2.8Z"/><path d="M9.3 18.2v3M14.7 18.2v3"/><circle cx="9.6" cy="10" r="1.2"/><circle cx="14.4" cy="10" r="1.2"/></symbol>
+<symbol id="i-claw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5c1-6 4.5-9.5 9-11M8.8 20.5c1-5 4-8 8-9.2M13.5 20.8c.8-3.8 3-6.2 6-7.4"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 20 6v6.2c0 4.6-3.8 7.8-8 9-4.2-1.2-8-4.4-8-9V6Z"/><path d="M12 2.8v18.4"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5 5 13.5h6L9.5 21.5 19 10h-6z"/></symbol>
+<symbol id="i-feather" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 4.5c0 8-6 13.5-14 15.5"/><path d="M5.5 20c-1.2-4.4 1.8-8.6 6-9.6"/><path d="M4.5 4.5c6.5.5 12 4.5 12.5 10"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v17M4 7.5h16"/><path d="M4 7.5 1.5 14h5z"/><path d="M20 7.5 17.5 14h5z"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8c4 4.5 6.2 6.6 6.2 10.4a6.2 6.2 0 0 1-12.4 0c0-2.6 1.6-4.6 3.9-6.6 0 2.8 1.9 3.2 1.9 3.2s1.2-3.4.4-7Z"/></symbol>
+<symbol id="i-gem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6 20.2 9 12 21.4 3.8 9Z"/><path d="M3.8 9h16.4M12 2.6v18.8"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="m15.6 8.4-2 5.2-5.2 2 2-5.2z"/></symbol>
+<symbol id="i-staff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21 15 7"/><circle cx="17" cy="5.4" r="3"/><path d="M11.5 12.5 8.5 15"/></symbol>
+</defs></svg>
+
+<header class="mast">
+  <div class="wrap">
+    <svg class="rose" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.1">
+      <circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="9"/>
+      <path d="M50 2v96M2 50h96M16 16l68 68M84 16 16 84"/>
+      <path d="M50 22 58 50 50 78 42 50Z" fill="currentColor" opacity=".5" stroke="none"/>
+    </svg>
+    <div class="kicker"><span class="dot"></span> PATH OF EXILE 2 · 패치 1.0.0.2</div>
+    <h1 class="app">POE2 <em>입문 나침반</em></h1>
+    <p class="lede">직업 고민은 30초, 막혔을 때는 3분. 1.0 정식 출시(한국 시간 2026-12-12 04:00) 기준으로 정리한 입문자용 카드.</p>
+    <div class="chips">
+      <span class="chip">클래스 <b class="num">10</b> · 전직 <b class="num">26</b></span>
+      <span class="chip">캠페인 <b class="num">6</b>막</span>
+      <span class="chip hot">2026-12-15 기준</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="메뉴">
+  <div class="inner">
+    <button role="tab" data-view="quiz" aria-selected="true">30초 추천</button>
+    <button role="tab" data-view="cls" aria-selected="false">직업 도감</button>
+    <button role="tab" data-view="chk" aria-selected="false">생존 체크</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- ══════════ 1. QUIZ ══════════ -->
+  <section class="view on" id="view-quiz">
+    <div class="quiz-shell" id="quiz-app"></div>
+    <!-- [AD SLOT] 애드센스 반응형 광고 자리 — 배포 시 여기에 광고 코드를 넣으세요 -->
+  </section>
+
+  <!-- ══════════ 2. CLASS CODEX ══════════ -->
+  <section class="view" id="view-cls">
+    <h2 class="sec-title">직업별 입문 난이도 &amp; 스타터 도감</h2>
+    <p class="sec-sub">클래스를 누르면 전직·추천 스타터·주의점이 열립니다. 앞의 점은 <b>입문자가 체감하는 클래스 난이도</b>(한국 커뮤니티 순위), 배지는 <b>1.0 첫 주 스타터 평가</b>(퍼브건 티어리스트 기준)입니다. 이 둘은 다를 수 있습니다.</p>
+    <div class="legend"><span><i style="background:var(--gold)"></i>난이도 점 3개 = 어려움</span><span><i style="background:var(--crimson)"></i>점 2~3개는 두 번째 캐릭터 권장</span></div>
+    <div class="class-grid" id="class-app"></div>
+  </section>
+
+  <!-- ══════════ 3. CHECKLIST ══════════ -->
+  <section class="view" id="view-chk">
+    <h2 class="sec-title">액트에서 막혔을 때 — 3분 진단</h2>
+    <p class="sec-sub">액트에서 막히는 원인은 거의 이 넷 중 하나입니다. 순서대로 확인하세요.</p>
+    <div class="triage">
+      <div class="tr"><h4><svg class="ic" width="16" height="16"><use href="#i-sword"/></svg><span>01</span> 무기가 낡았나</h4><p>무기 베이스가 <b>지역 레벨보다 10레벨 이상</b> 뒤처지면 딜이 안 박힙니다. 레벨 6~10마다 교체. 마을 상점은 <b>레벨업할 때마다</b> 품목이 새로고침됩니다.</p></div>
+      <div class="tr"><h4><svg class="ic" width="16" height="16"><use href="#i-shield"/></svg><span>02</span> 저항이 0%인가</h4><p>액트 보스를 잡을 때마다 원소 저항이 <b>-10%</b>씩 깎입니다. 보스 속성(1막 냉기·2막 번개)에 맞춰 챙기고, <b>음수는 절대 금지</b>. 목표 75%.</p></div>
+      <div class="tr"><h4><svg class="ic" width="16" height="16"><use href="#i-gem"/></svg><span>03</span> 젬이 안 컸나</h4><p>젬은 쓰면 크지 않습니다. <b>더 높은 레벨 미가공 젬</b>을 먹여야 큽니다. "액트 2인데 5레벨 젬"이 가장 흔한 실수.</p></div>
+      <div class="tr"><h4><svg class="ic" width="16" height="16"><use href="#i-compass"/></svg><span>04</span> 영구 보상 놓쳤나</h4><p>지도에 <b>+ 아이콘</b>이 남아 있으면 아직 안 받은 보상입니다. 정신력·저항·생명력·패시브 포인트는 <b>캐릭터마다 다시</b> 챙겨야 합니다.</p></div>
+    </div>
+
+    <div class="rule"><span>CAMPAIGN CHECKLIST</span></div>
+    <h2 class="sec-title">입문자 필수 생존 체크리스트</h2>
+    <p class="sec-sub">누르면 저장됩니다. 다음에 열어도 체크 상태가 남아 있어요.</p>
+    <div class="prog">
+      <div class="progbar"><i id="prog-fill"></i></div>
+      <div class="pn num" id="prog-num">0 / 0</div>
+    </div>
+    <div class="chk-groups" id="chk-app"></div>
+    <div style="margin-top:14px; display:flex; justify-content:flex-end">
+      <button class="linkbtn" id="reset-chk">체크 전체 초기화</button>
+    </div>
+    <div class="panel tight" style="margin-top:18px">
+      <p style="font-size:12.5px; color:var(--ink2)"><b style="color:var(--ink)">정신력 총 100</b> — 액트1 연무 속의 왕 <span class="num">+30</span> · 액트3 이그나그두크 <span class="num">+30</span> · <b style="color:var(--ink)">액트5 블라이트의 심장 <span class="num">+40</span></b>. 마지막 40은 1.0에서 인터루드(산 크리아르)에서 액트5로 옮겨졌습니다. 예전 목록은 틀린 곳을 알려줍니다.</p>
+    </div>
+  </section>
+
+  <!-- [AD SLOT] 본문 하단 광고 자리 -->
+
+  <footer>
+    <nav class="pages" aria-label="사이트 페이지">
+      <a href="https://kayapho-0.github.io/poe2-compass/starter-builds.html">스타터 티어 16종</a>
+      <a href="https://kayapho-0.github.io/poe2-compass/spirit-guide.html">정신력 100</a>
+      <a href="https://kayapho-0.github.io/poe2-compass/act-survival.html">액트 막힘 해결</a>
+      <a href="https://kayapho-0.github.io/poe2-compass/about.html">사이트 소개</a>
+    </nav>
+    <h4>SOURCES</h4>
+    <div class="links">
+      <a href="https://poe2.mgn.gg/1-0-patch-notes" target="_blank" rel="noopener">1.0 패치노트</a>
+      <a href="https://mobalytics.gg/poe-2" target="_blank" rel="noopener">Mobalytics</a>
+      <a href="https://maxroll.gg/poe2" target="_blank" rel="noopener">Maxroll</a>
+      <a href="https://poe2db.tw/" target="_blank" rel="noopener">PoE2DB</a>
+      <a href="https://poe2gg.com/" target="_blank" rel="noopener">POE2GG (한국어 DB)</a>
+      <a href="https://poe.ninja/poe2" target="_blank" rel="noopener">poe.ninja</a>
+    </div>
+    <p>데이터 기준: 패치 1.0.0.2 · 2026-12-15. 수치는 GGG 1.0 패치노트와 공개 빌드 가이드(퍼브건 티어리스트, Mobalytics, poe2.mgn.gg, POE2GG, 인벤·디시 정리글)를 교차 확인해 정리했습니다. 출시 첫 주에는 핫픽스로 평가가 자주 바뀝니다.</p>
+    <p class="sig">엑자일의 정복자들 리그 · 첫 캐릭터를 위한 카드</p>
+  </footer>
+</main>
+
+<script>
+"use strict";
+/* ══════════════════════════════════════════════════════
+   DATA — 2026-12-15 · 패치 1.0.0.2 기준
+   tier: 퍼브건 1.0 스타터 티어리스트(2026-12-10) 기준
+   ══════════════════════════════════════════════════════ */
+const BUILDS = [
+  { id:"tact", cls:"머서너리", clsEn:"Mercenary", asc:"택티션", ascEn:"Tactician", weapon:"석궁",
+    main:"영구 결빙 볼트 (Permafrost Bolts)", sub:"파편 탄환 (Fragmentation Rounds) + 전령의 얼음(Herald of Ice)",
+    tags:["thrown"], diff:1, style:"burst", tier:"S", tier2:"5개 리스트 공통 S",
+    lvl:"액트 1부터 바로 사용 가능. 1레벨~엔드게임까지 같은 주력.",
+    why:"버튼 두 개로 원거리에서 정리하고, 얼린 보스에 파편 탄환을 넣는 단순한 구조. 1.0에서 탄약을 바꿔도 뒤에서 자동 재장전되어 훨씬 편해졌습니다. 래더에서 주력 스킬 1위·2위를 이 빌드 계열이 차지했습니다.",
+    caution:"직선으로 쏘는 무기라 각도가 중요하고, 화면 밖에서 붙는 적에 약합니다. 얼음 저항·빙결 면역 몹은 파편 탄환으로 상대하세요.",
+    alt:["deadeye"], mine:"래더 주력 1위" },
+
+  { id:"trap", cls:"쉐도우", clsEn:"Shadow", asc:"인필트레이터", ascEn:"Infiltrator", weapon:"단검 · 덫",
+    main:"덫 (화염 덫 · 독 덫 · 집속 덫)", sub:"초반 Freezing/Dart Trap → 후반 Impale(관통) 덫",
+    tags:["thrown"], diff:2, style:"burst", tier:"S", tier2:"5개 리스트 공통 S · 래더 전직 1위",
+    lvl:"액트 1이 가장 힘든 구간. 2차 전직 뒤부터 빌드가 완성됩니다.",
+    why:"전직 노드에 버릴 것이 거의 없고(전문적인 계획 = 재사용 +1), 덫을 미리 깔고 한 번에 터뜨리는 구조라 보스 단일 딜이 최상위권입니다. 신규 클래스지만 덫만 따라가면 어렵지 않습니다.",
+    caution:"액트 1과 잡몹 정리가 '그저 그렇다'는 평이 많습니다. 맵에선 Freezing·Concussive 덫 성능이 떨어져 Impale로 갈아타야 합니다.",
+    alt:["chayula"], mine:"퍼브건 본인 스타터" },
+
+  { id:"chayula", cls:"몽크", clsEn:"Monk", asc:"애컬라이트 오브 차율라", ascEn:"Acolyte of Chayula", weapon:"단검 · 덫 · 활",
+    main:"카오스 덫(독 덫·집속 덫·기폭) 또는 Poisonburst Arrow", sub:"차율라의 선물 + 몽상가의 전령",
+    tags:["thrown"], diff:2, style:"safe", tier:"S", tier2:"5개 리스트 공통 S",
+    lvl:"2차 전직에서 '보라 불꽃'을 고르는 순간부터 빌드가 살아납니다.",
+    why:"카오스 피해는 치명타를 안 쓰는 쪽이라 1.0의 치명타 삭제 영향에서 비켜갑니다. 화면 전체를 정리하면서 보스도 안전하게 잡는 편안한 스타터.",
+    caution:"전령 연계는 초반엔 강하지만 엔드게임에서 힘이 빠집니다. 2차 전직 선택을 놓치면 빌드가 안 굴러갑니다.",
+    alt:["trap"], mine:"1.0 개편 수혜" },
+
+  { id:"martial", cls:"몽크", clsEn:"Monk", asc:"마셜 아티스트", ascEn:"Martial Artist", weapon:"육척봉",
+    main:"육척봉 근접 (Whirling Assault 계열)", sub:"기름·화염 계열 보조로 보스 폭딜",
+    tags:["melee"], diff:2, style:"burst", tier:"S", tier2:"S(1.0에서 하향됐지만 여전히 최상위)",
+    lvl:"1차 전직 전까지는 평범하고, 전직 후 딜·생존이 한 번에 뜁니다.",
+    why:"전직 노드(돌주먹의 도 등)가 게임 전체에서 손꼽히게 강합니다. 보스를 순식간에 녹이는 손맛을 원하면 이쪽.",
+    caution:"1.0에서 너프를 받았고, 맵 잡몹 정리 조작감은 호불호가 갈립니다. 하이브리드로 섞으면 실패하기 쉬우니 검증된 트리를 그대로 따라가세요.",
+    alt:["titan"] },
+
+  { id:"titan", cls:"워리어", clsEn:"Warrior", asc:"타이탄", ascEn:"Titan", weapon:"한손 철퇴 · 타워 실드",
+    main:"Rolling Slam + Molten Forge", sub:"강타 · 방어구 파괴 · 지진 연계",
+    tags:["melee"], diff:1, style:"burst", tier:"A", tier2:"A(워리어 3전직 모두 상향)",
+    lvl:"Rolling Slam을 1레벨부터 엔드게임까지 그대로 씁니다. 고유 아이템 없이 굴러감.",
+    why:"1.0에서 워리어 레벨링 스킬과 근접 전반이 상향됐습니다. 크게 때리고 기절시키는 맛이 있고, 후반 보스를 몇 대에 정리합니다.",
+    caution:"초반 공격 속도가 느려 답답할 수 있고, 미드게임부터 좋아집니다. SSF·하드코어에서도 무난한 선택.",
+    alt:["kitava"] },
+
+  { id:"kitava", cls:"워리어", clsEn:"Warrior", asc:"스미스 오브 키타바", ascEn:"Smith of Kitava", weapon:"한손 철퇴 · 방패",
+    main:"방패의 벽 (Shield Wall) + 화염 전환", sub:"라키아타의 흐름(Rakiata's Flow)으로 적 저항 뒤집기",
+    tags:["melee"], diff:1, style:"safe", tier:"C", tier2:"퍼브건 C ↔ 다른 리스트 S·A (평가 갈림)",
+    lvl:"1.0에서 공격 속도 1.25초 → 1.0초로 상향. 액트 초반부터 방패로 버티며 진행.",
+    why:"화염 저항을 쌓으면 다른 원소 저항까지 해결되는 전직 노드 덕에 장비난이 확 줄어듭니다. '죽지 않는 것'이 먼저라면 가장 편한 축.",
+    caution:"화염 전환 + 저항 반전 세팅을 이해해야 진짜 딜이 나옵니다. 등급이 리스트마다 크게 갈리니 참고만 하세요.",
+    alt:["titan"] },
+
+  { id:"lich", cls:"위치", clsEn:"Witch", asc:"리치", ascEn:"Lich", weapon:"마법봉 · 셉터",
+    main:"정수 흡수 (Essence Drain) + 전염 (Contagion)", sub:"영혼 추출 (Soul Extraction) 보스용",
+    tags:["spell"], diff:1, style:"safe", tier:"A", tier2:"A(1.0에서 젬 레벨 피해 상향)",
+    lvl:"레벨 6부터 콤보 완성. 캠페인 내내 같은 두 버튼.",
+    why:"치명타를 안 쓰는 카오스 지속 피해라 1.0 치명타 삭제의 영향을 받지 않고 오히려 상향됐습니다. 정수 흡수 → 전염 순서로 누르면 적이 죽으며 화면이 전부 정리됩니다.",
+    caution:"맵핑 초반 마나 소모가 큽니다. 지속 피해라 피해가 늦게 들어가는 감각에 익숙해져야 합니다.",
+    alt:["chayula"], mine:"손 편한 빌드로 추천" },
+
+  { id:"infernal", cls:"위치", clsEn:"Witch", asc:"인퍼널리스트", ascEn:"Infernalist", weapon:"마법봉 · 셉터",
+    main:"소환수 군단 (데몬 계열 소환수)", sub:"소환수가 탱커, 뒤에서 주문",
+    tags:["minion"], diff:2, style:"safe", tier:"A", tier2:"A(1.0에서 소환수 중심으로 개편)",
+    lvl:"액트 1부터 소환수로 앞을 막고 뒤에서 딜. 후반엔 직접 시전 없이 정리됩니다.",
+    why:"소환수가 피해를 대신 받아 게임 시스템을 익히기 가장 안전한 구조. 1.0 개편으로 소환수 중심이 됐습니다.",
+    caution:"1.0에서 전직 노드가 크게 바뀌었습니다(불꽃 계열 노드 삭제). 0.5 시절 소환수 세팅을 그대로 쓰면 안 됩니다.",
+    alt:["spiritwalker"] },
+
+  { id:"deadeye", cls:"레인저", clsEn:"Ranger", asc:"데드아이", ascEn:"Deadeye", weapon:"활 · 화살통",
+    main:"Ice Shot + 피뢰침 (Lightning Rod)", sub:"Snipe로 보스 단일 딜",
+    tags:["bow"], diff:2, style:"burst", tier:"A", tier2:"A(모든 리스트 A, 배우기 쉬움)",
+    lvl:"액트 1부터 활 하나로 진행. 이동 속도·공격 속도 노드로 캠페인이 빠릅니다.",
+    why:"가장 빠르고 직관적인 원거리 스타터. 잡몹은 Ice Shot으로 쓸고, 보스는 피뢰침 콤보로 녹입니다. 쉐도우가 안 맞을 때 대안으로도 자주 추천됩니다.",
+    caution:"치명타 노드가 트리에서 빠진 1.0에서는 활 치명타가 엔드게임에서 약해졌습니다. 초반엔 좋고 후반 세팅을 다시 봐야 합니다.",
+    alt:["pathfinder"] },
+
+  { id:"pathfinder", cls:"레인저", clsEn:"Ranger", asc:"패스파인더", ascEn:"Pathfinder", weapon:"활 · 화살통",
+    main:"독 활 (Poisonburst Arrow · Gas Arrow)", sub:"플라스크로 지속 회복·면역 관리",
+    tags:["bow"], diff:2, style:"safe", tier:"A", tier2:"A(1.0에서 중독 대폭 상향)",
+    lvl:"액트 1부터 독 화살. 중독이 걸린 뒤 도망다니며 정리하는 리듬.",
+    why:"1.0에서 중독 지속시간이 2초→4초, Gas Arrow 폭발이 307~876%(기존 147~281%)로 상향됐습니다. 플라스크 관리에 강해 생존이 편합니다.",
+    caution:"피해가 즉시 들어가지 않고 중독으로 쌓입니다. 순간 폭딜을 원하면 맞지 않습니다.",
+    alt:["deadeye"] },
+
+  { id:"amazon", cls:"헌트리스", clsEn:"Huntress", asc:"아마존", ascEn:"Amazon", weapon:"창 · 버클러",
+    main:"번개 창 (Lightning Spear)", sub:"버클러 패리로 근접 대응",
+    tags:["thrown","melee"], diff:1, style:"burst", tier:"A", tier2:"A(모든 리스트 A, 배우기 쉬움)",
+    lvl:"액트 1부터 창 투척. 원거리 견제 + 근접 패리를 섞는 리듬.",
+    why:"원거리와 근접을 섞지만 광역이 강해 초보자도 다루기 어렵지 않습니다. 1.0에서 사냥한 야수를 동료로 부르는 재미도 있습니다.",
+    caution:"패리 타이밍이 필요한 순간이 있습니다. 창/버클러 무기 특성을 이해해야 딜이 나옵니다.",
+    alt:["spiritwalker"] },
+
+  { id:"spiritwalker", cls:"헌트리스", clsEn:"Huntress", asc:"스피릿 워커", ascEn:"Spirit Walker", weapon:"창 · 버클러",
+    main:"동료 소환 + 소환수 군단", sub:"본체는 거리 유지, 소환수가 탱커",
+    tags:["minion"], diff:1, style:"safe", tier:"A", tier2:"A(액트1부터 안전)",
+    lvl:"액트 1부터 동료와 함께 진행. 2차 전직 뒤 소환수 수가 늘어납니다.",
+    why:"소환수가 앞에서 맞아주고 본체는 거리를 둡니다. 1.0에서 테이밍 가능한 고유 야수 2종이 추가되어 로스터가 넓어졌습니다.",
+    caution:"동료 AI에 기대는 구조라 소환수 젬 연결이 약하면 딜이 비어 보입니다.",
+    alt:["infernal"] },
+
+  { id:"shaman", cls:"드루이드", clsEn:"Druid", asc:"샤먼", ascEn:"Shaman", weapon:"지팡이 · 탈리스만",
+    main:"곰 변신 (Rampage 계열) 또는 주문 토템", sub:"토템 2개로 Entangle → 레벨 52부터 Ancestral Warrior Totem",
+    tags:["spell"], diff:2, style:"safe", tier:"B", tier2:"B ↔ 리스트에 따라 S(주문 토템)", novel:true,
+    lvl:"곰 변신은 초반 공격 속도가 느립니다. 주문 토템 쪽이 캠페인이 편합니다.",
+    why:"토템은 내가 맞지 않고 딜하는 구조라 버튼이 적고 안전합니다. 곰 변신은 후반에 단단하고 세집니다.",
+    caution:"드루이드 공통으로 초반 피해·공격 속도가 낮아 캠페인이 고될 수 있습니다. 첫 캐릭터로는 신중히.",
+    alt:["oracle"] },
+
+  { id:"oracle", cls:"드루이드", clsEn:"Druid", asc:"오라클", ascEn:"Oracle", weapon:"지팡이 · 탈리스만",
+    main:"Entangle(식물) + Thunderstorm", sub:"Thrashing Vines 보스용",
+    tags:["spell"], diff:1, style:"safe", tier:"A", tier2:"A(레벨 1부터 굴러감)", novel:true,
+    lvl:"레벨 1 Entangle, 레벨 14 Thunderstorm. 시작부터 끝까지 같은 구조.",
+    why:"덩굴로 묶고 천둥으로 물을 주면 식물이 격노해 딜이 뜁니다. 버튼이 적고 화면 정리가 편해 손이 편한 스타터입니다.",
+    caution:"소환수·식물 위치를 관리하는 감각이 필요하고, 순간 폭딜은 약합니다.",
+    alt:["shaman"] },
+
+  { id:"maa", cls:"듀얼리스트", clsEn:"Duelist", asc:"마스터 앳 암즈", ascEn:"Master at Arms", weapon:"검",
+    main:"Perforate 출혈", sub:"무기 세트 2개 + 무기 숙련으로 맵핑/보스 분리",
+    tags:["melee"], diff:2, style:"burst", tier:"?", tier2:"퍼브건 평가 보류 · 래더에서 급상승(15.6%)", novel:true,
+    lvl:"Perforate로 액트 1~6을 한 번에 밀어붙일 수 있습니다(제작자 후기).",
+    why:"1.0 신규 클래스라 정보가 가장 적지만, 래더에서 순식간에 2위권으로 올라왔습니다. 검 하나로 출혈을 쌓고 무기 세트를 바꿔가며 싸웁니다.",
+    caution:"Cyclone은 장비가 갖춰지기 전엔 비추천 — 액트 2부터 급격히 힘들어졌다는 후기가 있습니다. Perforate로 밀고 후반에 갈아타세요.",
+    alt:["titan"], mine:"1.0 신규" },
+
+  { id:"spark", cls:"소서리스", clsEn:"Sorceress", asc:"스톰위버", ascEn:"Stormweaver", weapon:"지팡이",
+    main:"전기불꽃 (Spark) + 혜성 (Comet)", sub:"원소 상태이상 시 시전으로 혜성 자동 발동",
+    tags:["spell"], diff:3, style:"burst", tier:"B", tier2:"B(1.0에서 전기불꽃·Pinpoint 하향)",
+    lvl:"액트 1부터 전기불꽃 하나로 캠페인 대부분을 밀 수 있습니다.",
+    why:"광역 주문 하나로 화면을 채우는 재미가 있고, 원소 상태이상으로 큰 주문을 자동 발동시키는 구조입니다.",
+    caution:"1.0에서 전기불꽃 투사체 방식이 바뀌고 Pinpoint 보조 젬이 삭제됐습니다. 0.5 가이드를 그대로 따라 하면 딜이 안 나옵니다.",
+    alt:["lich"] }
+];
+
+const GEMS = {
+  tact:["영구 결빙 볼트","파편 탄환","전령의 얼음"],
+  trap:["화염 덫","독 덫","집속 덫"],
+  chayula:["독 덫","집속 덫","기폭"],
+  martial:["육척봉 근접","원소 연계"],
+  titan:["Rolling Slam","Molten Forge","방어구 파괴"],
+  kitava:["방패의 벽","라키아타의 흐름"],
+  lich:["정수 흡수","전염","영혼 추출"],
+  infernal:["소환수 군단","데몬 마구스"],
+  deadeye:["Ice Shot","피뢰침"],
+  pathfinder:["독 화살","Gas Arrow","플라스크"],
+  amazon:["번개 창","버클러 패리"],
+  spiritwalker:["동료 소환","소환수 군단"],
+  shaman:["곰 변신","주문 토템","Ancestral Warrior Totem"],
+  oracle:["Entangle","Thunderstorm","Thrashing Vines"],
+  maa:["Perforate","출혈","무기 숙련"],
+  spark:["전기불꽃","혜성"]
+};
+
+/* ══════════════════════════════════════════════════════
+   ROADMAP — 추천 결과에서 '다음에 뭘 하지'로 이어지는 로드맵
+   · 노드/키스톤 이름은 1.0에서 트리가 전면 재구성되어 이름을 단정하지 않고
+     '방향'만 적었습니다(없는 노드명을 지어내지 않음).
+   · 젬 흐름은 BUILDS의 lvl/main/sub/caution에 적힌 근거 범위 안에서만.
+   ══════════════════════════════════════════════════════ */
+const ROADMAP = {
+  tact:{ tree:[
+      ["시작","머서너리 시작 지점(힘·민첩 영역)에서 가까운 무기 피해부터 채웁니다."],
+      ["1~30","무기 공격 피해 → 공격 속도 → 생명력. 초반엔 원소 피해보다 무기 피해가 먼저."],
+      ["전직 후","택티션 전직 노드 → 냉기 피해·빙결 확률. 얼리는 시간이 곧 딜입니다."],
+      ["후반","원소 저항 75% → 생명력 → 정신력(전령의 얼음 유지)."] ],
+    gems:[
+      ["1막","<b>Permafrost Bolts</b> 하나로 시작. 냉기 보조 젬만 붙여도 액트 1은 밀립니다."],
+      ["2~3막","<b>Fragmentation Rounds</b> 추가 — 얼린 적에게 넣는 두 번째 버튼."],
+      ["4~6막","전령의 얼음은 정신력 확보 후. 보조 젬 홈(3→4→5)을 주력 하나에 몰아주기."],
+      ["엔드게임","같은 주력 유지 + 젬 레벨업. 치명타를 안 쓰는 축이라 1.0 변화 영향이 작습니다."] ] },
+  trap:{ tree:[
+      ["시작","쉐도우 시작 지점(민첩·지능)에서 덫 피해·설치 속도 쪽으로."],
+      ["1~30","덫 피해 → 생명력. 액트 1이 가장 힘든 구간이라 생존을 먼저 챙깁니다."],
+      ["전직 후","인필트레이터 전직 노드(버릴 것이 거의 없음) → 덫 재사용·피해."],
+      ["후반","관통(Impale) 물리 피해 → 원소 저항·생명력."] ],
+    gems:[
+      ["1막","<b>Freezing / Dart Trap</b>으로 시작. 미리 깔고 터뜨리는 리듬에 익숙해지기."],
+      ["2~3막","2차 전직 후 덫 피해가 붙으면 같은 덫으로도 딜이 뜹니다."],
+      ["4~6막","<b>Impale(관통) 덫</b>으로 갈아타기. 잡몹용과 보스용을 나눕니다."],
+      ["엔드게임","맵에서 Freezing·Concussive 덫 성능이 떨어지는 구간 — 관통 덫 유지."] ] },
+  chayula:{ tree:[
+      ["시작","몽크 시작 지점(민첩·지능). 카오스·지속 피해 노드는 지능 쪽에 몰려 있습니다."],
+      ["1~30","지속 피해 → 생명력·마나 회복. 치명타는 아예 노리지 않습니다."],
+      ["전직 후","2차 전직에서 <b>보라 불꽃</b>을 고르는 순간이 이 빌드의 시작점입니다."],
+      ["후반","카오스 피해·지속 시간 → 원소 저항·생명력."] ],
+    gems:[
+      ["1막","독 덫 또는 <b>Poisonburst Arrow</b> 하나로 진행."],
+      ["2~3막","2차 전직(보라 불꽃) → 차율라의 선물 + 몽상가의 전령."],
+      ["4~6막","집속 덫·기폭으로 보스 단일 딜 보강."],
+      ["엔드게임","전령 연계가 약해지는 구간 — 무게중심을 덫 피해로 옮깁니다."] ] },
+  martial:{ tree:[
+      ["시작","몽크 시작 지점(민첩·지능)에서 육척봉 근접 피해·공격 속도."],
+      ["1~30","근접 피해 → 공격 속도 → 생명력. 1차 전직 전까지는 평범합니다."],
+      ["전직 후","마셜 아티스트 전직 노드가 핵심(돌주먹의 도 등). 여기서 딜이 한 번에 뜁니다."],
+      ["후반","기절·방어 → 원소 저항. 하이브리드로 섞지 말고 검증된 트리 그대로."] ],
+    gems:[
+      ["1막","육척봉 기본 타격으로 시작."],
+      ["2~3막","1차 전직 후 <b>Whirling Assault</b> 계열이 주력."],
+      ["4~6막","기름·화염 계열 보조로 보스 폭딜."],
+      ["엔드게임","1.0 하향 이후에도 최상위 — 세팅은 최신 1.0 가이드로 확인."] ] },
+  titan:{ tree:[
+      ["시작","워리어 시작 지점(힘)에서 근접 피해·강타 피해."],
+      ["1~30","공격 속도 → 생명력 → 방어구. 초반 답답함은 속도 노드로 풉니다."],
+      ["전직 후","타이탄 전직 노드 → 기절·강타 피해."],
+      ["후반","방어구·생명력 → 원소 저항. 고유 아이템 없이도 굴러갑니다."] ],
+    gems:[
+      ["1막","<b>Rolling Slam</b> 하나로 시작 — 엔드게임까지 그대로 씁니다."],
+      ["2~3막","Molten Forge 추가 → 화염·강타 연계."],
+      ["4~6막","방어구 파괴·지진 연계 보조 젬."],
+      ["엔드게임","같은 주력 유지 + 젬 레벨·보조 홈 확장."] ] },
+  kitava:{ tree:[
+      ["시작","워리어 시작 지점(힘)에서 방패·화염 쪽으로."],
+      ["1~30","방패 방어 → 생명력. 화염 저항을 쌓으면 다른 저항도 따라옵니다."],
+      ["전직 후","스미스 오브 키타바 전직 노드(화염 저항 → 다른 원소 저항)가 장비난을 줄입니다."],
+      ["후반","저항 반전 세팅 완성 → 생명력·방어."] ],
+    gems:[
+      ["1막","<b>방패의 벽</b>으로 시작(1.0에서 1.25초 → 1.0초 상향)."],
+      ["2~3막","화염 전환 보조로 딜 축 바꾸기."],
+      ["4~6막","라키아타의 흐름으로 적 저항 뒤집기."],
+      ["엔드게임","리스트마다 등급이 갈리는 빌드 — 참고용으로만."] ] },
+  lich:{ tree:[
+      ["시작","위치 시작 지점(지능)에서 주문·카오스 피해."],
+      ["1~30","지속 피해 → 마나 → 생명력. 치명타는 노리지 않습니다."],
+      ["전직 후","리치 전직 노드 → 지속 피해·회복."],
+      ["후반","카오스 피해 → 저항·생명력, 마나 소모 대비."] ],
+    gems:[
+      ["1막","레벨 6까지 기본 주문 → <b>레벨 6에 정수 흡수 + 전염</b> 콤보 완성."],
+      ["2~3막","전직 후에도 같은 두 버튼. 보조 젬으로 피해·지속시간."],
+      ["4~6막","영혼 추출을 보스용으로 추가."],
+      ["엔드게임","피해가 젬 레벨에 붙습니다 — 젬 레벨업이 최우선."] ] },
+  infernal:{ tree:[
+      ["시작","위치 시작 지점(지능)에서 소환수 피해·소환수 생명력."],
+      ["1~30","소환수 피해 → 생명력. 본체는 뒤에서."],
+      ["전직 후","인퍼널리스트 전직 노드(1.0에서 소환수 중심으로 개편)."],
+      ["후반","소환수 생존 → 원소 저항·생명력."] ],
+    gems:[
+      ["1막","소환수로 앞을 막고 뒤에서 주문."],
+      ["2~3막","전직 후 소환수 수·피해 보강."],
+      ["4~6막","데몬 마구스 추가."],
+      ["엔드게임","0.5 소환수 세팅을 그대로 쓰지 말 것(1.0 개편)."] ] },
+  deadeye:{ tree:[
+      ["시작","레인저 시작 지점(민첩)에서 활 피해·공격 속도."],
+      ["1~30","이동 속도·공격 속도 → 생명력. 캠페인 속도가 곧 생존입니다."],
+      ["전직 후","데드아이 전직 노드 → 투사체·공격 속도."],
+      ["후반","회피·저항 → 활 피해. 엔드게임 활 세팅은 재검토(치명타 노드 삭제)."] ],
+    gems:[
+      ["1막","<b>Ice Shot</b> 하나로 진행."],
+      ["2~3막","피뢰침(Lightning Rod) 추가 → 보스 콤보."],
+      ["4~6막","Snipe로 보스 단일 딜."],
+      ["엔드게임","활 치명타 대신 원소·공격 속도 축을 다시 확인."] ] },
+  pathfinder:{ tree:[
+      ["시작","레인저 시작 지점(민첩)에서 중독 확률·지속 피해."],
+      ["1~30","중독 확률 → 생명력. 중독이 걸리면 도망다니며 정리."],
+      ["전직 후","패스파인더 전직 노드 → 플라스크·중독."],
+      ["후반","플라스크 회복·면역 → 저항·생명력."] ],
+    gems:[
+      ["1막","<b>Poisonburst Arrow</b>로 시작."],
+      ["2~3막","Gas Arrow 추가(1.0에서 폭발 307~876%로 상향)."],
+      ["4~6막","플라스크 세팅 정리 — 생존의 절반."],
+      ["엔드게임","즉시 폭딜이 아니라 누적 — 리듬을 유지."] ] },
+  amazon:{ tree:[
+      ["시작","헌트리스 시작 지점(민첩)에서 창·투척 피해."],
+      ["1~30","투척 피해 → 생명력. 패리 타이밍은 쓰다 보면 익숙해집니다."],
+      ["전직 후","아마존 전직 노드 → 창 피해·동료."],
+      ["후반","저항·생명력 → 창 특성."] ],
+    gems:[
+      ["1막","<b>번개 창(Lightning Spear)</b>으로 시작."],
+      ["2~3막","버클러 패리 보조로 근접 대응."],
+      ["4~6막","사냥한 야수를 동료로 부르기."],
+      ["엔드게임","창/버클러 무기 특성 이해가 딜의 절반."] ] },
+  spiritwalker:{ tree:[
+      ["시작","헌트리스 시작 지점(민첩)에서 소환수·동료 쪽."],
+      ["1~30","소환수 피해 → 생명력. 본체는 거리 유지."],
+      ["전직 후","스피릿 워커 전직 노드 → 동료 수."],
+      ["후반","소환수 생존·저항 → 본체 생명력."] ],
+    gems:[
+      ["1막","동료와 함께 진행."],
+      ["2~3막","2차 전직 후 소환수 수가 늘어납니다."],
+      ["4~6막","소환수 군단 + 젬 연결 보강."],
+      ["엔드게임","동료 AI 의존 — 젬 연결이 약하면 딜이 빕니다."] ] },
+  shaman:{ tree:[
+      ["시작","드루이드 시작 지점(힘·지능)에서 토템 또는 변신 쪽."],
+      ["1~30","토템 피해·설치 → 생명력. 곰 변신은 초반 공격 속도가 느립니다."],
+      ["전직 후","샤먼 전직 노드 → 토템."],
+      ["후반","토템 생존 → 저항·생명력."] ],
+    gems:[
+      ["1막","주문 토템(캠페인이 편함) 또는 곰 변신."],
+      ["2~3막","토템 2개 + Entangle 연결."],
+      ["4~6막","레벨 52에 <b>Ancestral Warrior Totem</b>."],
+      ["엔드게임","토템 뒤에서 딜하는 구조 유지."] ] },
+  oracle:{ tree:[
+      ["시작","드루이드 시작 지점(힘·지능)에서 자연·주문 피해."],
+      ["1~30","주문 피해 → 생명력. 버튼이 적어 초반이 편합니다."],
+      ["전직 후","오라클 전직 노드 → 식물·자연."],
+      ["후반","저항·생명력 → 지속 피해."] ],
+    gems:[
+      ["1막","레벨 1 <b>Entangle</b>."],
+      ["2~3막","레벨 14 <b>Thunderstorm</b> → 덩굴로 묶고 천둥."],
+      ["4~6막","Thrashing Vines를 보스용으로."],
+      ["엔드게임","식물 위치 관리 감각 필요, 순간 폭딜은 약합니다."] ] },
+  maa:{ tree:[
+      ["시작","듀얼리스트 시작 지점(힘·민첩)에서 검·출혈."],
+      ["1~30","출혈 확률 → 공격 속도 → 생명력."],
+      ["전직 후","마스터 앳 암즈 전직 노드 → 무기 세트."],
+      ["후반","무기 숙련으로 맵핑/보스 분리 → 저항·생명력."] ],
+    gems:[
+      ["1막","<b>Perforate</b>로 액트 1~6을 밀어붙이기."],
+      ["2~3막","출혈 보조로 피해 누적."],
+      ["4~6막","무기 세트 2개 운영."],
+      ["엔드게임","Cyclone은 장비 갖춘 뒤. 그전엔 Perforate 유지."] ] },
+  spark:{ tree:[
+      ["시작","소서리스 시작 지점(지능)에서 번개·주문 피해."],
+      ["1~30","주문 피해 → 생명력·마나. 광역이라 캠페인이 빠릅니다."],
+      ["전직 후","스톰위버 전직 노드 → 원소 상태이상."],
+      ["후반","저항·생명력 → 원소 피해(전기불꽃·Pinpoint 조정 반영)."] ],
+    gems:[
+      ["1막","<b>전기불꽃(Spark)</b> 하나로 캠페인 대부분."],
+      ["2~3막","혜성(Comet) 추가 → 상태이상 시 자동 발동."],
+      ["4~6막","보조 젬 홈 확장·젬 레벨업."],
+      ["엔드게임","0.5 가이드 금지 — 전기불꽃 방식과 Pinpoint 삭제 반영."] ] }
+};
+
+const ROAD_DEFAULT = {
+  tree:[["시작","클래스 시작 지점의 속성 쪽에서 가까운 피해 노드부터."],
+        ["1~30","주력 피해 → 생명력 → 이동/공격 속도."],
+        ["전직 후","전직(어센던시) 노드로 빌드 축을 잡기."],
+        ["후반","원소 저항 75% · 생명력 · 정신력 보완."]],
+  gems:[["1막","주력 스킬 하나 + 보조 1~2개."],
+        ["2~3막","전직 후 보조 젬 추가."],
+        ["4~6막","보조 젬 홈 확장(3→4→5)."],
+        ["엔드게임","젬 레벨업과 세팅 재점검."]]
+};
+
+const CLASSES = [
+  { id:"witch", ko:"위치", en:"Witch", attr:"지능", weapon:"마법봉 · 셉터", ease:1, asc:["인퍼널리스트","블러드 메이지","리치"], pick:"리치",
+    sum:"소환수·저주·카오스. 뒤에서 안전하게 시스템을 익히기 가장 좋은 클래스.",
+    pros:"소환수가 탱커 역할 / 카오스 지속 피해는 치명타와 무관", cons:"블러드 메이지는 첫 캐릭터로 비추천" },
+  { id:"sorceress", ko:"소서리스", en:"Sorceress", attr:"지능", weapon:"지팡이", ease:2, asc:["스톰위버","크로노맨서","디사이플 오브 바라시타"], pick:"스톰위버",
+    sum:"화염·냉기·번개 주문. 광역 화력이 강해 초반 보스를 빠르게 녹입니다.",
+    pros:"광역 주문으로 캠페인이 빠름 / 원소 피해 폭딜", cons:"1.0에서 주문 세팅이 크게 바뀜 — 옛 가이드 주의" },
+  { id:"ranger", ko:"레인저", en:"Ranger", attr:"민첩", weapon:"활 · 화살통", ease:3, asc:["데드아이","패스파인더"], pick:"데드아이",
+    sum:"활 원거리. 어그로를 안 끌고 거리를 유지하며 때립니다.",
+    pros:"근접 위험 최소화 / 이동·공격 속도로 캠페인 빠름", cons:"치명타 노드 삭제로 엔드게임 활 세팅 재검토 필요" },
+  { id:"warrior", ko:"워리어", en:"Warrior", attr:"힘", weapon:"한손 철퇴 · 타워 실드", ease:4, asc:["타이탄","워브링어","스미스 오브 키타바"], pick:"타이탄",
+    sum:"묵직한 근접 강타와 방패. 1.0에서 근접 전반이 상향됐습니다.",
+    pros:"단단함 / 후반 보스 폭딜", cons:"초반 공격 속도가 느려 답답함" },
+  { id:"mercenary", ko:"머서너리", en:"Mercenary", attr:"힘+민첩", weapon:"석궁", ease:5, asc:["택티션","위치헌터","젬링 리저네어"], pick:"택티션",
+    sum:"석궁 탄약 전환·유탄·발리스타. 1.0에서 쇠뇌가 크게 상향됐습니다.",
+    pros:"초반 화력 좋음 / 탄약 자동 재장전으로 조작 편해짐", cons:"직선 사격이라 각도 관리가 필요" },
+  { id:"huntress", ko:"헌트리스", en:"Huntress", attr:"민첩", weapon:"창 · 버클러", ease:6, asc:["아마존","리츄얼리스트","스피릿 워커"], pick:"아마존",
+    sum:"창 투척과 패리. 원거리·근접을 섞고 야수를 동료로 부립니다.",
+    pros:"광역이 강해 다루기 어렵지 않음 / 동료 소환", cons:"패리 타이밍이 필요한 순간이 있음" },
+  { id:"monk", ko:"몽크", en:"Monk", attr:"민첩+지능", weapon:"육척봉", ease:7, asc:["마셜 아티스트","인보커","애컬라이트 오브 차율라"], pick:"애컬라이트 오브 차율라",
+    sum:"육척봉 타격과 원소 연계. 완성되면 최상위 성능.",
+    pros:"전직 노드가 매우 강함 / 보스 폭딜", cons:"하이브리드로 섞으면 실패하기 쉬움 — 검증된 빌드 필수" },
+  { id:"druid", ko:"드루이드", en:"Druid", attr:"힘+지능", weapon:"지팡이 · 탈리스만", ease:8, asc:["오라클","샤먼"], pick:"오라클",
+    sum:"곰·늑대·와이번 변신과 자연 주문.",
+    pros:"후반 고화력·높은 생존력", cons:"초반 공격 속도·피해가 매우 낮아 캠페인이 고됨" },
+  { id:"shadow", ko:"쉐도우", en:"Shadow", attr:"민첩+지능", weapon:"단검 · 덫", ease:9, asc:["어새신","인필트레이터"], pick:"인필트레이터",
+    sum:"1.0 신규. 단검·덫·은신. 강한 단일 대상 피해.",
+    pros:"인필트레이터 덫은 5개 리스트 전부 S / 래더 전직 1위", cons:"클래스 자체는 관리할 기믹이 많음" },
+  { id:"duelist", ko:"듀얼리스트", en:"Duelist", attr:"힘+민첩", weapon:"한손검", ease:10, asc:["나이트","마스터 앳 암즈"], pick:"마스터 앳 암즈",
+    sum:"1.0 신규. 검과 태세 전환, 패리.",
+    pros:"숙련 시 피해량 최상위 / 래더에서 급상승", cons:"패리 타이밍 요구 — 입문자에게 가장 어려운 클래스" }
+];
+
+const QUIZ = [
+  { k:"style", q:"어떤 방식으로 싸우고 싶나요?", hint:"가장 크게 작용하는 질문입니다.",
+    o:[ {v:"melee", l:"붙어서 때린다", d:"근접 · 철퇴·검·육척봉", i:"i-sword"},
+        {v:"bow", l:"활로 쏜다", d:"활 · 화살통", i:"i-bow"},
+        {v:"thrown", l:"던지고 설치한다", d:"석궁·창·덫", i:"i-bolt"},
+        {v:"spell", l:"마법을 쓴다", d:"주문 · 원소·카오스", i:"i-spark"},
+        {v:"minion", l:"부하를 부린다", d:"소환수·동료", i:"i-skull"} ] },
+  { k:"diff", q:"조작은 어디까지 감당할까요?", hint:"버튼 수와 타이밍 요구량입니다.",
+    o:[ {v:1, l:"편하게, 버튼 적게", d:"한두 버튼으로", i:"i-feather"},
+        {v:2, l:"보통이면 충분", d:"주력 + 보조 몇 개", i:"i-scale"},
+        {v:3, l:"손맛·컨트롤 즐김", d:"연계와 타이밍", i:"i-flame"} ] },
+  { k:"style2", q:"어떤 맛이 끌리나요?", hint:"생존 성향과 새로움 중 하나.",
+    o:[ {v:"safe", l:"안정적으로", d:"단단하게, 지속 피해", i:"i-shield"},
+        {v:"burst", l:"빠르게 폭딜", d:"순간 화력", i:"i-bolt"},
+        {v:"new", l:"색다른 걸 해보고 싶다", d:"변신·식물·신규 클래스", i:"i-gem"} ] },
+  { k:"exp", q:"POE2는 처음인가요?", hint:"난이도 허용치를 조정합니다.",
+    o:[ {v:"new", l:"완전 처음", d:"시스템부터 익히는 중", i:"i-gem"},
+        {v:"vet", l:"전작·얼리액세스 해봤다", d:"패시브 트리는 압니다", i:"i-compass"} ] }
+];
+
+const CHECKS = [
+  { act:"시작 전", items:[
+    { id:"c1", t:"리그는 '레이클라스트의 정복자들'에서 캐릭터 생성", r:"스탠다드 아님",
+      w:"스탠다드는 리그 콘텐츠와 경제가 비어 있습니다. 시즌 보상도 리그에서만." },
+    { id:"c2", t:"NeverSink 아이템 필터 적용 (캠페인은 Semi-Strict)", r:"1.0.0 버전",
+      w:"1.0은 아이템이 쏟아집니다. 필터가 없으면 정작 주울 것이 안 보입니다. '매우 엄격' 이상은 레벨링에 필요한 베이스까지 숨깁니다." },
+    { id:"c3", t:"주력 스킬 하나를 정하고 미가공 스킬 젬을 그 스킬로 깎기", r:"스킬은 드롭되지 않음",
+      w:"미가공 젬을 우클릭해 원하는 스킬을 고릅니다. 초반엔 젬 레벨이 딜의 큰 부분입니다." }
+  ]},
+  { act:"액트 1", items:[
+    { id:"c4", t:"프레이쏜 의식 제단 4곳 → 연무 속의 왕", r:"정신력 +30 · 미가공 정신력 젬",
+      w:"전령·소환수·지속 버프의 연료. 캠페인 전체 정신력 100의 첫 30." },
+    { id:"c5", t:"클리어펠 썩은 무리 베이라", r:"냉기 저항 +10% (영구)",
+      w:"1막 마지막 보스 지오너 백작이 냉기 피해입니다. 이 보상 + 사파이어 호신부로 대비." },
+    { id:"c6", t:"사냥터 까마귀종 · 오검농지 우나의 류트", r:"패시브 포인트 +2 씩",
+      w:"보스마다 '특화의 서'가 드롭됩니다. 우클릭해서 먹어야 실제로 적용됩니다." },
+    { id:"c7", t:"오검저택 살아있는 의례 양초 덩어리", r:"최대 생명력 +20 (영구)",
+      w:"1층 보스입니다. 생명력은 캠페인 내내 곧 생존률." },
+    { id:"c8", t:"오검마을 렌리의 대장장이 도구", r:"분해 작업대 해금",
+      w:"홈·품질이 붙은 장비를 분해해 숙련공의 오브·숫돌을 모읍니다. 계정당 한 번 해금." }
+  ]},
+  { act:"액트 2", items:[
+    { id:"c9", t:"발바라 처치 → 진 바리야 → 세케마의 시련", r:"첫 전직(어센던시) 포인트",
+      w:"배반자의 통로에서 발바라를 잡고 시련(지역 22)으로. 액트3 '카오스의 시련'으로도 1·2차 전직이 열립니다." },
+    { id:"c10", t:"데샤르의 첨탑 가루칸의 자매들", r:"번개 저항 +10% (영구)",
+      w:"2막 마지막 보스 자만라가 번개 피해입니다. 보스 전에 반드시." },
+    { id:"c11", t:"무기 베이스 교체 (레벨 6~10마다)", r:"공격 빌드 딜의 대부분",
+      w:"1막 무기를 2막 후반까지 들고 가지 마세요. 마을 상점은 레벨업마다 새로고침됩니다. 주문 빌드는 '모든 ○○ 주문 스킬 레벨 +'를 찾습니다." },
+    { id:"c12", t:"2막 보스 처치 후 원소 저항 -10% 확인", r:"저항 페널티 시작",
+      w:"액트 보스를 잡을 때마다 원소 저항이 깎입니다(2막 -10 · 3막 -20 · 4막 -30). 캐릭터 시트를 확인하세요." }
+  ]},
+  { act:"액트 3", items:[
+    { id:"c13", t:"아자크 습지대 의식지역 이그나그두크", r:"정신력 +30 (가장 많이 놓침)",
+      w:"의식 제단 지역을 지나치면 그냥 지나갑니다. 지도에 + 아이콘이 뜨면 들어가세요." },
+    { id:"c14", t:"지과니의 기계실 검은턱(Blackjaw)", r:"화염 저항 +10% (영구)",
+      w:"세 번째 원소 저항 보상. 이걸로 냉기·번개·화염 +10%가 모두 모입니다." },
+    { id:"c15", t:"'카오스의 시련' 퀘스트 → 두 번째 전직", r:"전직 2차 포인트",
+      w:"키메랄 각인 얼티메이텀(레벨 38). 세케마의 시련을 이미 했다면 여기서 2차가 열립니다." },
+    { id:"c16", t:"아자크 습지대 중앙 의식방에서 레벨 올리기", r:"렙업 사냥터",
+      w:"보스 앞에서 레벨이 모자라면 체크포인트 부활로 몇 분 사냥합니다." }
+  ]},
+  { act:"액트 4", items:[
+    { id:"c17", t:"패시브는 피해 노드, 생명력·저항은 장비로", r:"레벨 40~50까지",
+      w:"초반 방어 노드는 효율이 낮습니다. 1.0에서 초반 치명타 확률 노드도 거의 사라졌으니 캠페인에선 노리지 마세요." },
+    { id:"c18", t:"주얼러 오브는 주력 스킬에", r:"하급 3홈 → 상급 4홈 → 완전 5홈",
+      w:"보조 젬을 여러 스킬에 나눠 꽂기보다 주력 하나에 몰아주는 쪽이 셉니다." }
+  ]},
+  { act:"액트 5 ~ 6", items:[
+    { id:"c19", t:"액트5 블라이트의 심장 (Heart of the Blight)", r:"정신력 +40 → 총 100 완성",
+      w:"1.0에서 인터루드(산 크리아르)의 +40이 여기로 옮겨졌습니다. 예전 목록은 틀린 위치를 알려줍니다. 할로우 툼에서 들어가는 선택 지역(지역 58)." },
+    { id:"c20", t:"액트5 시스턴 '보급 재개' → 최대 생명력 +5%", r:"영구 생명력",
+      w:"물레방아의 바퀴벌레 둥지를 부수고 엘위니안의 약병을 사용합니다." },
+    { id:"c21", t:"오리아나의 꿈 · 야수 처치 후 '특화의 서' 우클릭", r:"무기 세트 패시브 +2 씩",
+      w:"가방에 들어온 책을 우클릭해야 적용됩니다. 엔드게임 전에 반드시 확인." },
+    { id:"c22", t:"엔드게임 전 저항 75% 점검", r:"원소 3종",
+      w:"액트 보스마다 깎인 저항이 누적됩니다. 5·6막 페널티는 패치노트에 수치가 없으니 캐릭터 시트로 직접 확인하세요." }
+  ]},
+  { act:"항상", items:[
+    { id:"c23", t:"미가공 젬으로 주력 스킬 레벨업", r:"젬은 쓰면 크지 않음",
+      w:"더 높은 레벨 미가공 젬을 먹여야 오릅니다. 액트 1 젬을 액트 3까지 들고 다니는 게 가장 흔한 실수." },
+    { id:"c24", t:"정신력 젬은 스킬창(G)에서 점유 아이콘을 눌러 켜기", r:"넣기만 하면 안 켜짐",
+      w:"전령·지속 버프는 슬롯에 넣은 뒤 아이콘을 눌러야 정신력을 점유하고 켜집니다." },
+    { id:"c25", t:"패시브 오착은 두건 쓴 자에게 골드로 되돌리기", r:"1.0 · 캐릭터당 자유",
+      w:"1칸씩 되돌릴 수 있습니다. 캐릭터를 새로 키울 필요가 없습니다." },
+    { id:"c26", t:"미가공 젬 재선택도 두건 쓴 자에게 (1.0 신규)", r:"골드 소액",
+      w:"1.0에서 젬을 되돌려 다시 고를 수 있게 됐습니다. 초반 실험 부담이 줄었습니다." },
+    { id:"c27", t:"질주 중 피격 주의 — 몹 무리 앞에서 공격 한 번", r:"3초 다운",
+      w:"달리는 중 한 대 맞으면 넘어져 죽기 쉽습니다. 무리에 가까워지면 공격으로 질주를 끊으세요." },
+    { id:"c28", t:"지역 레벨 -3~-5 안에서 사냥", r:"경험치 100% 구간",
+      w:"1~15레벨 -3, 16~31 -4, 32+ -5까지 100%. 2레벨만 넘어도 크게 깎입니다." }
+  ]}
+];
+
+/* ══════════════ storage helpers ══════════════ */
+const KEY_ANS = "poe2.quiz.answers", KEY_RES = "poe2.quiz.result";
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+function jget(k){ const v=lsGet(k); if(!v) return null; try{ return JSON.parse(v); }catch(e){ return null; } }
+
+/* ══════════════ tabs ══════════════ */
+(function(){
+  const btns=[...document.querySelectorAll("nav.tabs button")];
+  const views={ quiz:document.getElementById("view-quiz"), cls:document.getElementById("view-cls"), chk:document.getElementById("view-chk") };
+  function show(v, remember){
+    Object.keys(views).forEach(k=>views[k].classList.toggle("on", k===v));
+    btns.forEach(b=>b.setAttribute("aria-selected", String(b.dataset.view===v)));
+    if(remember){ try{ sessionStorage.setItem("poe2.view", v); }catch(e){} }
+    window.scrollTo(0,0);
+  }
+  btns.forEach(b=>b.addEventListener("click",()=>show(b.dataset.view,true)));
+  let last=null; try{ last=sessionStorage.getItem("poe2.view"); }catch(e){}
+  if(last && views[last]) show(last,false);
+  window.__showView=show;
+})();
+
+/* ══════════════ quiz ══════════════ */
+const T2N={S:3,A:2,B:1,C:1.2,"?":1.6};
+function scoreBuild(b,a){
+  let s=0;
+  if(b.tags.indexOf(a.style)>=0) s+=6; else s-=3.5;
+  const d=Number(a.diff)||2, bd=b.diff;
+  if(d===1) s+= bd===1?4:(bd===2?1:-3);
+  else if(d===2) s+= bd===2?3:(bd===1?2:0);
+  else s+= bd===3?4:(bd===2?1:-1);
+  if(a.style2==="safe") s+= b.style==="safe"?2:-0.7;
+  else if(a.style2==="burst") s+= b.style==="burst"?2:-0.7;
+  else s+= b.novel?3:-0.6;
+  if(a.exp==="new"){
+    s+= bd===1?2:(bd===2?0.8:-1.5);
+    const c=CLASSES.filter(x=>x.ko===b.cls)[0]; if(c) s+=(10-c.ease)*0.12;
+  }
+  s+= (T2N[b.tier]||1)*0.9;
+  return s;
+}
+const quizHost=document.getElementById("quiz-app");
+let qStep=0; let qAns={};
+
+function el(html){ const t=document.createElement("template"); t.innerHTML=html.trim(); return t.content.firstElementChild; }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function renderQuiz(){
+  if(qStep>0){ renderQuestion(); return; }
+  const saved=jget(KEY_RES);
+  if(saved){ renderResult(saved.id, saved); return; }
+  quizHost.innerHTML="";
+  quizHost.appendChild(el(`
+    <div class="panel" style="text-align:center; padding:26px 18px">
+      <svg style="width:46px;height:46px;color:var(--gold)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><use href="#i-compass"/></svg>
+      <h2 class="sec-title" style="margin-top:10px">30초 직업·빌드 추천</h2>
+      <p class="sec-sub" style="margin-bottom:16px">질문 4개. 지금 취향에 맞는 클래스 → 전직 → 스타터 빌드 한 장을 뽑아 드립니다.<br>패치 1.0.0.2 · 2026-12-15 기준</p>
+      <button class="opt" id="q-start" style="justify-content:center; border-color:var(--gold); background:var(--gold-soft)">
+        <span class="ol" style="flex:0 0 auto"><b>진단 시작</b></span><span class="arw">→</span>
+      </button>
+    </div>`));
+  quizHost.querySelector("#q-start").addEventListener("click",()=>{ qStep=1; qAns={}; renderQuestion(); });
+}
+
+function renderQuestion(){
+  const q=QUIZ[qStep-1];
+  quizHost.innerHTML="";
+  const bars=QUIZ.map((_,i)=>`<i class="${i<qStep-1?"done":(i===qStep-1?"on":"")}"></i>`).join("");
+  const two=q.o.length===4?"two":"";
+  const opts=q.o.map(o=>`
+    <button class="opt" data-v="${esc(o.v)}">
+      <svg class="ic" viewBox="0 0 24 24"><use href="#${o.i}"/></svg>
+      <span class="ol"><b>${esc(o.l)}</b><small>${esc(o.d)}</small></span>
+      <span class="arw">›</span>
+    </button>`).join("");
+  const card=el(`
+    <div class="panel">
+      <div class="qbar">${bars}</div>
+      <div class="qstep num">${String(qStep).padStart(2,"0")} / 0${QUIZ.length} &nbsp;·&nbsp; ${esc(q.hint)}</div>
+      <h2 class="q">${esc(q.q)}</h2>
+      <div class="opts ${two}">${opts}</div>
+      <div class="qfoot">
+        <button class="linkbtn" id="q-back">‹ 이전</button>
+        <button class="linkbtn" id="q-skip">건너뛰기</button>
+      </div>
+    </div>`);
+  quizHost.appendChild(card);
+  card.querySelectorAll("button.opt").forEach(b=>b.addEventListener("click",()=>{
+    const raw=b.dataset.v; qAns[q.k] = (q.k==="diff") ? Number(raw) : raw;
+    qStep++;
+    if(qStep>QUIZ.length) finishQuiz(); else renderQuestion();
+  }));
+  card.querySelector("#q-back").addEventListener("click",()=>{
+    if(qStep===1){ qStep=0; renderQuiz(); } else { qStep--; renderQuestion(); }
+  });
+  card.querySelector("#q-skip").addEventListener("click",()=>{
+    qAns[q.k]=q.k==="diff"?2:(q.k==="style"?"thrown":(q.k==="style2"?"burst":"new"));
+    qStep++;
+    if(qStep>QUIZ.length) finishQuiz(); else renderQuestion();
+  });
+}
+
+function finishQuiz(){
+  const ranked=BUILDS.map(b=>({b, s:scoreBuild(b,qAns)})).sort((x,y)=>y.s-x.s);
+  const top=ranked[0].b;
+  const alts=ranked.slice(1,3);
+  const payload={ id:top.id, alts:alts.map(r=>r.b.id), a:qAns, t:Date.now() };
+  lsSet(KEY_ANS, JSON.stringify(qAns));
+  lsSet(KEY_RES, JSON.stringify(payload));
+  qStep=0;
+  renderResult(top.id, {alts:alts.map(r=>r.b.id), a:qAns});
+}
+
+function tierClass(t){ return t==="S"?"":(t==="A"?"":(t==="B"?"b":"b")); }
+
+function buildCard(b, opts){
+  opts=opts||{};
+  const ang = 30 + ((b.id.charCodeAt(0)*37)%120);
+  const rootId = opts.root || null;
+  const rootB = rootId ? BUILDS.find(v=>v.id===rootId) : null;
+  const altIds = (opts.alts || b.alt || []).filter(id=>id!==b.id && id!==rootId);
+  const backHtml = (rootB && rootB.id!==b.id) ? `<a href="#" data-goto="${rootB.id}"><span class="t">←</span><span class="m">추천 결과로 돌아가기<small>${esc(rootB.cls)} → ${esc(rootB.asc)}</small></span></a>` : "";
+  const altHtml = backHtml + altIds.map(id=>{
+    const x=BUILDS.find(v=>v.id===id); if(!x) return "";
+    return `<a href="#" data-goto="${x.id}"><span class="t">${esc(x.tier)}</span><span class="m">${esc(x.cls)} → ${esc(x.asc)}<small>${esc(x.main)}</small></span></a>`;
+  }).join("");
+  const card=el(`
+    <article class="panel buildcard">
+      <div class="bc-top">
+        <svg class="bc-compass" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="32" cy="32" r="29"/><circle cx="32" cy="32" r="21"/>
+          <circle cx="32" cy="32" r="6.5" fill="currentColor" opacity=".18" stroke="none"/>
+          <g class="needle">
+            <animateTransform attributeName="transform" attributeType="XML" type="rotate"
+              from="0 32 32" to="${ang+360} 32 32" dur="1.1s" calcMode="spline"
+              keyTimes="0;1" keySplines="0.15 0.9 0.2 1" fill="freeze"/>
+            <path d="M32 8 37 32 32 56 27 32Z" fill="currentColor" opacity=".85" stroke="none"/>
+            <path d="M32 8 37 32H27Z" fill="var(--crimson)" stroke="none"/>
+          </g>
+          <circle cx="32" cy="32" r="2.4" fill="currentColor" stroke="none"/>
+        </svg>
+        <div style="min-width:0">
+          <div class="bc-kicker">${opts.kicker||"추천 스타터"}</div>
+          <h2 class="bc-title">${esc(b.cls)} → ${esc(b.asc)}
+            <small>${esc(b.clsEn)} · ${esc(b.ascEn)} · ${esc(b.weapon)}</small></h2>
+        </div>
+        <div class="tier ${tierClass(b.tier)}">${esc(b.tier)}</div>
+      </div>
+      <div class="bc-body">
+        <div class="spec">
+          <div><span class="k">주력</span><span class="v">${esc(b.main)}</span></div>
+          <div><span class="k">보조</span><span class="v">${esc(b.sub)}</span></div>
+          <div><span class="k">난이도</span><span class="v">${["","쉬움","보통","어려움"][b.diff]||"보통"} · ${b.style==="safe"?"안정형":"폭딜형"}</span></div>
+          <div><span class="k">첫 주 평가</span><span class="v">${esc(b.tier2)}</span></div>
+          <div><span class="k">초반</span><span class="v">${esc(b.lvl)}</span></div>
+        </div>
+        <div class="gemrow">${(GEMS[b.id]||[]).map((g,i2)=>`<span class="gem${i2===0?" main":""}">${esc(g)}</span>`).join("")}</div>
+        <p class="why">${esc(b.why)}</p>
+        <div class="caution"><b>주의</b> — ${esc(b.caution)}</div>
+        ${b.mine?`<p style="font-size:11.5px;color:var(--muted);font-family:'JetBrains Mono',monospace">▸ ${esc(b.mine)}</p>`:""}
+        <div class="alt">
+          <h4>${opts.altTitle||"다른 후보"}</h4>
+          ${altHtml}
+        </div>
+      </div>
+    </article>`);
+  card.querySelectorAll("[data-goto]").forEach(a=>a.addEventListener("click",ev=>{
+    ev.preventDefault();
+    const id=a.dataset.goto; const target=BUILDS.find(v=>v.id===id);
+    if(!target) return;
+    quizHost.innerHTML="";
+    if(rootId && target.id===rootId){
+      const saved=jget(KEY_RES)||{};
+      renderResult(target.id, {a:(saved&&saved.a)||null, alts:(saved&&saved.alts)||null});
+    } else {
+      quizHost.appendChild(buildCard(target,{kicker:"비교해 보기", altTitle:"다른 후보", root: rootId || b.id}));
+    }
+    window.scrollTo(0,0);
+  }));
+  return card;
+}
+
+function roadmapBlock(b){
+  const r = ROADMAP[b.id] || ROAD_DEFAULT;
+  const steps = r.tree.map((s,i)=>`
+      <li><span class="node num">${i+1}</span><span class="txt"><b>${esc(s[0])}</b><small>${esc(s[1])}</small></span></li>`).join("");
+  const flow = r.gems.map(s=>`
+      <li><span class="tag">${esc(s[0])}</span><span class="txt">${s[1]}</span></li>`).join("");
+  const d = el(`
+    <section class="panel road">
+      <div class="road-head">
+        <svg style="width:26px;height:26px;color:var(--gold);flex:0 0 26px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><use href="#i-compass"/></svg>
+        <div style="min-width:0">
+          <div class="kv">NEXT STEP · 성장 로드맵</div>
+          <h3>다음 단계 — <em>${esc(b.asc)}</em> 키우는 순서</h3>
+        </div>
+      </div>
+      <h4 class="road-h">① 패시브 트리 방향</h4>
+      <ol class="steps">${steps}</ol>
+      <h4 class="road-h">② 액트별 스킬 · 보조젬 흐름</h4>
+      <ol class="flow">${flow}</ol>
+      <p class="road-note">1.0에서 패시브 트리가 전면 재구성돼 노드·키스톤 이름이 예전 가이드와 다릅니다. 그래서 여기엔 <b>방향</b>만 적었습니다 — 트리에서 실제 노드는 게임 내 검색으로 확인하세요. 젬 이름과 순서는 이 사이트가 교차 확인한 1.0 자료 기준입니다.</p>
+      <button class="cta" id="go-chk">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#i-shield"/></svg>
+        이 빌드로 1막 시작하기 · 생존 체크리스트
+      </button>
+    </section>`);
+  const go = d.querySelector("#go-chk");
+  if(go) go.addEventListener("click",()=>{
+    if(typeof window.__showView==="function") window.__showView("chk", true);
+  });
+  return d;
+}
+
+function renderResult(id, extra){
+  const b=BUILDS.find(v=>v.id===id)||BUILDS[0];
+  const a=(extra&&extra.a)||jget(KEY_ANS)||{};
+  quizHost.innerHTML="";
+  const ansLine = quizAnsLine(a);
+  quizHost.appendChild(el(`<div class="panel tight" style="border-style:dashed"><p style="font-size:12.5px;color:var(--ink2)">${ansLine}</p></div>`));
+  quizHost.appendChild(buildCard(b,{kicker:"너를 위한 스타터", alts:(extra&&extra.alts)||b.alt, altTitle:"비슷한 대안", root:b.id}));
+  quizHost.appendChild(roadmapBlock(b));
+  const bar=el(`<div style="display:flex;justify-content:space-between;align-items:center;margin:2px 0 6px">
+      <button class="linkbtn" id="q-again">↺ 다시 진단</button>
+      <span class="linkbtn" style="color:var(--muted)">결과는 저장됩니다</span>
+    </div>`);
+  quizHost.appendChild(bar);
+  bar.querySelector("#q-again").addEventListener("click",()=>{ lsDel(KEY_RES); qStep=1; qAns={}; renderQuestion(); });
+}
+
+function quizAnsLine(a){
+  const S={melee:"근접 타격",bow:"활",thrown:"석궁·창·덫",spell:"주문",minion:"소환수"};
+  const D={1:"버튼 적은",2:"보통 난이도",3:"컨트롤을 즐기는"};
+  const Y={safe:"안정형",burst:"폭딜형",new:"색다른 맛"};
+  const parts=[];
+  if(a.style) parts.push(S[a.style]||a.style);
+  if(a.diff) parts.push(D[a.diff]||"");
+  if(a.style2) parts.push(Y[a.style2]||"");
+  if(a.exp) parts.push(a.exp==="new"?"POE2가 처음":"전작 경험 있음");
+  return parts.length? "<b>"+esc(parts.join(" · "))+"</b> 취향으로 골랐습니다." : "기본 추천입니다. 다시 진단하면 취향에 맞게 바뀝니다.";
+}
+
+/* ══════════════ class codex ══════════════ */
+(function(){
+  const host=document.getElementById("class-app");
+  const order=CLASSES.slice().sort((a,b)=>a.ease-b.ease);
+  order.forEach(c=>{
+    const builds=BUILDS.filter(b=>b.cls===c.ko);
+    const dots=[1,2,3].map(i=>`<i class="${i<=Math.ceil(c.ease/3.4)?"f":""}"></i>`).join("");
+    const asc=c.asc.map(n=>`<span class="asc ${n===c.pick?"pick":""}">${esc(n)}</span>`).join("");
+    const mini=builds.map(b=>`
+      <div class="mini">
+        <h5>${esc(b.asc)} <span class="t2 ${b.tier==="S"||b.tier==="A"?"":"b"}">${esc(b.tier==="?"?"보류":b.tier)}</span></h5>
+        <p><b>${esc(b.main)}</b> — ${esc(b.why)}</p>
+        <p class="warn">주의: ${esc(b.caution)}</p>
+      </div>`).join("") || `<div class="mini"><p>이 클래스는 첫 캐릭터로 권하지 않습니다. 검증된 스타터를 정한 뒤 두 번째 캐릭터로.</p></div>`;
+    const d=el(`
+      <details class="cls">
+        <summary>
+          <span class="cls-av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#i-${iconFor(c.id)}"/></svg></span>
+          <span class="cls-nm"><b>${esc(c.ko)}</b><small>${esc(c.en)} · ${esc(c.attr)} · ${esc(c.weapon)}</small></span>
+          <span><span class="ease ${c.ease>=7?"bad":""}">${dots}</span><span class="ease-lbl">${c.ease}/10</span></span>
+        </summary>
+        <div class="cls-body">
+          <p style="font-size:12.5px;color:var(--ink2);margin-bottom:10px">${esc(c.sum)}</p>
+          <div class="asc-list">${asc}</div>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:2px"><b style="color:var(--gold)">+</b> ${esc(c.pros)}</p>
+          <p style="font-size:12px;color:var(--crimson);margin-bottom:6px"><b>−</b> ${esc(c.cons)}</p>
+          ${mini}
+        </div>
+      </details>`);
+    host.appendChild(d);
+  });
+  function iconFor(id){
+    return {witch:"skull",sorceress:"spark",ranger:"bow",warrior:"shield",mercenary:"bolt",
+            huntress:"claw",monk:"staff",druid:"feather",shadow:"gem",duelist:"sword"}[id]||"compass";
+  }
+})();
+
+/* ══════════════ checklist ══════════════ */
+(function(){
+  const host=document.getElementById("chk-app");
+  const fill=document.getElementById("prog-fill");
+  const num=document.getElementById("prog-num");
+  const keys=[];
+  CHECKS.forEach((g,gi)=>{
+    const items=g.items.map(it=>{
+      const k="poe2.check."+it.id; keys.push(k);
+      return `<li><label class="ci"><input type="checkbox" data-k="${k}" ${lsGet(k)?"checked":""}><span class="bx"></span>
+        <span class="tx"><b>${esc(it.t)}</b><em>${esc(it.r)}</em><small>${esc(it.w)}</small></span></label></li>`;
+    }).join("");
+    const d=el(`
+      <section class="act">
+        <div class="act-h"><span class="n num">${String(gi+1).padStart(2,"0")}</span><h3>${esc(g.act)}</h3><span class="c num" data-act="${gi}">0/${g.items.length}</span></div>
+        <ul class="chk">${items}</ul>
+      </section>`);
+    host.appendChild(d);
+  });
+  function refresh(){
+    let total=0, done=0;
+    document.querySelectorAll("#chk-app input[type=checkbox]").forEach(inp=>{
+      total++;
+      if(inp.checked) done++;
+    });
+    document.querySelectorAll("#chk-app .act").forEach(grp=>{
+      const ins=[...grp.querySelectorAll("input[type=checkbox]")];
+      const c=ins.filter(i=>i.checked).length;
+      const lbl=grp.querySelector(".c"); if(lbl) lbl.textContent=c+"/"+ins.length;
+    });
+    if(fill) fill.style.width=(total?Math.round(done/total*100):0)+"%";
+    if(num) num.textContent=done+" / "+total;
+  }
+  host.addEventListener("change",e=>{
+    const inp=e.target;
+    if(!inp || inp.type!=="checkbox") return;
+    if(inp.checked) lsSet(inp.dataset.k,"1"); else lsDel(inp.dataset.k);
+    refresh();
+  });
+  const reset=document.getElementById("reset-chk");
+  if(reset) reset.addEventListener("click",()=>{
+    document.querySelectorAll("#chk-app input[type=checkbox]").forEach(inp=>{
+      inp.checked=false; lsDel(inp.dataset.k);
+    });
+    refresh();
+  });
+  refresh();
+})();
+
+/* boot */
+renderQuiz();
+</script>
+</body>
+</html>

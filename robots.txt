@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kayapho-0.github.io/poe2-compass/sitemap.xml
