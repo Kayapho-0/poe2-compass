@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>POE2 전직(어센던시) 시험 완벽 가이드 — 세케마의 시련 &amp; 혼돈의 시련 (1.0.0b)</title>
+<meta name="description" content="패스 오브 엑자일 2 전직 포인트 8점을 캠페인에서 4점, 엔드게임에서 4점으로 나눠 얻는 순서. 세케마의 시련 명예(Honour) 시스템과 명예 저항 유물 세팅, 층별 보스와 함정 대처, 혼돈의 시련 디버프(트리뷸레이션) 선택 우선순위, 전직 변경(리스펙) 방법까지 1.0.0b 기준으로 정리.">
+<link rel="canonical" href="https://kayapho-0.github.io/poe2-compass/ascendancy-trials.html">
+<meta name="theme-color" content="#12100d">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="POE2 입문 나침반">
+<meta property="og:title" content="POE2 전직 시험 완벽 가이드 — 세케마의 시련 &amp; 혼돈의 시련">
+<meta property="og:description" content="전직 8점 로드맵, 명예 시스템과 유물 세팅, 혼돈의 시련 디버프 선택법, 전직 변경까지. 1.0.0b 기준.">
+<meta property="og:url" content="https://kayapho-0.github.io/poe2-compass/ascendancy-trials.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="./assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"POE2 전직 포인트는 몇 점까지 얻을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"총 8점입니다. 두 점씩 네 번, 즉 네 번의 전직으로 나뉩니다. 캠페인에서 액트2 세케마의 시련으로 1·2점, 액트3 혼돈의 시련으로 3·4점을 받고, 나머지 5~8점은 엔드게임에서 같은 두 시련의 상위 버전으로 받습니다."}},
+ {"@type":"Question","name":"세케마의 시련에서 명예(Honour)는 어떻게 관리하나요?","acceptedAnswer":{"@type":"Answer","text":"명예는 최대 생명력·에너지 보호막·룬 수호(Ward)을 합한 값으로 시작하고, 마나를 생명력처럼 쓰는 상태라면 최대 마나도 더해집니다. 적에게 받는 피해의 일부가 명예에서 깎이고, 0이 되면 생명력이 남아 있어도 시련이 실패합니다. 플라스크·재생·흡수로는 회복되지 않으므로, 유물로 명예 저항을 최대 75%까지 올리고 남은 회복은 시련 내부의 은총·성소·상자로 챙깁니다."}},
+ {"@type":"Question","name":"명예 저항 유물은 어떻게 맞추나요?","acceptedAnswer":{"@type":"Answer","text":"유물 제단은 판 모양의 격자이고 유물마다 차지하는 칸 모양이 다릅니다. 처음에는 일부 칸만 열려 있고 층 보스를 잡을수록 칸이 늘어납니다. 우선순위는 명예 저항 75% → 최대 명예 저항(대형 유물 접미) → 최대 명예·생명력·방어 순입니다. 유물은 시련을 시작하면 바꿀 수 없으니 입장 전에 다 놓아야 합니다."}},
+ {"@type":"Question","name":"혼돈의 시련에서 어떤 페널티를 골라야 하나요?","acceptedAnswer":{"@type":"Answer","text":"보스 방에 영향이 없거나 내 빌드가 무시할 수 있는 것을 고릅니다. 희귀 몬스터 증가, 에너지 보호막 추가, 원소 추가 피해, 둔화·기절 저항 같은 항목이 무난합니다. 생명력·마나 회복 감소, 죽을 때 화염구(Volatile), 석화, 주기적 무딜(Occasional Impotence), 혈안개는 런을 끝내므로 피합니다."}},
+ {"@type":"Question","name":"전직을 바꿀 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"같은 클래스 안에서만 가능합니다. 발바라나 트라이얼마스터에게서 전직 패시브를 전부 환불(골드 소모)한 뒤, 지금까지 얻은 포인트와 같은 단계의 시련을 다시 완료하고 제단에서 새 전직을 고르면 됩니다. 클래스 자체를 바꾸려면 새 캐릭터를 만들어야 합니다."}},
+ {"@type":"Question","name":"1.0.0b에서 시련 관련해 바뀐 게 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. Embrace the Night 키스톤이 세케마의 시련에서 명예 손실을 막던 버그가 수정되어 이제 명예가 정상적으로 깎입니다. 시련 상자에서 덫·단검·검이 나오지 않던 드랍 누락도 고쳐졌고, 핫픽스 2에서는 트라이얼마스터의 시간 정지가 제대로 걸리지 않던 문제가 수정됐습니다."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+
+<header class="mast">
+  <div class="wrap">
+    <svg class="rose" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
+      <circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="9"/>
+      <path d="M50 2v96M2 50h96M16 16l68 68M84 16 16 84"/>
+      <path d="M50 22 58 50 50 78 42 50Z" fill="currentColor" opacity=".5" stroke="none"/>
+    </svg>
+    <div class="kicker"><span class="dot"></span> PATH OF EXILE 2 · 패치 1.0.0b (Hotfix 2)</div>
+    <a class="brand" href="./index.html">POE2 <em>입문 나침반</em></a>
+    <p class="lede">전직 8점을 언제, 어느 시련으로 받는지. 명예가 왜 0이 되는지, 혼돈의 시련에서 어떤 페널티를 골라야 하는지.</p>
+    <div class="chips">
+      <span class="chip">전직 포인트 <b class="num">8</b>점 · 시련 <b class="num">2</b>종</span>
+      <span class="chip hot">1.0.0b 명예 버그 수정 반영</span>
+    </div>
+  </div>
+</header>
+
+<nav class="site" aria-label="사이트 메뉴">
+  <div class="inner">
+    <a href="./index.html">홈 · 30초 추천</a>
+    <a href="./starter-builds.html">스타터 티어</a>
+    <a href="./spirit-guide.html">정신력 100</a>
+    <a href="./act-survival.html">액트 막힘</a>
+    <a href="./ascendancy-trials.html" aria-current="page">전직 시험</a>
+    <a href="./about.html">소개</a>
+  </div>
+</nav>
+
+<main class="wrap" id="main">
+  <h1 class="page">전직(어센던시) 시험 <em>완벽 가이드</em></h1>
+  <p class="pmeta">기준 패치 1.0.0b (Hotfix 2) · 2026-12-16 · 세케마의 시련 · 혼돈의 시련</p>
+
+  <div class="prose">
+    <p class="lead">POE2에는 <b>미궁(Labyrinth)이 없습니다.</b> 대신 <b>세케마의 시련</b>과 <b>혼돈의 시련</b> 두 곳에서 전직하고, 한 번에 <b>2점씩 네 번</b>, 합계 <b>8점</b>을 받습니다. 캠페인 안에서 두 번(1·2차), 엔드게임에서 두 번(3·4차)입니다.</p>
+    <p>입문자가 여기서 막히는 이유는 세 가지입니다. 첫째, <b>8점을 다 받았다고 착각</b>합니다(캠페인만 끝내면 4점입니다). 둘째, 세케마의 시련에서 <b>명예(Honour)가 0이 되어</b> 생명력이 가득한데도 실패합니다. 셋째, 혼돈의 시련에서 <b>아무 페널티나 골랐다가</b> 10번째 방에서 죽습니다. 이 글은 그 셋을 순서대로 풉니다.</p>
+    <div class="note"><b>1.0 기준</b> — 1.0에서 미궁 대신 쓰이던 <b>인터루드가 사라졌지만</b>, 전직 포인트를 얻는 구조(액트2 세케마 → 액트3 혼돈 → 엔드게임 3·4차)는 그대로입니다. 예전 0.5 가이드의 “인터루드에서 3차 전직” 은 이제 없는 길입니다.</div>
+  </div>
+
+  <div class="toc" aria-label="목차">
+    <a href="#route">8점 로드맵</a>
+    <a href="#sekhemas">세케마의 시련</a>
+    <a href="#honour">명예 시스템</a>
+    <a href="#relics">유물 세팅</a>
+    <a href="#bosses">보스·함정</a>
+    <a href="#chaos">혼돈의 시련</a>
+    <a href="#debuff">디버프 선택</a>
+    <a href="#tips">실전 팁</a>
+    <a href="#respec">전직 변경</a>
+    <a href="#faq">FAQ</a>
+  </div>
+
+  <div class="rule"><span>ROUTE</span></div>
+  <h2 class="sec" id="route">전직 포인트 8점 로드맵</h2>
+  <div class="prose">
+    <p>전직은 <b>“시련을 처음 완료했을 때”</b> 열립니다. 어느 시련이든 상관없지만, 실제로는 액트2에서 만나는 세케마의 시련이 첫 번째가 됩니다. 그때 제단에서 <b>전직(어센던시)을 고르고 포인트 2점을 쓰는 것</b>이 전직의 시작입니다.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>차수</th><th>포인트</th><th>시련</th><th>필요한 것</th></tr></thead>
+      <tbody>
+        <tr><td><b>1차</b></td><td>1·2</td><td>세케마의 시련 — 액트2, 지역 레벨 22</td><td><b>발바라의 바리야</b>(Balbala's Barya). 트레이터의 통로에서 발바라 처치 → 사막 지도에서 입장 → 1층 · 보스 <b>래틀케이지</b>. 첫 처치 시 <b>미가공 정신력 젬</b>도 줍니다.</td></tr>
+        <tr><td><b>2차</b></td><td>3·4</td><td>혼돈의 시련 — 액트3, 지역 레벨 38</td><td><b>키메랄 각인 얼티메이텀</b>. 키메랄 습지대에서 <b>크시클루시안</b> 처치 → 같은 지역 혼돈의 신전 입장 → 4개 방 · 방마다 페널티 1개 · 마지막 보스.</td></tr>
+        <tr><td><b>3차</b></td><td>5·6</td><td>둘 중 아무거나 (엔드게임)</td><td>지역 레벨 <b>60+ 바리야(3층)</b> 또는 <b>65+ 얼티메이텀(10회)</b>. 열쇠는 캠페인 후반~1티어 지도부터 드랍/거래.</td></tr>
+        <tr><td><b>4차</b></td><td>7·8</td><td>둘 중 아무거나 (엔드게임)</td><td>지역 레벨 <b>75+ 바리야(4층)</b>를 끝까지 → <b>자로크</b> 처치, 또는 <b>10회 얼티메이텀</b> + <b>운명 3종</b>(비겁한·치명적·승리의 운명)으로 <b>트라이얼마스터</b>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>캠페인만 끝내면 <b>4/8</b>입니다. 5~8점은 지도에 들어간 뒤에야 열리므로, <b>“전직 노드가 4개밖에 안 찍힌다”</b>는 건 버그가 아니라 정상 진행 상태입니다.</p>
+  </div>
+
+  <div class="rule"><span>STEP BY STEP</span></div>
+  <h3 class="sub">캠페인 4점을 가장 안전하게 받는 순서</h3>
+  <ol class="steps">
+    <li><span class="node">1</span><span class="txt"><b>액트2 — 트레이터의 통로에서 발바라 처치</b><small>본길 옆, 봉인된 문 너머에 있습니다. 스토리 필수는 아니지만 여기서 <b>발바라의 바리야</b>를 얻어야 1차 전직이 열립니다.</small></span></li>
+    <li><span class="node">2</span><span class="txt"><b>사막 지도 → 세케마의 시련 입장</b><small>입구의 <b>유물 제단</b>에 유물과 바리야를 올립니다. <b>시련을 시작하면 유물을 바꿀 수 없습니다.</b> 가진 유물이 있으면 먼저 다 놓으세요.</small></span></li>
+    <li><span class="node">3</span><span class="txt"><b>1층 클리어 → 래틀케이지 처치</b><small>층을 넘을 때마다 보상 방이 나옵니다. 처음 하는 런이라면 <b>은총(Boon)을 먼저</b> 챙기고, 고난(Affliction)가 붙는 길은 피하세요.</small></span></li>
+    <li><span class="node">4</span><span class="txt"><b>보상 방의 전직 제단에서 전직 선택 + 2점</b><small>여기서 고른 전직이 그 캐릭터의 정체성입니다. 나중에 바꿀 수는 있지만 <b>골드와 재시련</b>이 듭니다. 스타터 카드에서 전직별 주력 스킬을 먼저 확인하세요.</small></span></li>
+    <li><span class="node">5</span><span class="txt"><b>액트3 — 혼돈의 신전에서 3·4점</b><small>액트3 퀘스트 열쇠는 <b>실패해도 다시 쓸 수 있습니다.</b> 무작위 2층 바리야로 3·4점을 노리는 길도 있지만, 실패하면 열쇠가 사라지므로 퀘스트 열쇠가 안전합니다.</small></span></li>
+  </ol>
+  <div class="warn"><b>순서 함정</b> — 1차를 건너뛰고 혼돈의 시련으로 먼저 전직할 수도 있지만, 액트3까지 전직 패시브 없이 가는 것은 손해입니다. 액트2에서 세케마를 먼저 도는 쪽이 캠페인이 편합니다.</div>
+
+  <div class="rule"><span>TRIAL OF THE SEKHEMAS</span></div>
+  <h2 class="sec" id="sekhemas">세케마의 시련 — 명예가 두 번째 생명력</h2>
+  <div class="prose">
+    <p>세케마의 시련은 <b>방을 왼쪽에서 오른쪽으로 골라 가는</b> 구조입니다. 방마다 전투·함정·생존 같은 과제가 있고, 보상(은총·성수·열쇠)과 위험(고난)이 함께 붙습니다. 층 끝에는 보스가 있고, 보스를 잡으면 다음 층과 보상 방이 열립니다.</p>
+    <p>시련 안의 재화는 <b>성수(Sacred Water)</b>입니다. 성수로 상인에게서 <b>은총(Boon)</b>이나 유물을 사고, <b>마라케스 성소</b>에서 명예를 회복하거나 고난을 지울 수 있습니다. 은총은 이번 시련에서만 유지되는 강화, <b>고난(Affliction)</b>은 같은 방식으로 붙는 약화입니다.</p>
+    <p>핵심은 <b>명예(Honour)</b>입니다. 적에게 받는 피해의 일부가 생명력·보호막과 별도로 명예에서 깎이고, <b>명예가 0이 되면 생명력이 가득해도 그 런이 끝납니다.</b> 즉 이 시련에서 진짜 체력은 명예입니다.</p>
+  </div>
+
+  <h3 class="sub" id="honour">명예 시스템 — 숫자로 이해하기</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>항목</th><th>내용</th><th>그래서</th></tr></thead>
+      <tbody>
+        <tr><td><b>최대 명예</b></td><td>최대 생명력 + 에너지 보호막 + 룬 수호(Ward). 마나를 생명력처럼 쓰는 상태(마인드 오버 매터)면 최대 마나도 더해집니다.</td><td><b>방어도·회피는 명예에 안 들어갑니다.</b> 순수 방어도·회피 캐릭터는 명예가 얇게 시작합니다.</td></tr>
+        <tr><td><b>명예 피해</b></td><td>받은 피해의 일부가 명예에서 깎입니다. 1.0에서는 <b>룬 수호(Ward)에 들어간 피해도 명예를 깎습니다.</b></td><td>보호막·룬 수호로 버티는 빌드도 명예를 따로 관리해야 합니다.</td></tr>
+        <tr><td><b>거리</b></td><td>2m 안의 적에게는 명예 피해가 35% 줄고, 5m 이상 떨어지면 100% 들어옵니다.</td><td>붙어서 싸우는 게 명예에는 유리합니다. 도망치며 맞는 게 가장 손해입니다.</td></tr>
+        <tr><td><b>회복</b></td><td>플라스크·재생·흡수로 <b>회복되지 않습니다.</b> 시련 안의 은총·마라케스 성소·상자·유물 효과로만 회복됩니다.</td><td>“피 없으면 마시면 되지”가 통하지 않는 유일한 콘텐츠입니다.</td></tr>
+        <tr><td><b>명예 저항</b></td><td>명예 피해를 %로 줄입니다. 기본 상한 <b>75%</b>, 대형 유물의 ‘최대 명예 저항’으로 <b>90%</b>까지 올라갑니다.</td><td>유물 세팅의 첫 목표가 75%입니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><b>실패 조건을 먼저 외우세요</b> — ① 명예 0 ② 사망. 시간 제한은 방 과제(모래시계 등)에만 붙습니다. 명예가 20% 아래로 떨어졌다면, 그 런은 <b>보상만 챙기고 나오는 것</b>도 정답입니다.</div>
+
+  <h3 class="sub" id="relics">명예 저항 유물 세팅 — 우선순위가 전부</h3>
+  <div class="prose">
+    <p>유물은 <b>세케마의 시련에서만 작동하는 장비</b>입니다. 입구의 <b>유물 제단</b>에 놓고, 효과는 그 런 내내 유지됩니다. 가방에 있는 유물, 런 중에 줍는 유물은 <b>이번 런에 아무 효과가 없습니다.</b></p>
+    <p>제단은 <b>칸 모양의 격자</b>이고(전체 18칸, 처음에는 6칸만 열림), 유물마다 차지하는 모양이 다릅니다. 층 보스를 잡을수록 칸이 열리므로 <b>처음 몇 번은 좁은 제단으로 버티는 게 정상</b>입니다.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>유물</th><th>크기</th><th>제단 모양</th><th>주로 쓰는 옵션</th></tr></thead>
+      <tbody>
+        <tr><td>봉인 유물 (Seal)</td><td>소형 · 2칸</td><td>가로 2 × 세로 1</td><td>명예 저항, 최대 생명력, 방어도·회피·보호막</td></tr>
+        <tr><td>항아리 유물 (Urn)</td><td>소형 · 2칸</td><td>가로 1 × 세로 2</td><td>명예 저항, 최대 명예</td></tr>
+        <tr><td>태피스트리 유물 (Tapestry)</td><td>중형 · 3칸</td><td>가로 3 × 세로 1</td><td>명예 저항(높은 수치), 최대 명예, 보스 처치 시 명예 회복</td></tr>
+        <tr><td>암포라 유물 (Amphora)</td><td>중형 · 3칸</td><td>가로 1 × 세로 3</td><td>명예 저항, 최대 명예</td></tr>
+        <tr><td>향 유물 (Incense)</td><td>대형 · 4칸</td><td>가로 4 × 세로 1</td><td><b>최대 명예 저항</b>, 몬스터 피해 감소, 열쇠 관련</td></tr>
+        <tr><td>화병 유물 (Vase)</td><td>대형 · 4칸</td><td>가로 1 × 세로 4</td><td><b>최대 명예 저항</b>, 명예 회복 계열</td></tr>
+        <tr><td>궤짝 유물 (Coffer)</td><td>대형 · 4칸</td><td>가로 2 × 세로 2</td><td>최대 명예 저항, 몬스터 피해 감소</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol class="steps">
+    <li><span class="node">1</span><span class="txt"><b>명예 저항 75%를 먼저 채웁니다</b><small>중형 유물 두 개에 35~40%씩 붙이면 거의 도달합니다. 저항이 0%일 때와 75%일 때는 <b>맞는 피해가 4분의 1</b>이 됩니다. 다른 옵션은 그다음입니다.</small></span></li>
+    <li><span class="node">2</span><span class="txt"><b>대형 유물로 ‘최대 명예 저항’을 얹습니다</b><small>상한이 75%를 넘어 90%까지 열립니다. 3·4차처럼 3~4층을 도는 런에서 차이가 크게 납니다.</small></span></li>
+    <li><span class="node">3</span><span class="txt"><b>최대 명예·생명력·방어로 총량을 늘립니다</b><small>명예 총량이 크면 한 방에 뚫리지 않습니다. 보호막이 많은 빌드라면 ‘최대 명예’가 특히 잘 붙습니다.</small></span></li>
+    <li><span class="node">4</span><span class="txt"><b>여유가 생기면 회복·열쇠·성수 옵션</b><small>보스 처치 시 명예 회복, 방 완료 시 명예 회복, 열쇠 추가. 단, <b>딜 옵션을 사기 전에 명예부터</b> 채우는 게 순서입니다.</small></span></li>
+  </ol>
+  <div class="warn"><b>1.0.0b에서 달라진 점 — ‘명예 무적 편법’ 종료</b> — 1.0에 추가된 키스톤 <b>Embrace the Night</b>(정신력 대신 나이트가드로 피해를 받는 노드)이 세케마의 시련에서 <b>명예 손실을 막아 주는 버그</b>가 있었고, 1.0.0b에서 수정됐습니다. 이제 이 키스톤을 찍어도 명예는 정상적으로 깎입니다. “이 키스톤만 찍으면 시련이 쉬워진다”는 12월 초 영상·글은 <b>더 이상 유효하지 않습니다.</b></div>
+  <div class="note"><b>유물은 시련 밖에서도 쌓입니다</b> — 유물은 시련 몬스터·상자·항아리와 상인에게서 나오고, 같은 베이스 3개를 <b>대장장이 작업대에서 합쳐</b> 더 좋은 유물로 만들 수 있습니다. 쓸모없는 유물도 버리지 말고 보관함(유물 로커)에 모아 두세요. 접미 한 줄이 좋은 유물에는 <b>확대의 오브</b>로 한 줄을 더 붙이는 것이 가장 값싼 투자입니다.</div>
+
+  <h3 class="sub" id="bosses">층별 보스와 함정 대처</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>층</th><th>보스</th><th>대처</th></tr></thead>
+      <tbody>
+        <tr><td>1층</td><td><b>래틀케이지 (Rattlecage, the Earthbreaker)</b></td><td>돌진·지진 계열의 큰 공격을 <b>구르기로 옆으로</b> 피합니다. 방 중앙에 붙어 있으면 광역에 계속 맞으니, 공격이 끝난 뒤에 붙었다 빠지는 리듬으로. 첫 처치 시 <b>미가공 정신력 젬</b>을 주므로 정신력이 부족하면 여기서 먼저 챙기세요(<a href="./spirit-guide.html">정신력 가이드</a>).</td></tr>
+        <tr><td>2층</td><td><b>하디 &amp; 라피크 (Hadi and Rafiq)</b></td><td>둘이 함께 나옵니다. <b>한쪽만 때리면 다른 쪽이 계속 힐·지원</b>을 하므로 체력을 나눠 깎아 <b>거의 동시에</b> 끝내는 것이 정석입니다.</td></tr>
+        <tr><td>3층</td><td><b>아샤르 (Ashar, the Sand Mother)</b></td><td>모래·광역 장판이 많습니다. 장판이 깔린 자리를 기억하고, <b>이동기를 아껴</b> 장판이 겹치는 순간에 씁니다. 명예가 녹는 주범은 보스 딜보다 <b>장판에 서 있는 시간</b>입니다.</td></tr>
+        <tr><td>4층</td><td><b>자로크 (Zarokh, the Temporal)</b></td><td>시간 정지 페이즈에서 <b>구슬을 전부 모아야</b> 합니다. 하나라도 놓치면 즉사에 가깝습니다. 이 페이즈를 대비해 <b>이동 속도·구르기</b>를 미리 확보하고, 잡몹을 정리할 여유를 남겨 두세요.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <h3>함정 방에서 명예를 지키는 법</h3>
+    <ul>
+      <li><b>구르기는 무적이 아닙니다.</b> 함정은 타이밍이 아니라 <b>위치</b>로 피합니다. 바닥이 빛나면 그 자리를 떠나세요.</li>
+      <li><b>문·계단 같은 좁은 곳</b>에서 화살·회전 함정이 겹칩니다. 좁은 길은 <b>한 번 멈춰서 패턴을 보고</b> 건너는 게 빠릅니다.</li>
+      <li>고난(Affliction) 중 <b>거울(Deceptive Mirror)</b>, <b>가려진 시야(Veiled Sight)</b>, <b>약해진 육체(Weakened Flesh)</b> 계열은 명예 관리가 무너지는 조합입니다. 경로가 갈리면 <b>고난이 적은 쪽</b>으로.</li>
+      <li><b>은총(Boon)</b>은 딜보다 <b>생존·명예</b>를 먼저. 초반 런에서 ‘명예 회복’·‘받는 피해 감소’ 계열이 보이면 그 길로 가세요.</li>
+    </ul>
+  </div>
+
+  <div class="rule"><span>TRIAL OF CHAOS</span></div>
+  <h2 class="sec" id="chaos">혼돈의 시련 — 죽으면 끝, 대신 명예는 없다</h2>
+  <div class="prose">
+    <p>혼돈의 시련은 <b>방을 연속으로 통과하는</b> 구조입니다. 방을 나갈 때마다 <b>세 가지 페널티(트리뷸레이션) 중 하나</b>를 골라야 하고, 고른 페널티는 <b>런이 끝날 때까지 계속 쌓입니다.</b> 세케마처럼 명예가 따로 없고, <b>죽으면 그대로 종료</b>됩니다. 대신 <b>중간 방까지의 보상은 챙기고 나올 수 있습니다.</b></p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>구분</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td><b>방 수</b></td><td>열쇠의 지역 레벨에 따라 달라집니다. 액트3 퀘스트 열쇠는 <b>4개 방</b>, 60레벨대 얼티메이텀은 <b>7개</b>, 75레벨 이상은 <b>10개</b>. 열쇠 설명에 적힌 <b>시련 횟수(Number of Trials)</b>를 보고 사세요.</td></tr>
+        <tr><td><b>보스 방</b></td><td>4·7·10번째 방은 보스입니다. <b>우스말(야수 군주) · 체트자(깃털 역병) · 발라크(하늘 예언자)</b> 중 하나가 나옵니다.</td></tr>
+        <tr><td><b>트라이얼마스터</b></td><td>10회 런의 보스들이 <b>운명 3종</b>(비겁한 운명·치명적 운명·승리의 운명)을 하나씩 떨어뜨립니다. 셋을 모아 마지막 문에 꽂으면 <b>트라이얼마스터</b>와 싸울 수 있고, 여기서 이겨야 7·8점이 완성됩니다.</td></tr>
+        <tr><td><b>보상</b></td><td>바알 오브, <b>소울 코어</b>, 화폐가 방마다 나옵니다. 액트3 퀘스트 열쇠는 <b>실패해도 다시 쓸 수 있으므로</b>, 첫 도전은 부담 없이 페널티 감각을 익히는 데 쓰세요.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub" id="debuff">디버프(트리뷸레이션) 선택 우선순위</h3>
+  <div class="prose">
+    <p>원칙은 하나입니다. <b>“보스 방에 영향이 없거나, 내 빌드가 원래 무시하는 것”</b>을 고릅니다. 페널티는 <b>같은 항목을 또 고르면 등급이 올라가 더 아파지므로</b>, 이미 고른 항목은 되도록 다시 고르지 않습니다.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>등급</th><th>항목</th><th>왜</th></tr></thead>
+      <tbody>
+        <tr><td><b>무난<br>(먼저 집기)</b></td><td><b>Lethal Rare Monsters</b>(희귀 몬스터 증가), <b>Shielding Monsters</b>(보호막 추가), <b>Prismatic Monsters</b>(원소 추가 피해), <b>Unstoppable Monsters</b>(둔화·기절 저항), <b>Blood Globules</b>, <b>Pyramid Beams</b>, <b>Temple Traps</b></td><td>보스 방에는 희귀 몬스터가 없어 <b>보스가 세지지 않습니다.</b> 원소 추가 피해는 저항 75%면 거의 안 느껴집니다. 구체·광선·바닥 함정은 <b>위치로 피하는</b> 종류라 손해가 작습니다.</td></tr>
+        <tr><td><b>빌드에<br>따라</b></td><td><b>Chaotic·Toxic Monsters</b>(카오스 피해·중독), <b>Random Projectiles</b>, <b>Resistant Monsters</b>, <b>Damaged Defences</b>, <b>Reduced Resistances</b>, <b>Deadly Monsters</b>, <b>Monster Speed</b></td><td>카오스 면역(CI)이면 카오스·중독은 무료, 근접·소환수면 무작위 투사체는 무료입니다. 반대로 <b>보호막(ES) 빌드에 ‘방어 감소’</b>, <b>투사체 빌드에 ‘무작위 투사체’</b>는 치명적입니다. 저항 감소는 <b>75%를 크게 넘겨 맞춰 둔 게 아니면 피하세요</b>(리스트마다 평가가 갈리는 항목입니다).</td></tr>
+        <tr><td><b>피하기<br>(런 종료)</b></td><td><b>Reduced Recovery</b>(회복 감소), <b>Volatile Fiends</b>(죽을 때 폭발), <b>Petrification Statues</b>(석화), <b>Occasional Impotence</b>(주기적 무딜), <b>Blood Mist</b>(몬스터 무적 안개)</td><td>회복 감소는 생존 수단 자체를 지웁니다. 폭발·석화는 <b>몹 무리에 둘러싸였을 때</b> 죽음으로 이어지고, 무딜 2초는 보스 방에서 곧 죽음입니다. 안개는 잡몹을 안개 밖으로 끌어내야 해서 시간이 두 배로 듭니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="warn"><b>조합이 단품보다 위험합니다</b> — ‘시간 역설(Time Paradox)’은 내 버프를 빨리 지우고 <b>디버프를 길게</b> 만듭니다. 다른 페널티로 걸린 중독·석화가 두 배로 오래 남습니다. ‘저항 감소’ 위에 ‘화염 포탑’이 겹치면 각각보다 훨씬 아픕니다. 3개를 고를 여유가 있으면 <b>서로 시너지가 나는 조합</b>을 피하세요.</div>
+  <div class="note"><b>1.0.0b 관련</b> — 핫픽스 2에서 <b>트라이얼마스터의 시간 정지</b>가 제대로 작동하지 않던 문제가 수정됐습니다. 4차 전직을 노린다면 클라이언트를 최신으로 두고 들어가세요.</div>
+
+  <div class="rule"><span>PRACTICAL</span></div>
+  <h2 class="sec" id="tips">입문자 실전 팁</h2>
+  <div class="prose">
+    <ul>
+      <li><b>들어가기 전에 저항 75%</b> — 두 시련 모두 원소 피해가 주력입니다. 액트2라면 냉기·번개, 액트3이라면 화염·냉기를 특히 챙기세요(<a href="./act-survival.html">액트 막힘 해결</a>의 저항 페널티 표 참고).</li>
+      <li><b>플라스크는 회복용이 아니라 ‘버티기용’</b> — 세케마에서는 명예가 안 차므로, 생명력 플라스크는 <b>명예가 아니라 생명력</b>을 지키는 용도입니다. 혼돈에서는 ‘회복 감소’를 골랐다면 플라스크 의존을 줄여야 합니다.</li>
+      <li><b>참(Charm)을 바꿔 낍니다</b> — 석화·기절·중독이 문제되는 페널티를 골랐다면, 그에 맞는 참을 미리 끼우세요. 시련 중에는 바꾸기 어렵습니다.</li>
+      <li><b>1차는 레벨을 조금 올리고</b> — 액트2에서 바로 들어가 실패하면 열쇠를 다시 얻어야 합니다(발바라는 다시 잡으면 됩니다). 장비 한 벌 정비하고 들어가는 편이 결국 빠릅니다.</li>
+      <li><b>실패는 정보입니다</b> — 세케마는 <b>어느 방에서 명예가 녹았는지</b>, 혼돈은 <b>어떤 조합에서 죽었는지</b>가 다음 런의 답입니다. 3·4차는 열쇠가 비싸므로, 처음에는 <b>저렴한 열쇠로 2~3층까지 연습</b>하는 것도 방법입니다.</li>
+      <li><b>보상은 챙기고 나오기</b> — 혼돈의 시련은 <b>방을 끝낼 때마다</b> 보상을 확정합니다. 명예·생명력이 위험한데 욕심내면 그때까지의 보상도 위태로워집니다.</li>
+    </ul>
+  </div>
+
+  <div class="rule"><span>RESPEC</span></div>
+  <h2 class="sec" id="respec">전직을 바꿀 수 있나 — 가능합니다(같은 클래스 안에서)</h2>
+  <div class="prose">
+    <p>결론부터: <b>같은 클래스의 다른 전직으로는 바꿀 수 있고, 클래스 자체는 바꿀 수 없습니다.</b> 예를 들어 소서리스는 스톰위버 ↔ 크로노맨서 ↔ 디사이플 오브 바라시타 사이를 오갈 수 있지만, 소서리스를 위치로 바꾸려면 새 캐릭터를 만들어야 합니다.</p>
+  </div>
+  <ol class="steps">
+    <li><span class="node">1</span><span class="txt"><b>전직 패시브를 전부 환불합니다</b><small>시련 마지막 방의 <b>발바라</b> 또는 <b>트라이얼마스터</b>에게 ‘패시브 환불’을 요청합니다. 골드가 들고, <b>한 점도 남기지 않아야</b> 전직 변경이 열립니다.</small></span></li>
+    <li><span class="node">2</span><span class="txt"><b>지금 포인트와 같은 단계의 시련을 다시 완료합니다</b><small>중요한 것은 <b>‘지금까지 얻은 포인트’</b>입니다. 6점을 가진 캐릭터는 3층 바리야(60+)나 10회 얼티메이텀이 필요합니다. 환불했다고 1층 시련으로는 안 됩니다.</small></span></li>
+    <li><span class="node">3</span><span class="txt"><b>제단에서 새 전직을 고릅니다</b><small>완료 후 제단에서 전직 변경을 선택하고, 새 전직 패시브에 포인트를 다시 찍습니다. 환불에 쓴 골드와 시련 시간이 비용입니다.</small></span></li>
+  </ol>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>보유 포인트</th><th>필요한 시련</th></tr></thead>
+      <tbody>
+        <tr><td>2점</td><td>세케마 1층 (액트2 바리야)</td></tr>
+        <tr><td>4점</td><td>세케마 2층 또는 혼돈 4회</td></tr>
+        <tr><td>6점</td><td>바리야 3층(지역 60+) 또는 얼티메이텀 10회(65+)</td></tr>
+        <tr><td>8점</td><td>바리야 4층(지역 75+) 또는 트라이얼마스터</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><b>전직 노드만 다시 찍고 싶다면</b> — 전직을 바꾸지 않고 <b>같은 전직 안에서 노드만 재배치</b>하는 것은 일반 패시브 환불과 같은 방식(골드)으로 됩니다. 스킬을 주는 노드를 환불했다면 <b>보조 젬을 먼저 빼두세요</b>(젬이 스킬 창에 남는 문제가 있습니다).</div>
+
+  <div class="rule"><span>FAQ</span></div>
+  <h2 class="sec" id="faq">자주 묻는 질문</h2>
+  <details class="faq"><summary>전직 포인트는 몇 점까지 얻나요?</summary><div class="a">총 8점입니다. 2점씩 네 번, 즉 네 번의 전직입니다. 캠페인에서 세케마(액트2) 1·2점과 혼돈(액트3) 3·4점, 엔드게임에서 5~8점을 받습니다. 캠페인만 끝내면 4/8이 정상입니다.</div></details>
+  <details class="faq"><summary>세케마의 시련에서 명예가 0이 됐는데 생명력은 남아 있었어요.</summary><div class="a">명예는 별도 자원이고, 0이 되면 그 런이 실패합니다. 플라스크로 차지지 않으므로, 유물로 명예 저항을 75%까지 올리고 명예를 회복시키는 은총·성소를 챙기는 것이 답입니다. 1.0부터는 룬 수호(Ward)에 들어간 피해도 명예를 깎습니다.</div></details>
+  <details class="faq"><summary>혼돈의 시련은 어떤 페널티를 골라야 하나요?</summary><div class="a">보스 방에 영향이 없거나 내 빌드가 무시하는 것을 고릅니다. 희귀 몬스터 증가, 보호막 추가, 원소 추가 피해, 둔화·기절 저항, 바닥 함정류가 무난합니다. 회복 감소, 죽을 때 폭발, 석화, 주기적 무딜, 몬스터 무적 안개는 피하세요.</div></details>
+  <details class="faq"><summary>3차·4차 전직은 어디서 하나요?</summary><div class="a">엔드게임에서 같은 두 시련의 상위 버전으로 합니다. 세케마는 지역 60+/75+ 바리야(3층/4층, 4층은 자로크), 혼돈은 10회 얼티메이텀으로 5·6점, 그리고 운명 3종으로 트라이얼마스터를 잡으면 7·8점입니다.</div></details>
+  <details class="faq"><summary>전직을 잘못 골랐습니다. 캐릭터를 새로 만들어야 하나요?</summary><div class="a">같은 클래스의 다른 전직이라면 바꿀 수 있습니다. 전직 패시브를 전부 환불(골드)하고, 보유 포인트와 같은 단계의 시련을 다시 완료한 뒤 제단에서 새 전직을 고르면 됩니다. 클래스 변경만 새 캐릭터가 필요합니다.</div></details>
+  <details class="faq"><summary>액트3에서 바릭 미션이 안 뜨던데요?</summary><div class="a">1.0.0b에서 수정된 버그입니다. 게임을 최신 패치로 업데이트하면 정상적으로 미션이 나옵니다. 정복자 전투에서 죽었을 때 리스폰이 안 되던 문제, 전투 포탈 재입장이 안 되던 문제도 같은 패치에서 고쳐졌습니다.</div></details>
+  <details class="faq"><summary>시련을 여러 번 돌면 이득이 있나요?</summary><div class="a">있습니다. 세케마는 유물·열쇠·Time-Lost 주얼(마지막 보관함), 혼돈은 소울 코어·바알 오브가 나옵니다. 전직 포인트는 각 단계를 처음 완료할 때만 주어지지만, 파밍 장소로도 쓸 만합니다.</div></details>
+
+  <div class="linkgrid">
+    <a class="linkcard" href="./starter-builds.html"><span class="ar">→</span><b>스타터 티어 16종</b><small>전직별 주력 스킬과 1.0.0b 패치 요약</small></a>
+    <a class="linkcard" href="./spirit-guide.html"><span class="ar">→</span><b>정신력 100 총정리</b><small>래틀케이지가 주는 미가공 정신력 젬 포함 획득처</small></a>
+    <a class="linkcard" href="./act-survival.html"><span class="ar">→</span><b>액트에서 막혔을 때</b><small>저항 페널티·무기 교체·영구 보상 누락 진단</small></a>
+    <a class="linkcard" href="./index.html"><span class="ar">→</span><b>30초 직업·빌드 추천</b><small>전직을 아직 못 정했다면 여기서</small></a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav class="pages" aria-label="사이트 페이지">
+      <a href="./index.html">홈 · 30초 추천</a>
+      <a href="./starter-builds.html">스타터 티어</a>
+      <a href="./spirit-guide.html">정신력 100</a>
+      <a href="./act-survival.html">액트 막힘</a>
+      <a href="./ascendancy-trials.html">전직 시험</a>
+      <a href="./about.html">소개</a>
+      <a href="./privacy.html">개인정보처리방침</a>
+    </nav>
+    <h4>SOURCES</h4>
+    <div class="links">
+      <a href="https://pathofexile2.com/community/post/8442" target="_blank" rel="noopener nofollow">1.0.0b 패치노트 · 핫픽스 (GGG)</a>
+      <a href="https://poe2db.tw/us/Honour" target="_blank" rel="noopener nofollow">명예(Honour) 규칙 · PoE2DB</a>
+      <a href="https://mobalytics.gg/poe-2/guides/trial-of-the-sekhemas" target="_blank" rel="noopener nofollow">Trial of the Sekhemas (Mobalytics)</a>
+      <a href="https://conquestcapped.com/guides/path-of-exile-2/sekhemas-relics/" target="_blank" rel="noopener nofollow">Sekhemas Relics (ConquestCapped)</a>
+      <a href="https://conquestcapped.com/guides/path-of-exile-2/trial-of-chaos-tier-list/" target="_blank" rel="noopener nofollow">Trial of Chaos Modifier Tier List</a>
+      <a href="https://games.gg/path-of-exile-2/guides/path-of-exile-2-ascendancy-trials-all-8-points/" target="_blank" rel="noopener nofollow">Ascendancy Trials: All 8 Points (games.gg)</a>
+      <a href="https://guides.craftman.dev/poe2/1.0/leveling/labs/" target="_blank" rel="noopener nofollow">Trials of Ascendancy (1.0, craftman.dev)</a>
+    </div>
+    <p>데이터 기준: 패치 1.0.0b (Hotfix 2) · 2026-12-16. 전직 포인트 경로·명예 규칙·유물 옵션은 GGG 1.0.0b 패치노트와 PoE2DB, 1.0 기준 공개 가이드(Mobalytics·ConquestCapped·games.gg·craftman.dev)를 교차 확인했습니다. 덫·페널티 등급 평가는 리스트마다 갈리며, 갈리는 항목은 본문에 이유를 함께 적었습니다.</p>
+    <p class="sig">엑자일의 정복자들 리그 · 첫 캐릭터를 위한 카드</p>
+  </div>
+</footer>
+</body>
+</html>
