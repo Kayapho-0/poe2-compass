@@ -2,7 +2,7 @@
 
 패스 오브 엑자일 2(1.0 / 패치 1.0.0b) 한국어 입문 사이트. 외부 CDN·추적 스크립트 없이 정적 파일만으로 동작합니다.
 
-공개 주소: https://kayapho-0.github.io/poe2-compass/
+공개 주소: https://poe2-compass.pages.dev/
 
 ## 페이지
 
