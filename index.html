@@ -1629,6 +1629,8 @@ window.POE2_KO.terms = {
     /* ── first paint ───────────────────────────────────── */
     function stageRange(label) {
       if (!label) return "";
+      /* "Act 1–2" 처럼 액트 구간으로 적힌 라벨은 숫자를 포인트로 읽지 않는다 */
+      if (/^act\b/i.test(label)) return label.replace(/\s+/g, " ").trim();
       var m = label.match(/(\d+)\s*[–-]\s*(\d+)/);
       if (m) return m[1] + "~" + m[2] + "p";
       var l = label.replace(/^Level\s*/i, "Lv").replace(/^Points?\s*/i, "").replace(/\(.*\)/, "").trim();
