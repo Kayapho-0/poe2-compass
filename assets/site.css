@@ -185,3 +185,15 @@ footer nav.pages a{font-size:12px; font-weight:600}
   body{background:#fff; color:#000}
   .panel{box-shadow:none; border-color:#bbb}
 }
+
+/* ── language switcher ─────────────────────────────── */
+.kicker{flex-wrap:wrap}
+.langsw{display:flex; gap:2px; margin-left:auto}
+.langsw button{
+  font-family:"JetBrains Mono",ui-monospace,monospace; font-size:10px; letter-spacing:.02em;
+  border:1px solid var(--line); background:var(--panel2); color:var(--muted);
+  border-radius:999px; padding:2px 7px; cursor:pointer; line-height:1.6;
+}
+.langsw button:hover{color:var(--ink); border-color:var(--gold2)}
+.langsw button[aria-pressed="true"]{background:var(--gold-soft); border-color:var(--gold); color:var(--gold)}
+html[data-lang="ja"] body,html[data-lang="zh"] body{word-break:normal}

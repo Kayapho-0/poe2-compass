@@ -1,6 +1,6 @@
 # POE2 입문 나침반
 
-패스 오브 엑자일 2(1.0 / 패치 1.0.0b) 한국어 입문 사이트. 외부 CDN·추적 스크립트 없이 정적 파일만으로 동작합니다.
+패스 오브 엑자일 2(1.0 / 패치 1.0.0c) 입문 사이트. **한국어 · English · 日本語 · 简体中文** 4개 언어. 외부 CDN·추적 스크립트 없이 정적 파일만으로 동작합니다.
 
 공개 주소: https://poe2-compass.pages.dev/
 
@@ -17,6 +17,17 @@
 | `privacy.html` | 개인정보처리방침(쿠키 · 로컬스토리지 · 애드센스 안내) |
 | `404.html` | GitHub Pages 404 |
 | `assets/site.css` | 서브페이지 공용 스타일(index.html은 자체 인라인 CSS) |
+| `assets/lang.js` | 4개 언어 런타임 — `?lang=` → localStorage → 브라우저 언어 순으로 고르고, `data-i18n*` 자리를 채우며 `html lang`·title·OG·canonical을 맞춥니다 |
+| `assets/i18n/<page>.js` | 페이지별 ko/en/ja/zh 문자열 (빌드 산출물) |
+| `og.jpg` | OG/Twitter 카드 1200×630 |
+
+## 4개 언어
+
+- 전환: 우측 상단 `KO / EN / JA / 中文`. 선택은 `localStorage`(`poe2-lang`)에 남고 URL에는 `?lang=en` 형태로 반영됩니다.
+- 번역 범위: 내비·헤더·푸터, 30초 진단(문항·결과 카드·성장 로드맵), 직업 도감, 생존 체크리스트 28항목, 패시브 트리 뷰어 UI(단계·노드 패널·안내), 가이드 4종 본문 전체, about·privacy.
+- 패시브 노드 이름은 게임 표기 그대로 영문을 쓰고, 한국어에서만 뜻풀이를 덧붙입니다.
+- `hreflang`(ko/en/ja/zh-Hans/x-default)은 모든 페이지 `<head>`와 `sitemap.xml`에 들어 있습니다.
+- 번역 원본은 `work/poe2/i18n/`(추출·검수 스크립트 포함)에서 관리하고 `work/poe2/assemble.py`가 `index.html`에 인라인합니다(미니앱은 외부 요청이 없어야 하므로).
 
 ## 패시브 트리 데이터 (1.0 실제 좌표)
 

@@ -3,198 +3,214 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>POE2 정신력(Spirit) 100 총정리 — 획득처 3곳과 점유 켜는 법 (1.0 기준)</title>
-<meta name="description" content="패스 오브 엑자일 2 정신력 100 완성 가이드. 액트1 연무 속의 왕 +30, 액트3 이그나그두크 +30, 액트5 블라이트의 심장 +40의 정확한 위치와, 전령·오라·소환수가 안 켜질 때 확인할 점유 비용(30/60/100)까지 1.0 데이터로 정리.">
-<link rel="canonical" href="https://poe2-compass.pages.dev/spirit-guide.html">
+<title data-i18n="spirit-guide.title">정신력 100 총정리 — 어디서 +30/+30/+40, 점유 비용 30/60/100 | POE2 입문 나침반</title>
+<meta name="description" data-i18n-content="spirit-guide.desc" content="패스 오브 엑자일 2 1.0 정신력(Spirit) 완전 정리. 액트1 연무 속의 왕 +30, 액트3 이그나그두크 +30, 액트5 블라이트의 심장 +40으로 총 100을 모으는 순서와 전령·오라 점유 비용, 초반 예산 배분.">
 <meta name="theme-color" content="#12100d">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="POE2 입문 나침반">
-<meta property="og:title" content="POE2 정신력(Spirit) 100 총정리 — 획득처와 점유 켜는 법">
-<meta property="og:description" content="액트1 +30 · 액트3 +30 · 액트5 +40. 1.0에서 +40이 액트5로 옮겨졌습니다. 점유 비용 30/60/100 정리.">
-<meta property="og:url" content="https://poe2-compass.pages.dev/spirit-guide.html">
-<meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="./assets/site.css">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
- {"@type":"Question","name":"POE2 정신력은 어디서 얻나요?","acceptedAnswer":{"@type":"Answer","text":"캠페인에서 세 번, 총 100을 받습니다. 액트1 프레이쏜의 연무 속의 왕 +30, 액트3 아자크 습지대의 이그나그두크 +30, 액트5 블라이트의 심장 +40입니다. 그 외에는 장비(셉터 등)와 패시브, 일부 고유 아이템으로 늘립니다."}},
- {"@type":"Question","name":"정신력 젬을 넣었는데 왜 안 켜지나요?","acceptedAnswer":{"@type":"Answer","text":"점유형 스킬은 스킬 슬롯에 넣는 것만으로는 켜지지 않습니다. 스킬 아이콘을 눌러(우클릭) 활성화해야 정신력이 점유되고 효과가 켜집니다. 남은 정신력이 점유 비용보다 적으면 켜지지 않습니다."}},
- {"@type":"Question","name":"1.0에서 정신력 획득처가 바뀌었나요?","acceptedAnswer":{"@type":"Answer","text":"네. 0.5에서는 마지막 +40이 인터루드(산 크리아르)에 있었지만, 1.0에서 인터루드가 없어지며 액트5 블라이트의 심장으로 옮겨졌습니다. 0.5 기준 목록은 틀린 위치를 알려줍니다."}},
- {"@type":"Question","name":"정신력 100으로 무엇까지 켤 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"전령과 대부분의 지속 버프·오라는 30을 점유하므로, 100이면 전령 1개(30) + 오라 1개(30) + 여유 40처럼 조합합니다. 60짜리(원소 컨플럭스, 블링크 등)나 100짜리(아르크메이지, 트리니티, 이터널 레이지, 캐스트 온 크리티컬)를 쓰면 그만큼 다른 것을 포기해야 합니다."}}
-]}
-</script>
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="Y326fFnNPCX1C-b8WJOAD9W-u5FisNqVxiM7HN39fFc" />
+<meta name="google-adsense-account" content="ca-pub-8540178118395444">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8540178118395444" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://poe2-compass.pages.dev/spirit-guide.html">
+<link rel="alternate" hreflang="ko" href="https://poe2-compass.pages.dev/spirit-guide.html?lang=ko">
+<link rel="alternate" hreflang="en" href="https://poe2-compass.pages.dev/spirit-guide.html?lang=en">
+<link rel="alternate" hreflang="ja" href="https://poe2-compass.pages.dev/spirit-guide.html?lang=ja">
+<link rel="alternate" hreflang="zh-Hans" href="https://poe2-compass.pages.dev/spirit-guide.html?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://poe2-compass.pages.dev/spirit-guide.html">
+<link rel="stylesheet" href="./assets/site.css">
+<meta property="og:image" content="https://poe2-compass.pages.dev/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="정신력 100 총정리 — 어디서 +30/+30/+40, 점유 비용 30/60/100 | POE2 입문 나침반">
+<meta name="twitter:description" content="패스 오브 엑자일 2 1.0 정신력(Spirit) 완전 정리. 액트1 연무 속의 왕 +30, 액트3 이그나그두크 +30, 액트5 블라이트의 심장 +40으로 총 100을 모으는 순서와 전령·오라 점유 비용, 초반 예산 배분.">
+<meta name="twitter:image" content="https://poe2-compass.pages.dev/og.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="POE2 입문 나침반">
+<meta property="og:title" content="정신력 100 총정리 — 어디서 +30/+30/+40, 점유 비용 30/60/100 | POE2 입문 나침반">
+<meta property="og:description" content="패스 오브 엑자일 2 1.0 정신력(Spirit) 완전 정리. 액트1 연무 속의 왕 +30, 액트3 이그나그두크 +30, 액트5 블라이트의 심장 +40으로 총 100을 모으는 순서와 전령·오라 점유 비용, 초반 예산 배분.">
+<meta property="og:url" content="https://poe2-compass.pages.dev/spirit-guide.html">
+<script src="./assets/i18n/spirit-guide.js" defer></script>
+<script src="./assets/lang.js" defer></script>
 </head>
-<body>
-<a class="skip" href="#main">본문으로</a>
+<body data-page="spirit-guide">
+<a class="skip" href="#main" data-i18n="skip">본문으로</a>
 
 <header class="mast">
   <div class="wrap">
-    <svg class="rose" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
-      <circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="9"/>
-      <path d="M50 2v96M2 50h96M16 16l68 68M84 16 16 84"/>
-      <path d="M50 22 58 50 50 78 42 50Z" fill="currentColor" opacity=".5" stroke="none"/>
-    </svg>
-    <div class="kicker"><span class="dot"></span> PATH OF EXILE 2 · 패치 1.0.0b (Hotfix 2)</div>
-    <a class="brand" href="./index.html">POE2 <em>입문 나침반</em></a>
-    <p class="lede">전령과 오라가 왜 안 켜지는지, 정신력 100은 어디서 모으는지. 액트 순서대로 정리했습니다.</p>
+    <div class="kicker"><span class="dot"></span><span data-i18n="kicker">PATH OF EXILE 2 · 패치 1.0.0c (Hotfix 3)</span>
+      <div class="langsw" role="group" aria-label="Language">
+        <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="ja" aria-pressed="false">JA</button>
+        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+    <a class="brand" href="./index.html" data-i18n-html="brand">POE2 <em>입문 나침반</em></a>
+    <p class="lede" data-i18n="spirit-guide.lede">전령과 오라가 왜 안 켜지는지, 정신력 100은 어디서 모으는지. 액트 순서대로 정리했습니다.</p>
     <div class="chips">
-      <span class="chip">캠페인 정신력 <b class="num">+30 / +30 / +40</b></span>
-      <span class="chip hot">1.0에서 +40 위치 변경</span>
+      <span class="chip" data-i18n-html="spirit-guide.chip1">캠페인 정신력 <b class="num">+30 / +30 / +40</b></span>
+      <span class="chip" data-i18n-html="spirit-guide.chip2">1.0에서 +40 위치 변경</span>
+      <span class="chip hot" data-i18n-html="spirit-guide.chip3">2026-12-17 기준</span>
     </div>
   </div>
 </header>
 
-<nav class="site" aria-label="사이트 메뉴">
+<nav class="site" aria-label="사이트 메뉴" data-i18n-aria="nav.aria">
   <div class="inner">
-    <a href="./index.html">홈 · 30초 추천</a>
-    <a href="./starter-builds.html">스타터 티어</a>
-    <a href="./spirit-guide.html" aria-current="page">정신력 100</a>
-    <a href="./act-survival.html">액트 막힘</a>
-    <a href="./ascendancy-trials.html">전직 시험</a>
-    <a href="./about.html">소개</a>
+    <a href="./index.html" data-nav="index" data-i18n="nav.home">홈 · 30초 추천</a>
+    <a href="./starter-builds.html" data-nav="starter-builds" data-i18n="nav.builds">스타터 티어</a>
+    <a href="./spirit-guide.html" data-nav="spirit-guide" aria-current="page" data-i18n="nav.spirit">정신력 100</a>
+    <a href="./act-survival.html" data-nav="act-survival" data-i18n="nav.act">액트 막힘</a>
+    <a href="./ascendancy-trials.html" data-nav="ascendancy-trials" data-i18n="nav.trials">전직 시험</a>
+    <a href="./about.html" data-nav="about" data-i18n="nav.about">소개</a>
   </div>
 </nav>
 
+
 <main class="wrap" id="main">
-  <h1 class="page">POE2 <em>정신력(Spirit)</em> 100 총정리</h1>
-  <p class="pmeta">기준 패치 1.0.0b (Hotfix 2) · 2026-12-16 · 1.0 게임 데이터 확인</p>
+<main class="wrap" id="main">
+  <h1 data-i18n-html="sg.h11" class="page">POE2 <em>정신력(Spirit)</em> 100 총정리</h1>
+  <p data-i18n-html="sg.p1" class="pmeta">기준 패치 1.0.0c (Hotfix 3) · 2026-12-17 · 1.0 게임 데이터 확인</p>
 
   <div class="prose">
-    <p class="lead">정신력(Spirit)은 <b>마나와 다른 별도 자원</b>입니다. 생명력·마나·에너지 보호막 옆에 따로 표시되고, <b>전령·오라·영구 소환수·지속 버프·메타 젬</b>을 켜 두는 동안 그만큼 <b>점유</b>됩니다. 회복도 소모도 없습니다 — “내 최대 정신력 안에 점유 합계가 들어가는가”만 싸웁니다.</p>
-    <p>문제는 두 가지입니다. 첫째, <b>캠페인이 정신력을 100밖에 안 줍니다.</b> 둘째, 정신력 젬을 슬롯에 넣기만 하면 <b>켜지지 않습니다.</b> 이 글은 획득처 3곳의 정확한 위치와, 점유가 안 될 때 확인할 순서입니다.</p>
-    <div class="warn"><b>0.5 가이드 주의</b> — 1.0에서 <b>인터루드가 사라지고</b> 마지막 +40이 <b>액트5</b>로 옮겨졌습니다. 예전 글의 “산 크리아르에서 +40”은 이제 틀린 위치입니다.</div>
+    <p data-i18n-html="sg.p2" class="lead">정신력(Spirit)은 <b>마나와 다른 별도 자원</b>입니다. 생명력·마나·에너지 보호막 옆에 따로 표시되고, <b>전령·오라·영구 소환수·지속 버프·메타 젬</b>을 켜 두는 동안 그만큼 <b>점유</b>됩니다. 회복도 소모도 없습니다 — “내 최대 정신력 안에 점유 합계가 들어가는가”만 싸웁니다.</p>
+    <p data-i18n-html="sg.p3">문제는 두 가지입니다. 첫째, <b>캠페인이 정신력을 100밖에 안 줍니다.</b> 둘째, 정신력 젬을 슬롯에 넣기만 하면 <b>켜지지 않습니다.</b> 이 글은 획득처 3곳의 정확한 위치와, 점유가 안 될 때 확인할 순서입니다.</p>
+    <div data-i18n-html="sg.div1" class="warn"><b>0.5 가이드 주의</b> — 1.0에서 <b>인터루드가 사라지고</b> 마지막 +40이 <b>액트5</b>로 옮겨졌습니다. 예전 글의 “산 크리아르에서 +40”은 이제 틀린 위치입니다.</div>
   </div>
 
   <div class="toc" aria-label="목차">
-    <a href="#sources">획득처 3곳</a>
-    <a href="#how">점유 켜는 법</a>
-    <a href="#cost">점유 비용</a>
-    <a href="#budget">100으로 뭘 켤까</a>
-    <a href="#mistakes">실수 5가지</a>
-    <a href="#faq">자주 묻는 질문</a>
+    <a data-i18n-html="sg.a1" href="#sources">획득처 3곳</a>
+    <a data-i18n-html="sg.a2" href="#how">점유 켜는 법</a>
+    <a data-i18n-html="sg.a3" href="#cost">점유 비용</a>
+    <a data-i18n-html="sg.a4" href="#budget">100으로 뭘 켤까</a>
+    <a data-i18n-html="sg.a5" href="#mistakes">실수 5가지</a>
+    <a data-i18n-html="sg.a6" href="#faq">자주 묻는 질문</a>
   </div>
 
   <div class="rule"><span>SOURCES</span></div>
-  <h2 class="sec" id="sources">캠페인 정신력 3곳 — 액트 순서</h2>
+  <h2 data-i18n-html="sg.h21" class="sec" id="sources">캠페인 정신력 3곳 — 액트 순서</h2>
   <div class="scroll">
     <table>
-      <thead><tr><th>막</th><th>위치 · 보스</th><th>보상</th><th>놓치기 쉬운 이유</th></tr></thead>
+      <thead><tr><th data-i18n-html="sg.th1">막</th><th data-i18n-html="sg.th2">위치 · 보스</th><th data-i18n-html="sg.th3">보상</th><th data-i18n-html="sg.th4">놓치기 쉬운 이유</th></tr></thead>
       <tbody>
         <tr>
-          <td><b>액트 1</b></td>
-          <td>프레이쏜 의식 제단 4곳 → <b>연무 속의 왕</b></td>
-          <td><b class="num">+30</b> · 미가공 정신력 젬</td>
-          <td>의식 제단 4곳을 순서대로 돌아야 보스가 열립니다. 제단을 건너뛰면 그냥 지나갑니다.</td>
+          <td data-i18n-html="sg.td1"><b>액트 1</b></td>
+          <td data-i18n-html="sg.td2">프레이쏜 의식 제단 4곳 → <b>연무 속의 왕</b></td>
+          <td data-i18n-html="sg.td3"><b class="num">+30</b> · 미가공 정신력 젬</td>
+          <td data-i18n-html="sg.td4">의식 제단 4곳을 순서대로 돌아야 보스가 열립니다. 제단을 건너뛰면 그냥 지나갑니다.</td>
         </tr>
         <tr>
-          <td><b>액트 3</b></td>
-          <td>아자크 습지대 의식 지역 → <b>이그나그두크</b></td>
+          <td data-i18n-html="sg.td5"><b>액트 3</b></td>
+          <td data-i18n-html="sg.td6">아자크 습지대 의식 지역 → <b>이그나그두크</b></td>
           <td><b class="num">+30</b></td>
-          <td>정신력 3곳 중 <b>가장 많이 놓치는 곳</b>. 지도에 <b>+ 아이콘</b>이 뜨면 들어가야 합니다.</td>
+          <td data-i18n-html="sg.td7">정신력 3곳 중 <b>가장 많이 놓치는 곳</b>. 지도에 <b>+ 아이콘</b>이 뜨면 들어가야 합니다.</td>
         </tr>
         <tr>
-          <td><b>액트 5</b></td>
-          <td>할로우 툼에서 들어가는 선택 지역(지역 58) → <b>블라이트의 심장</b></td>
-          <td><b class="num">+40</b> → 총 100 완성</td>
-          <td>1.0에서 인터루드(산 크리아르)의 +40이 <b>여기로 이동</b>했습니다. 선택 지역이라 안 들어가면 못 받습니다.</td>
+          <td data-i18n-html="sg.td8"><b>액트 5</b></td>
+          <td data-i18n-html="sg.td9">할로우 툼에서 들어가는 선택 지역(지역 58) → <b>블라이트의 심장</b></td>
+          <td data-i18n-html="sg.td10"><b class="num">+40</b> → 총 100 완성</td>
+          <td data-i18n-html="sg.td11">1.0에서 인터루드(산 크리아르)의 +40이 <b>여기로 이동</b>했습니다. 선택 지역이라 안 들어가면 못 받습니다.</td>
         </tr>
       </tbody>
     </table>
   </div>
-  <div class="note"><b>캠페인 밖</b> — 100 이후는 장비와 패시브에서 나옵니다. 셉터 계열 장비는 정신력을 크게 올려 주고(빌드에 따라 +100 규모), 일부 고유 아이템과 패시브 노드도 정신력을 줍니다. 그래서 “정신력이 모자라다”는 대부분 <b>셉터·장비를 안 바꾼</b> 문제이기도 합니다.</div>
-  <div class="note"><b>수치가 110으로 보인다면</b> — 1.0 데이터 도구 중에는 퀘스트 합계를 <b>+110</b>으로 표기하는 곳도 있습니다. 어느 쪽이든 <b>캐릭터 시트의 최대 정신력</b>과 실제 점유 합계가 기준입니다. 이 페이지는 캠페인 3곳(+30/+30/+40)을 확인된 값으로 적었습니다.</div>
+  <div data-i18n-html="sg.div2" class="note"><b>캠페인 밖</b> — 100 이후는 장비와 패시브에서 나옵니다. 셉터 계열 장비는 정신력을 크게 올려 주고(빌드에 따라 +100 규모), 일부 고유 아이템과 패시브 노드도 정신력을 줍니다. 그래서 “정신력이 모자라다”는 대부분 <b>셉터·장비를 안 바꾼</b> 문제이기도 합니다.</div>
+  <div data-i18n-html="sg.div3" class="note"><b>수치가 110으로 보인다면</b> — 1.0 데이터 도구 중에는 퀘스트 합계를 <b>+110</b>으로 표기하는 곳도 있습니다. 어느 쪽이든 <b>캐릭터 시트의 최대 정신력</b>과 실제 점유 합계가 기준입니다. 이 페이지는 캠페인 3곳(+30/+30/+40)을 확인된 값으로 적었습니다.</div>
 
   <div class="rule"><span>HOW TO ACTIVATE</span></div>
-  <h2 class="sec" id="how">정신력 스킬이 안 켜질 때 — 순서대로</h2>
+  <h2 data-i18n-html="sg.h22" class="sec" id="how">정신력 스킬이 안 켜질 때 — 순서대로</h2>
   <ol class="steps">
-    <li><span class="node num">1</span><span class="txt"><b>미가공 정신력 젬을 깎았나</b><small>정신력 스킬은 드롭되지 않습니다. 미가공 정신력 젬을 깎아 원하는 전령·오라·버프를 <b>고릅니다</b>. 정신력 젬은 커팅 메뉴 <b>레벨 4·8·14</b>에서 열리므로, 캠페인 첫 정신력 젬으로도 전령 하나는 바로 얻습니다.</small></span></li>
-    <li><span class="node num">2</span><span class="txt"><b>스킬 슬롯에 넣었나</b><small>깎은 스킬은 <b>스킬 슬롯</b>에 넣어야 합니다(보조 젬은 장비가 아니라 그 스킬 젬에 꽂습니다).</small></span></li>
-    <li><span class="node num">3</span><span class="txt"><b>아이콘을 눌러 켰나</b><small>여기가 핵심입니다. 넣기만 하면 <b>꺼진 상태</b>입니다. 스킬 아이콘을 클릭(우클릭)해 <b>활성화</b>해야 정신력이 점유되고 효과가 켜집니다.</small></span></li>
-    <li><span class="node num">4</span><span class="txt"><b>남은 정신력이 충분한가</b><small>점유 합계가 최대치를 넘으면 그 스킬은 <b>그냥 꺼진 채로</b> 남습니다. 캐릭터 시트에서 “점유 / 최대”를 확인하고, 하나를 끄거나 셉터로 최대치를 올립니다.</small></span></li>
+    <li data-i18n-html="sg.li1"><span class="node num">1</span><span class="txt"><b>미가공 정신력 젬을 깎았나</b><small>정신력 스킬은 드롭되지 않습니다. 미가공 정신력 젬을 깎아 원하는 전령·오라·버프를 <b>고릅니다</b>. 정신력 젬은 커팅 메뉴 <b>레벨 4·8·14</b>에서 열리므로, 캠페인 첫 정신력 젬으로도 전령 하나는 바로 얻습니다.</small></span></li>
+    <li data-i18n-html="sg.li2"><span class="node num">2</span><span class="txt"><b>스킬 슬롯에 넣었나</b><small>깎은 스킬은 <b>스킬 슬롯</b>에 넣어야 합니다(보조 젬은 장비가 아니라 그 스킬 젬에 꽂습니다).</small></span></li>
+    <li data-i18n-html="sg.li3"><span class="node num">3</span><span class="txt"><b>아이콘을 눌러 켰나</b><small>여기가 핵심입니다. 넣기만 하면 <b>꺼진 상태</b>입니다. 스킬 아이콘을 클릭(우클릭)해 <b>활성화</b>해야 정신력이 점유되고 효과가 켜집니다.</small></span></li>
+    <li data-i18n-html="sg.li4"><span class="node num">4</span><span class="txt"><b>남은 정신력이 충분한가</b><small>점유 합계가 최대치를 넘으면 그 스킬은 <b>그냥 꺼진 채로</b> 남습니다. 캐릭터 시트에서 “점유 / 최대”를 확인하고, 하나를 끄거나 셉터로 최대치를 올립니다.</small></span></li>
   </ol>
-  <div class="warn"><b>가장 흔한 실수</b> — “정신력 젬을 먹였는데 전령이 안 켜진다”의 90%는 3번(아이콘을 안 눌렀다) 또는 4번(이미 다른 버프가 정신력을 다 먹었다)입니다.</div>
+  <div data-i18n-html="sg.div4" class="warn"><b>가장 흔한 실수</b> — “정신력 젬을 먹였는데 전령이 안 켜진다”의 90%는 3번(아이콘을 안 눌렀다) 또는 4번(이미 다른 버프가 정신력을 다 먹었다)입니다.</div>
 
   <div class="rule"><span>RESERVATION COST</span></div>
-  <h2 class="sec" id="cost">점유 비용 — 30 / 60 / 100</h2>
-  <div class="prose"><p>1.0 게임 데이터 기준으로, 점유형 스킬 대부분은 <b>정신력 30</b>입니다. 60과 100은 후반용 강력한 버프·메타 젬입니다.</p></div>
+  <h2 data-i18n-html="sg.h23" class="sec" id="cost">점유 비용 — 30 / 60 / 100</h2>
+  <div class="prose"><p data-i18n-html="sg.p4">1.0 게임 데이터 기준으로, 점유형 스킬 대부분은 <b>정신력 30</b>입니다. 60과 100은 후반용 강력한 버프·메타 젬입니다.</p></div>
   <div class="scroll">
     <table>
-      <thead><tr><th>비용</th><th>해당 스킬 (예)</th><th>메모</th></tr></thead>
+      <thead><tr><th data-i18n-html="sg.th5">비용</th><th data-i18n-html="sg.th6">해당 스킬 (예)</th><th data-i18n-html="sg.th7">메모</th></tr></thead>
       <tbody>
-        <tr><td><b class="num">30</b></td><td>전령 5종(<b>얼음·재·번개·피·역병</b>), 아크틱 아머, 윈드 댄서, 마그마 배리어, 아이언 워드, 고스트 댄스, 전투 격노 등 지속 버프 다수</td><td>전령 1개 = 정신력 30. 액트1에서 받는 +30이 정확히 첫 전령 하나입니다.</td></tr>
-        <tr><td><b class="num">30</b></td><td>오라·프레즌스: <b>Overwhelming Presence · Withering Presence · Alchemist's Boon</b>, 배너 3종(War / Defiance / Dread)</td><td>배너는 Glory를 모아 설치하고, 종류별로 하나씩만 둘 수 있습니다.</td></tr>
-        <tr><td><b class="num">30</b></td><td>영구 소환수 계열, 일부 메타 젬(배리어/리퍼 인보케이션 등)</td><td>소환수는 <b>마리당</b> 점유하는 경우가 많아 수가 곧 정신력입니다.</td></tr>
-        <tr><td><b class="num">60</b></td><td>Elemental Conflux, Grim Bargain, Cloak of Darkness, Blink · 메타 젬(Elemental / Feral Invocation 등) · <b>Blasphemy는 저주 1개당 60</b></td><td>한 개만 켜도 정신력의 절반 이상을 씁니다.</td></tr>
-        <tr><td><b class="num">100</b></td><td>Archmage, Trinity, Eternal Rage · Cast on Critical / Dodge / Elemental Ailment</td><td>캠페인 정신력 100을 <b>전부</b> 쓰는 선택. 장비로 최대치를 올리지 않으면 다른 것을 못 켭니다.</td></tr>
-        <tr><td><b class="num">0</b></td><td>셉터 고유 옵션으로 주는 오라(Discipline, Purity 계열 등)</td><td>스킬 자체는 정신력을 안 쓰고, 여기에 붙는 <b>보조 젬만</b> 정신력을 씁니다.</td></tr>
+        <tr><td><b class="num">30</b></td><td data-i18n-html="sg.td12">전령 5종(<b>얼음·재·번개·피·역병</b>), 아크틱 아머, 윈드 댄서, 마그마 배리어, 아이언 워드, 고스트 댄스, 전투 격노 등 지속 버프 다수</td><td data-i18n-html="sg.td13">전령 1개 = 정신력 30. 액트1에서 받는 +30이 정확히 첫 전령 하나입니다.</td></tr>
+        <tr><td><b class="num">30</b></td><td data-i18n-html="sg.td14">오라·프레즌스: <b>Overwhelming Presence · Withering Presence · Alchemist's Boon</b>, 배너 3종(War / Defiance / Dread)</td><td data-i18n-html="sg.td15">배너는 Glory를 모아 설치하고, 종류별로 하나씩만 둘 수 있습니다.</td></tr>
+        <tr><td><b class="num">30</b></td><td data-i18n-html="sg.td16">영구 소환수 계열, 일부 메타 젬(배리어/리퍼 인보케이션 등)</td><td data-i18n-html="sg.td17">소환수는 <b>마리당</b> 점유하는 경우가 많아 수가 곧 정신력입니다.</td></tr>
+        <tr><td><b class="num">60</b></td><td data-i18n-html="sg.td18">Elemental Conflux, Grim Bargain, Cloak of Darkness, Blink · 메타 젬(Elemental / Feral Invocation 등) · <b>Blasphemy는 저주 1개당 60</b></td><td data-i18n-html="sg.td19">한 개만 켜도 정신력의 절반 이상을 씁니다.</td></tr>
+        <tr><td><b class="num">100</b></td><td>Archmage, Trinity, Eternal Rage · Cast on Critical / Dodge / Elemental Ailment</td><td data-i18n-html="sg.td20">캠페인 정신력 100을 <b>전부</b> 쓰는 선택. 장비로 최대치를 올리지 않으면 다른 것을 못 켭니다.</td></tr>
+        <tr><td><b class="num">0</b></td><td data-i18n-html="sg.td21">셉터 고유 옵션으로 주는 오라(Discipline, Purity 계열 등)</td><td data-i18n-html="sg.td22">스킬 자체는 정신력을 안 쓰고, 여기에 붙는 <b>보조 젬만</b> 정신력을 씁니다.</td></tr>
       </tbody>
     </table>
   </div>
   <div class="prose">
-    <p>보조 젬 대부분은 정신력을 바꾸지 않습니다. 예외는 <b>정신력을 직접 쓰는 보조</b>(Precision I, Deadly Herald 등)로, 꽂은 스킬의 비용에 <b>더해집니다</b>. 그래서 “전령 하나에 보조를 여러 개 꽂았더니 정신력이 모자라진” 일이 생깁니다.</p>
-    <p><b>예약 효율(Reservation Efficiency)</b>을 올리면 비용이 <b>나뉩니다</b>. 100% 증가면 비용이 절반이 되고, 20% 증가면 30이 25가 됩니다(반올림). “감소(reduced)”는 반대 방향이고 비용이 빠르게 불어납니다. 최종 수치는 캐릭터 시트와 젬 패널에 표시됩니다.</p>
+    <p data-i18n-html="sg.p5">보조 젬 대부분은 정신력을 바꾸지 않습니다. 예외는 <b>정신력을 직접 쓰는 보조</b>(Precision I, Deadly Herald 등)로, 꽂은 스킬의 비용에 <b>더해집니다</b>. 그래서 “전령 하나에 보조를 여러 개 꽂았더니 정신력이 모자라진” 일이 생깁니다.</p>
+    <p data-i18n-html="sg.p6"><b>예약 효율(Reservation Efficiency)</b>을 올리면 비용이 <b>나뉩니다</b>. 100% 증가면 비용이 절반이 되고, 20% 증가면 30이 25가 됩니다(반올림). “감소(reduced)”는 반대 방향이고 비용이 빠르게 불어납니다. 최종 수치는 캐릭터 시트와 젬 패널에 표시됩니다.</p>
   </div>
 
   <div class="rule"><span>BUDGET</span></div>
-  <h2 class="sec" id="budget">정신력 100으로 무엇까지 켤 수 있나</h2>
+  <h2 data-i18n-html="sg.h24" class="sec" id="budget">정신력 100으로 무엇까지 켤 수 있나</h2>
   <div class="prose">
     <ul>
-      <li><b>전령 3개</b> — 30×3 = 90. 남는 10으로는 저렴한 보조 하나 정도. 화면 정리용 조합으로 흔합니다.</li>
-      <li><b>전령 1 + 오라 1 + 여유 40</b> — 30+30 = 60. 남은 40은 60짜리에는 못 미치니, 소환수 한 마리나 30짜리 버프 하나를 더 켜는 구성이 됩니다.</li>
-      <li><b>전령 1 + 60짜리 하나</b> — 30+60 = 90. 원소 컨플럭스 같은 큰 버프를 쓸 때의 전형적인 배분.</li>
-      <li><b>100짜리 하나</b> — 캐스트 온 크리티컬·아르크메이지 같은 메타/핵심 버프에 전부 투자. 장비로 최대치를 못 올리면 전령·오라는 포기해야 합니다.</li>
+      <li data-i18n-html="sg.li5"><b>전령 3개</b> — 30×3 = 90. 남는 10으로는 저렴한 보조 하나 정도. 화면 정리용 조합으로 흔합니다.</li>
+      <li data-i18n-html="sg.li6"><b>전령 1 + 오라 1 + 여유 40</b> — 30+30 = 60. 남은 40은 60짜리에는 못 미치니, 소환수 한 마리나 30짜리 버프 하나를 더 켜는 구성이 됩니다.</li>
+      <li data-i18n-html="sg.li7"><b>전령 1 + 60짜리 하나</b> — 30+60 = 90. 원소 컨플럭스 같은 큰 버프를 쓸 때의 전형적인 배분.</li>
+      <li data-i18n-html="sg.li8"><b>100짜리 하나</b> — 캐스트 온 크리티컬·아르크메이지 같은 메타/핵심 버프에 전부 투자. 장비로 최대치를 못 올리면 전령·오라는 포기해야 합니다.</li>
     </ul>
-    <p>결국 <b>“정신력이 모자란다”는 대개 빌드 설계 문제</b>입니다. 무엇을 우선할지는 내 주력 딜이 무엇을 필요로 하는지로 정해집니다. 전령이 빌드의 핵심이면 전령부터, 생존이 급하면 방어 버프부터 채우세요.</p>
+    <p data-i18n-html="sg.p7">결국 <b>“정신력이 모자란다”는 대개 빌드 설계 문제</b>입니다. 무엇을 우선할지는 내 주력 딜이 무엇을 필요로 하는지로 정해집니다. 전령이 빌드의 핵심이면 전령부터, 생존이 급하면 방어 버프부터 채우세요.</p>
   </div>
 
   <div class="rule"><span>MISTAKES</span></div>
-  <h2 class="sec" id="mistakes">정신력 관련 실수 5가지</h2>
+  <h2 data-i18n-html="sg.h25" class="sec" id="mistakes">정신력 관련 실수 5가지</h2>
   <div class="prose">
     <ol>
-      <li><b>아이콘을 안 눌러서 꺼진 채로 다님</b> — 가장 흔합니다. 슬롯에 넣고 켰다고 착각합니다.</li>
-      <li><b>0.5 위치를 보고 액트5에서 안 찾음</b> — 1.0에서 +40은 액트5 블라이트의 심장입니다. 인터루드는 없습니다.</li>
-      <li><b>액트3 이그나그두크를 지나침</b> — 지도에 + 아이콘이 뜨면 반드시 들어갑니다. 여기서 +30을 놓치면 후반까지 정신력이 30 모자랍니다.</li>
-      <li><b>정신력 보조 젬을 여러 개 꽂음</b> — Precision·Deadly Herald 같은 보조는 각자 정신력을 더합니다. 하나만 꽂아도 비용이 늘어납니다.</li>
-      <li><b>셉터를 안 바꿈</b> — 정신력은 장비에서도 크게 올라갑니다. 100에서 막혔다면 다음 셉터를 확인하세요.</li>
+      <li data-i18n-html="sg.li9"><b>아이콘을 안 눌러서 꺼진 채로 다님</b> — 가장 흔합니다. 슬롯에 넣고 켰다고 착각합니다.</li>
+      <li data-i18n-html="sg.li10"><b>0.5 위치를 보고 액트5에서 안 찾음</b> — 1.0에서 +40은 액트5 블라이트의 심장입니다. 인터루드는 없습니다.</li>
+      <li data-i18n-html="sg.li11"><b>액트3 이그나그두크를 지나침</b> — 지도에 + 아이콘이 뜨면 반드시 들어갑니다. 여기서 +30을 놓치면 후반까지 정신력이 30 모자랍니다.</li>
+      <li data-i18n-html="sg.li12"><b>정신력 보조 젬을 여러 개 꽂음</b> — Precision·Deadly Herald 같은 보조는 각자 정신력을 더합니다. 하나만 꽂아도 비용이 늘어납니다.</li>
+      <li data-i18n-html="sg.li13"><b>셉터를 안 바꿈</b> — 정신력은 장비에서도 크게 올라갑니다. 100에서 막혔다면 다음 셉터를 확인하세요.</li>
     </ol>
   </div>
   <div class="linkgrid">
-    <a class="linkcard" href="./act-survival.html"><span class="ar">→</span><b>액트에서 막혔을 때</b><small>저항 -10% 누적·무기 교체·영구 보상 누락 진단</small></a>
-    <a class="linkcard" href="./starter-builds.html"><span class="ar">→</span><b>스타터 티어 16종</b><small>전령·오라를 쓰는 빌드인지 먼저 확인</small></a>
+    <a data-i18n-html="sg.a7" class="linkcard" href="./act-survival.html"><span class="ar">→</span><b>액트에서 막혔을 때</b><small>저항 -10% 누적·무기 교체·영구 보상 누락 진단</small></a>
+    <a data-i18n-html="sg.a8" class="linkcard" href="./starter-builds.html"><span class="ar">→</span><b>스타터 티어 16종</b><small>전령·오라를 쓰는 빌드인지 먼저 확인</small></a>
   </div>
 
   <div class="rule"><span>FAQ</span></div>
-  <h2 class="sec" id="faq">자주 묻는 질문</h2>
-  <details class="faq"><summary>정신력은 어디서 얻나요?</summary><div class="a">캠페인 세 곳에서 총 100을 받습니다. 액트1 연무 속의 왕 +30, 액트3 이그나그두크 +30, 액트5 블라이트의 심장 +40. 이후에는 장비(셉터 등)와 패시브, 일부 고유 아이템으로 늘립니다.</div></details>
-  <details class="faq"><summary>정신력 젬을 넣었는데 왜 안 켜지나요?</summary><div class="a">점유형 스킬은 슬롯에 넣는 것만으로 켜지지 않습니다. 스킬 아이콘을 눌러 활성화해야 정신력이 점유되고 효과가 켜집니다. 남은 정신력이 비용보다 적으면 켜지지 않습니다.</div></details>
-  <details class="faq"><summary>1.0에서 획득처가 바뀌었나요?</summary><div class="a">네. 0.5에서는 마지막 +40이 인터루드(산 크리아르)에 있었고, 1.0에서 인터루드가 없어지며 액트5 블라이트의 심장으로 옮겨졌습니다. 예전 목록은 틀린 위치를 알려줍니다.</div></details>
-  <details class="faq"><summary>정신력 100이면 전령 몇 개까지 되나요?</summary><div class="a">전령은 30이라 3개가 90입니다. 다만 오라·소환수·메타 젬을 같이 쓰면 배분이 달라집니다. 60짜리 하나는 정신력의 절반, 100짜리 하나는 전부를 씁니다.</div></details>
-  <details class="faq"><summary>정신력이 남는데도 스킬이 안 켜집니다.</summary><div class="a">보조 젬이 정신력을 더하는 경우를 확인하세요. Precision·Deadly Herald 같은 보조는 각자 비용을 더합니다. 또 “감소된 예약 효율”이 붙어 있으면 표시된 비용보다 많이 나갑니다.</div></details>
+  <h2 data-i18n-html="sg.h26" class="sec" id="faq">자주 묻는 질문</h2>
+  <details class="faq"><summary data-i18n-html="sg.summary1">정신력은 어디서 얻나요?</summary><div class="a">캠페인 세 곳에서 총 100을 받습니다. 액트1 연무 속의 왕 +30, 액트3 이그나그두크 +30, 액트5 블라이트의 심장 +40. 이후에는 장비(셉터 등)와 패시브, 일부 고유 아이템으로 늘립니다.</div></details>
+  <details class="faq"><summary data-i18n-html="sg.summary2">정신력 젬을 넣었는데 왜 안 켜지나요?</summary><div class="a">점유형 스킬은 슬롯에 넣는 것만으로 켜지지 않습니다. 스킬 아이콘을 눌러 활성화해야 정신력이 점유되고 효과가 켜집니다. 남은 정신력이 비용보다 적으면 켜지지 않습니다.</div></details>
+  <details class="faq"><summary data-i18n-html="sg.summary3">1.0에서 획득처가 바뀌었나요?</summary><div class="a">네. 0.5에서는 마지막 +40이 인터루드(산 크리아르)에 있었고, 1.0에서 인터루드가 없어지며 액트5 블라이트의 심장으로 옮겨졌습니다. 예전 목록은 틀린 위치를 알려줍니다.</div></details>
+  <details class="faq"><summary data-i18n-html="sg.summary4">정신력 100이면 전령 몇 개까지 되나요?</summary><div class="a">전령은 30이라 3개가 90입니다. 다만 오라·소환수·메타 젬을 같이 쓰면 배분이 달라집니다. 60짜리 하나는 정신력의 절반, 100짜리 하나는 전부를 씁니다.</div></details>
+  <details class="faq"><summary data-i18n-html="sg.summary5">정신력이 남는데도 스킬이 안 켜집니다.</summary><div class="a">보조 젬이 정신력을 더하는 경우를 확인하세요. Precision·Deadly Herald 같은 보조는 각자 비용을 더합니다. 또 “감소된 예약 효율”이 붙어 있으면 표시된 비용보다 많이 나갑니다.</div></details>
 
 </main>
 
 <footer>
   <div class="wrap">
-    <nav class="pages" aria-label="사이트 페이지">
-      <a href="./index.html">홈 · 30초 추천</a>
-      <a href="./starter-builds.html">스타터 티어</a>
-      <a href="./spirit-guide.html">정신력 100</a>
-      <a href="./act-survival.html">액트 막힘</a>
-      <a href="./ascendancy-trials.html">전직 시험</a>
-      <a href="./about.html">소개</a>
-      <a href="./privacy.html">개인정보처리방침</a>
+    <nav class="pages" aria-label="사이트 페이지" data-i18n-aria="nav.footAria">
+      <a href="./index.html" data-i18n="nav.home">홈 · 30초 추천</a>
+      <a href="./starter-builds.html" data-i18n="nav.builds">스타터 티어</a>
+      <a href="./spirit-guide.html" data-i18n="nav.spirit">정신력 100</a>
+      <a href="./act-survival.html" data-i18n="nav.act">액트 막힘</a>
+      <a href="./ascendancy-trials.html" data-i18n="nav.trials">전직 시험</a>
+      <a href="./about.html" data-i18n="nav.about">소개</a>
+      <a href="./privacy.html" data-i18n="nav.privacy">개인정보처리방침</a>
     </nav>
     <h4>SOURCES</h4>
     <div class="links">
-      <a href="https://poe2.mgn.gg/1-0-patch-notes" target="_blank" rel="noopener nofollow">1.0 패치노트 요약</a>
-      <a href="https://exiledb.com/tools/spirit" target="_blank" rel="noopener nofollow">정신력 점유 데이터(1.0.0)</a>
-      <a href="https://conquestcapped.com/guides/path-of-exile-2/spirit/" target="_blank" rel="noopener nofollow">Spirit Explained (1.0)</a>
-      <a href="https://poe2db.tw/" target="_blank" rel="noopener nofollow">PoE2DB</a>
-      <a href="https://poe2gg.com/" target="_blank" rel="noopener nofollow">POE2GG (한국어 DB)</a>
+      <a href="https://poe2.mgn.gg/1-0-patch-notes" target="_blank" rel="noopener nofollow" data-i18n="spirit-guide.src1">1.0 패치노트 요약</a>
+      <a href="https://exiledb.com/tools/spirit" target="_blank" rel="noopener nofollow" data-i18n="spirit-guide.src2">정신력 점유 데이터(1.0.0)</a>
+      <a href="https://conquestcapped.com/guides/path-of-exile-2/spirit/" target="_blank" rel="noopener nofollow" data-i18n="spirit-guide.src3">Spirit Explained (1.0)</a>
+      <a href="https://poe2db.tw/" target="_blank" rel="noopener nofollow" data-i18n="spirit-guide.src4">PoE2DB</a>
+      <a href="https://poe2gg.com/" target="_blank" rel="noopener nofollow" data-i18n="spirit-guide.src5">POE2GG (한국어 DB)</a>
     </div>
-    <p>데이터 기준: 패치 1.0.0b (Hotfix 2) · 2026-12-16. 점유 비용은 1.0.0 게임 데이터를 쓰는 도구(ExileDB 정신력 계산기, ConquestCapped 1.0 가이드)로 교차 확인했습니다. 수치는 핫픽스로 바뀔 수 있습니다.</p>
-    <p class="sig">엑자일의 정복자들 리그 · 첫 캐릭터를 위한 카드</p>
+    <p data-i18n="spirit-guide.foot">데이터 기준: 패치 1.0.0c (Hotfix 3) · 2026-12-17. 점유 비용은 1.0.0 게임 데이터를 쓰는 도구(ExileDB 정신력 계산기, ConquestCapped 1.0 가이드)로 교차 확인했습니다. 수치는 핫픽스로 바뀔 수 있습니다.</p>
+    <p class="sig" data-i18n="foot.sig">엑자일의 정복자들 리그 · 첫 캐릭터를 위한 카드</p>
   </div>
 </footer>
 </body>
