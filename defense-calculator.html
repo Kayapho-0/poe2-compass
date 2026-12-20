@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="defense-calculator.title">POE2 저항·방어력 계산기 — 액트 페널티와 75%까지 부족 수치 | POE2 입문 나침반</title>
+<meta name="description" data-i18n-content="defense-calculator.desc" content="패스 오브 엑자일 2 1.0 저항 계산기. 액트별 원소 저항 페널티(-10%씩, 엔드게임 -60%)와 카오스 저항, 캐릭터 시트 수치로 75%까지 부족분을 계산하고 방어도·회피·에너지 보호막 조합별 생존 팁을 정리했습니다.">
+<meta name="theme-color" content="#12100d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="Y326fFnNPCX1C-b8WJOAD9W-u5FisNqVxiM7HN39fFc" />
+<meta name="google-adsense-account" content="ca-pub-8540178118395444">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8540178118395444" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://poe2-compass.pages.dev/defense-calculator.html">
+<link rel="alternate" hreflang="ko" href="https://poe2-compass.pages.dev/defense-calculator.html?lang=ko">
+<link rel="alternate" hreflang="en" href="https://poe2-compass.pages.dev/defense-calculator.html?lang=en">
+<link rel="alternate" hreflang="ja" href="https://poe2-compass.pages.dev/defense-calculator.html?lang=ja">
+<link rel="alternate" hreflang="zh-Hans" href="https://poe2-compass.pages.dev/defense-calculator.html?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://poe2-compass.pages.dev/defense-calculator.html">
+<link rel="stylesheet" href="./assets/site.css">
+<meta property="og:image" content="https://poe2-compass.pages.dev/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="POE2 저항·방어력 계산기 — 액트 페널티와 75%까지 부족 수치 | POE2 입문 나침반">
+<meta name="twitter:description" content="패스 오브 엑자일 2 1.0 저항 계산기. 액트별 원소 저항 페널티(-10%씩, 엔드게임 -60%)와 카오스 저항, 캐릭터 시트 수치로 75%까지 부족분을 계산하고 방어도·회피·에너지 보호막 조합별 생존 팁을 정리했습니다.">
+<meta name="twitter:image" content="https://poe2-compass.pages.dev/og.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="POE2 입문 나침반">
+<meta property="og:title" content="POE2 저항·방어력 계산기 — 액트 페널티와 75%까지 부족 수치 | POE2 입문 나침반">
+<meta property="og:description" content="패스 오브 엑자일 2 1.0 저항 계산기. 액트별 원소 저항 페널티(-10%씩, 엔드게임 -60%)와 카오스 저항, 캐릭터 시트 수치로 75%까지 부족분을 계산하고 방어도·회피·에너지 보호막 조합별 생존 팁을 정리했습니다.">
+<meta property="og:url" content="https://poe2-compass.pages.dev/defense-calculator.html">
+<script src="./assets/i18n/defense-calculator.js" defer></script>
+<script src="./assets/lang.js" defer></script>
+</head>
+<body data-page="defense-calculator">
+<a class="skip" href="#main" data-i18n="skip">본문으로</a>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="kicker"><span class="dot"></span><span data-i18n="kicker">PATH OF EXILE 2 · 패치 1.0.0c (Hotfix 5)</span>
+      <div class="langsw" role="group" aria-label="Language">
+        <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="ja" aria-pressed="false">JA</button>
+        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+    <a class="brand" href="./index.html" data-i18n-html="brand">POE2 <em>입문 나침반</em></a>
+    <p class="lede" data-i18n="defense-calculator.lede">지금 액트에서 내 저항이 실제로 몇 %인지, 75%까지 몇 %p가 부족한지 계산하고 방어 조합별로 무엇을 챙길지 정리했습니다.</p>
+    <div class="chips">
+      <span class="chip" data-i18n-html="defense-calculator.chip1">원소 페널티 <b class="num">액트당 -10%</b></span>
+      <span class="chip" data-i18n-html="defense-calculator.chip2">엔드게임 <b class="num">-60%</b></span>
+      <span class="chip hot" data-i18n-html="defense-calculator.chip3">2026-12-20 기준</span>
+    </div>
+  </div>
+</header>
+
+<nav class="site" aria-label="사이트 메뉴" data-i18n-aria="nav.aria">
+  <div class="inner">
+    <a href="./index.html" data-nav="index" data-i18n="nav.home">홈 · 30초 추천</a>
+    <a href="./starter-builds.html" data-nav="starter-builds" data-i18n="nav.builds">스타터 티어</a>
+    <a href="./spirit-guide.html" data-nav="spirit-guide" data-i18n="nav.spirit">정신력 100</a>
+    <a href="./act-survival.html" data-nav="act-survival" data-i18n="nav.act">액트 막힘</a>
+    <a href="./ascendancy-trials.html" data-nav="ascendancy-trials" data-i18n="nav.trials">전직 시험</a>
+    <a href="./currency-crafting.html" data-nav="currency-crafting" data-i18n="nav.currency">화폐 가이드</a>
+    <a href="./defense-calculator.html" data-nav="defense-calculator" aria-current="page" data-i18n="nav.defense">저항 계산기</a>
+    <a href="./about.html" data-nav="about" data-i18n="nav.about">소개</a>
+  </div>
+</nav>
+
+
+<main class="wrap" id="main">
+
+  <h1 data-i18n-html="dc.h11" class="page">POE2 <em>저항 · 방어력</em> 계산기</h1>
+  <p data-i18n-html="dc.p1" class="pmeta">기준 패치 1.0.0c (Hotfix 5) · 2026-12-20 · 1.0 게임 데이터 확인</p>
+
+  <div class="prose">
+    <p data-i18n-html="dc.p2" class="lead">액트에서 갑자기 아프면 먼저 볼 것이 <b>저항</b>입니다. 1.0 캠페인은 <b>액트가 넘어갈 때마다 원소 저항이 10%씩 깎이고</b>, 엔드게임에서는 <b>-60%</b>까지 내려갑니다. 같은 장비라도 페널티 전 합계가 135%는 있어야 75% 상한을 채웁니다.</p>
+    <p data-i18n-html="dc.p3">아래 계산기에 캐릭터 시트의 숫자를 넣으면 지금 구간의 유효 저항과 75%까지 부족한 수치를 바로 보여 줍니다. 그 아래에는 액트별 표와 방어도·회피·에너지 보호막 조합별 팁이 있습니다.</p>
+  </div>
+
+  <div class="toc" aria-label="목차">
+    <a data-i18n-html="dc.a1" href="#calc">저항 계산기</a>
+    <a data-i18n-html="dc.a2" href="#penalty">액트별 페널티</a>
+    <a data-i18n-html="dc.a3" href="#chaos">카오스 저항</a>
+    <a data-i18n-html="dc.a4" href="#defence">방어도·회피·ES</a>
+    <a data-i18n-html="dc.a5" href="#tips">조합별 생존 팁</a>
+    <a data-i18n-html="dc.a6" href="#faq">자주 묻는 질문</a>
+  </div>
+
+  <div class="rule"><span>CALCULATOR</span></div>
+  <h2 data-i18n-html="dc.h21" class="sec" id="calc">저항 계산기 — 75%까지 얼마나 부족한가</h2>
+
+  <div class="panel def-calc" id="def-calc">
+    <div class="def-row">
+      <span class="def-k" data-i18n="dc.stage">진행 구간</span>
+      <div class="def-seg" role="group" aria-label="진행 구간 선택" data-i18n-aria="dc.stageAria">
+        <button type="button" data-pen="0" data-i18n-html="dc.act1">액트 1 <small>0%</small></button>
+        <button type="button" data-pen="-10" data-i18n-html="dc.act2">액트 2 <small>−10%</small></button>
+        <button type="button" data-pen="-20" data-i18n-html="dc.act3">액트 3 <small>−20%</small></button>
+        <button type="button" data-pen="-30" data-i18n-html="dc.act4">액트 4 <small>−30%</small></button>
+        <button type="button" data-pen="-40" data-i18n-html="dc.act5">액트 5 <small>−40%</small></button>
+        <button type="button" data-pen="-50" data-i18n-html="dc.act6">액트 6 <small>−50%</small></button>
+        <button type="button" data-pen="-60" data-i18n-html="dc.endgame">엔드게임 <small>−60%</small></button>
+      </div>
+      <p class="def-note" data-i18n="dc.stageNote">구간을 고르면 원소 3종에만 페널티가 붙습니다. 카오스 저항에는 페널티가 없습니다.</p>
+    </div>
+
+    <div class="def-mode" role="radiogroup" aria-label="입력 방식" data-i18n-aria="dc.modeAria">
+      <label><input type="radio" name="dc-mode" value="raw" checked><span data-i18n="dc.modeRaw">페널티 전 합계로 계산 (시트 괄호 안 숫자)</span></label>
+      <label><input type="radio" name="dc-mode" value="eff"><span data-i18n="dc.modeEff">시트의 유효 저항으로 계산 (앞 숫자)</span></label>
+    </div>
+
+    <div class="def-inputs">
+      <label for="dc-in-fire"><span data-i18n="dc.fire">화염</span><input id="dc-in-fire" data-el="fire" type="number" inputmode="numeric" step="1" min="-200" max="500" autocomplete="off"></label>
+      <label for="dc-in-cold"><span data-i18n="dc.cold">냉기</span><input id="dc-in-cold" data-el="cold" type="number" inputmode="numeric" step="1" min="-200" max="500" autocomplete="off"></label>
+      <label for="dc-in-lightning"><span data-i18n="dc.lightning">번개</span><input id="dc-in-lightning" data-el="lightning" type="number" inputmode="numeric" step="1" min="-200" max="500" autocomplete="off"></label>
+      <label for="dc-in-chaos"><span data-i18n="dc.chaos">카오스</span><input id="dc-in-chaos" data-el="chaos" type="number" inputmode="numeric" step="1" min="-200" max="500" autocomplete="off"></label>
+    </div>
+    <p class="def-hint" data-i18n="dc.inputHint">캐릭터 시트(C)에서 저항 옆 괄호 안 숫자가 페널티 전 합계, 앞 숫자가 실제로 적용되는 유효 저항입니다. 빈 칸은 계산하지 않으며, 값은 이 브라우저에만 저장됩니다.</p>
+    <div class="def-bar"><button type="button" class="def-reset" id="dc-reset" data-i18n="dc.reset">초기화</button></div>
+    <div class="def-sum" id="dc-sum" aria-live="polite"></div>
+
+    <div class="scroll def-tablewrap">
+      <table class="def-table">
+        <thead><tr>
+          <th data-i18n="dc.th.el">저항</th>
+          <th data-i18n="dc.th.in">입력</th>
+          <th data-i18n="dc.th.pen">페널티</th>
+          <th data-i18n="dc.th.eff">유효 저항</th>
+          <th data-i18n="dc.th.gap">75%까지</th>
+          <th data-i18n="dc.th.st">상태</th>
+        </tr></thead>
+        <tbody>
+          <tr><td data-i18n="dc.fire">화염</td><td class="num" id="dc-v-fire">—</td><td class="num" id="dc-p-fire">—</td><td class="num" id="dc-e-fire">—</td><td class="num" id="dc-g-fire">—</td><td id="dc-s-fire">—</td></tr>
+          <tr><td data-i18n="dc.cold">냉기</td><td class="num" id="dc-v-cold">—</td><td class="num" id="dc-p-cold">—</td><td class="num" id="dc-e-cold">—</td><td class="num" id="dc-g-cold">—</td><td id="dc-s-cold">—</td></tr>
+          <tr><td data-i18n="dc.lightning">번개</td><td class="num" id="dc-v-lightning">—</td><td class="num" id="dc-p-lightning">—</td><td class="num" id="dc-e-lightning">—</td><td class="num" id="dc-g-lightning">—</td><td id="dc-s-lightning">—</td></tr>
+          <tr><td data-i18n="dc.chaos">카오스</td><td class="num" id="dc-v-chaos">—</td><td class="num" id="dc-p-chaos">—</td><td class="num" id="dc-e-chaos">—</td><td class="num" id="dc-g-chaos">—</td><td id="dc-s-chaos">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div data-i18n-html="dc.div1" class="note"><b>어느 숫자를 넣나</b> — 캐릭터 시트의 저항은 '유효 % (괄호 안 합계)'로 표시됩니다. 기본은 <b>페널티 전 합계</b>를 넣고 구간으로 페널티를 골라 실제 유효 저항을 구하는 방식이고, 괄호 안 숫자가 없거나 이미 반영된 앞 숫지만 알면 <b>유효 저항 방식</b>으로 바꾸면 됩니다.</div>
+
+  <div class="rule"><span>PENALTY BY STAGE</span></div>
+  <h2 data-i18n-html="dc.h22" class="sec" id="penalty">액트별 저항 페널티 — 액트당 -10%</h2>
+  <div class="prose"><p data-i18n-html="dc.p4">원소 저항(화염·냉기·번개)은 액트를 진행할수록 <b>영구 페널티</b>가 누적됩니다. 장비가 그대로여도 페널티 전 합계가 같다면 유효 저항은 10%씩 내려갑니다. 마지막 열은 캠페인 영구 저항 보상 3개(+10%씩)를 다 받았다고 가정했을 때 <b>장비·패시브에서 필요한 수치</b>입니다.</p></div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th data-i18n-html="dc.th1">구간</th><th data-i18n-html="dc.th2">원소 저항 페널티</th><th data-i18n-html="dc.th3">75%에 필요한 페널티 전 합계</th><th data-i18n-html="dc.th4">보상 3개 다 받았으면 장비에서</th></tr></thead>
+      <tbody>
+        <tr><td data-i18n-html="dc.td1"><b>액트 1</b></td><td class="num">0%</td><td class="num">75%</td><td class="num">65%</td></tr>
+        <tr><td data-i18n-html="dc.td2"><b>액트 2</b></td><td class="num">-10%</td><td class="num">85%</td><td class="num">75%</td></tr>
+        <tr><td data-i18n-html="dc.td3"><b>액트 3</b></td><td class="num">-20%</td><td class="num">95%</td><td class="num">85%</td></tr>
+        <tr><td data-i18n-html="dc.td4"><b>액트 4</b></td><td class="num">-30%</td><td class="num">105%</td><td class="num">95%</td></tr>
+        <tr><td data-i18n-html="dc.td5"><b>액트 5</b></td><td class="num">-40%</td><td class="num">115%</td><td class="num">105%</td></tr>
+        <tr><td data-i18n-html="dc.td6"><b>액트 6</b></td><td class="num">-50%</td><td class="num">125%</td><td class="num">115%</td></tr>
+        <tr><td data-i18n-html="dc.td7"><b>엔드게임 (맵)</b></td><td class="num">-60%</td><td class="num">135%</td><td class="num">125%</td></tr>
+        <tr><td data-i18n-html="dc.td8"><b>카오스 (모든 구간)</b></td><td data-i18n-html="dc.td9" class="num">0% · 페널티 없음</td><td class="num">75%</td><td class="num">75%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div data-i18n-html="dc.div2" class="warn"><b>1.0 패치노트에 단계별 수치가 없습니다</b> — GGG 1.0 패치노트는 액트를 진행하며 원소 저항이 깎인다는 점만 확인되고, 액트별 정확한 수치는 적혀 있지 않습니다. 위 표는 1.0 게임 데이터를 정리한 커뮤니티 자료(액트당 -10%, 엔드게임 -60%) 기준이고, '액트2 보스 처치 후 -10%'처럼 한 칸 늦게 적은 자료도 있습니다. 어느 쪽이든 <b>캐릭터 시트에 실제로 표시되는 값</b>이 기준입니다.</div>
+  <div data-i18n-html="dc.div3" class="note"><b>캠페인 영구 저항 보상</b> — 액트1 베이라 <b>냉기 +10%</b>, 액트2 가루칸의 자매들 <b>번개 +10%</b>, 액트3 검은턱 <b>화염 +10%</b>입니다. 액트4 '망자의 전당' 시험에서 원소 저항 <b>+5%</b>를 고를 수 있다는 1.0 게임 데이터 정리도 있습니다. 셋을 다 받으면 페널티 전 합계 기준 필요치가 원소마다 10%씩 줄어듭니다.</div>
+  <div data-i18n-html="dc.div4" class="note"><b>오버캡(여유분)</b> — 적의 저주나 노출로 저항이 깎일 수 있어, 75% 딱 맞추기보다 <b>20~30% 여유</b>를 두면 안정적입니다. 초과 저항은 표시상 75%로 잘려 보이지만 괄호 안 합계에는 남아 있습니다.</div>
+
+  <div class="rule"><span>CHAOS RESISTANCE</span></div>
+  <h2 data-i18n-html="dc.h23" class="sec" id="chaos">카오스 저항 — 액트 페널티가 없는 네 번째 저항</h2>
+  <div class="prose">
+    <ul>
+      <li data-i18n-html="dc.li1">카오스 저항은 원소 3종과 <b>같은 75% 상한(최대 90%)</b>이지만, <b>액트 페널티를 받지 않습니다</b>. 액트를 넘어가도 숫자가 그대로입니다.</li>
+      <li data-i18n-html="dc.li2">패시브 트리에는 카오스 저항 노드가 없어 <b>장비·룬·에센스(Ruin)</b>로만 올립니다.</li>
+      <li data-i18n-html="dc.li3">캠페인에서는 <b>0%여도 진행에 무리가 없습니다</b>. 먼저 원소 3종 75%를 맞추고, 남는 장비에서 카오스를 챙기세요.</li>
+      <li data-i18n-html="dc.li4">엔드게임에서는 <b>30~40%대</b>를 참고치로 챙깁니다. 검증된 안전선이라기보다 상위권 캐릭터들이 맞춰 두는 기준점입니다.</li>
+      <li data-i18n-html="dc.li5"><b>에너지 보호막 빌드는 더 신경 쓰세요</b> — 카오스 피해는 에너지 보호막을 <b>2배로</b> 깎고, 출혈과 독은 아예 보호막을 건너뛰고 생명력을 때립니다.</li>
+      <li data-i18n-html="dc.li6"><b>Chaos Inoculation</b> 키스톤은 최대 생명력을 1로 만들고 카오스 피해·출혈에 면역을 줍니다. 에너지 보호막이 거의 전 부위에 충분히 붙은 뒤에 찍으세요.</li>
+    </ul>
+  </div>
+
+  <div class="rule"><span>ARMOUR · EVASION · ES</span></div>
+  <h2 data-i18n-html="dc.h24" class="sec" id="defence">방어도 · 회피 · 에너지 보호막 — 각자 맡는 피해가 다르다</h2>
+
+  <div class="prose">
+    <h3 data-i18n-html="dc.h31">방어도(Armour) — 물리 타격을 깎는다</h3>
+    <p data-i18n-html="dc.p5">방어도는 <b>물리 타격</b>만 줄입니다. 저항처럼 고정 %가 아니라 <b>들어오는 타격이 클수록 효율이 떨어집니다</b>. 지속 피해(출혈)에는 적용되지 않습니다.</p>
+  </div>
+  <div data-i18n-html="dc.div5" class="note"><b>방어도 감소율 = 방어도 ÷ (방어도 + 10 × 타격 피해)</b>, 상한 90%. 예를 들어 방어도 10,000이면 1,000 타격은 50% 감소, 5,000 타격은 약 17% 감소합니다. 50% 감소에 피해의 10배, 75% 감소에 30배의 방어도가 필요합니다.</div>
+  <div class="prose"><p data-i18n-html="dc.p6">잔몹의 작은 타격 여러 방에는 강하고, <b>보스의 큰 슬램 한 방에는 약합니다</b>. 방어도만 믿지 말고 생명력·저항·이동기를 함께 챙겨야 하는 이유입니다.</p></div>
+
+  <div class="prose">
+    <h3 data-i18n-html="dc.h32">회피(Evasion) — 타격을 아예 안 맞는다</h3>
+    <p data-i18n-html="dc.p7">회피는 공격·주문 타격을 <b>확률로 완전히 피합니다</b>. 적의 정확도가 높을수록 회피 확률이 떨어지고, 상한은 95%라 적은 최소 5%는 맞힙니다. 캐릭터 시트의 '회피 확률'이 실제 기대값입니다.</p>
+    <ul>
+      <li data-i18n-html="dc.li7"><b>운빨 보정</b> — 회피는 매 타격마다 주사위를 새로 굴리지 않고 누적 엔트로피 방식으로 판정해서, 확률대로 일정하게 맞습니다. 운 좋게 연속 회피하거나 연속으로 맞는 일이 드뭅니다.</li>
+      <li data-i18n-html="dc.li8"><b>치명타 한 번 더 막기</b> — 맞을 뻔한 치명타는 회피 판정을 한 번 더 해서 일반 타격으로 낮출 수 있습니다.</li>
+      <li data-i18n-html="dc.li9"><b>못 피하는 것</b> — 붉은 섬광이 뜨는 보스 스킬은 회피할 수 없으니 반드시 피해야 합니다. 지속 피해와 지면 장판도 회피로 막지 못합니다.</li>
+      <li data-i18n-html="dc.li10"><b>Deflection</b> — 민첩 방어구·패시브로 붙는 두 번째 방어층입니다. 회피가 뚫린 타격을 40% 덜 받게 해 줍니다(상한 95%). 회피 빌드라면 함께 챙깁니다.</li>
+      <li data-i18n-html="dc.li11"><b>회피는 확률</b> — 피격이 0이 되지 않으므로 생명력·에너지 보호막·플라스크로 버틸 체력을 함께 챙깁니다.</li>
+    </ul>
+  </div>
+
+  <div class="prose">
+    <h3 data-i18n-html="dc.h33">에너지 보호막(ES) — 맞지 않으면 다시 찬다</h3>
+    <p data-i18n-html="dc.p8">에너지 보호막은 생명력 위의 두 번째 체력입니다. 방어도·저항을 거친 피해가 먼저 보호막에서 빠집니다.</p>
+    <ul>
+      <li data-i18n-html="dc.li12"><b>재충전</b> — <b>4초</b> 동안 에너지 보호막과 생명력을 잃지 않으면 초당 최대 보호막의 <b>12.5%</b>씩 저절로 찹니다. 그 사이 한 대라도 맞으면 타이머가 처음으로 돌아갑니다.</li>
+      <li data-i18n-html="dc.li13"><b>빠른 시작</b> — '재충전 시작 속도'가 X%면 대기 시간이 400 ÷ (100 + X)초로 줄어듭니다. 33%면 3초, 100%면 2초입니다.</li>
+      <li data-i18n-html="dc.li14"><b>카오스·출혈·독</b> — 카오스 피해는 보호막을 2배로 깎고, 출혈과 독은 보호막을 건너뛰고 생명력을 때립니다.</li>
+      <li data-i18n-html="dc.li15"><b>스턴</b> — 에너지 보호막은 기본으로 스턴 문턱에 들어가지 않습니다. 생명력이 낮다면 문턱도 따로 챙깁니다.</li>
+      <li data-i18n-html="dc.li16"><b>Chaos Inoculation</b> — 생명력을 1로 두고 카오스·출혈에 면역이 됩니다. 보호막 장비가 충분히 갖춰지기 전에는 위험합니다.</li>
+    </ul>
+  </div>
+
+  <div class="rule"><span>BUILD COMBINATIONS</span></div>
+  <h2 data-i18n-html="dc.h25" class="sec" id="tips">조합별 생존 팁 — 무엇부터 챙기나</h2>
+  <div class="prose"><p data-i18n-html="dc.p9">순서는 항상 <b>① 원소 저항 75% → ② 생명력·에너지 보호막 총량 → ③ 방어도·회피</b>입니다. 저항이 0%면 방어도가 아무리 높아도 원소 한 방에 녹습니다.</p></div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th data-i18n-html="dc.th5">조합</th><th data-i18n-html="dc.th6">잘 맞는 경우</th><th data-i18n-html="dc.th7">주의점</th></tr></thead>
+      <tbody>
+        <tr><td data-i18n-html="dc.td10"><b>방어도 + 생명력</b></td><td data-i18n-html="dc.td11">물리 타격이 많은 근접 빌드, 힘 계열</td><td data-i18n-html="dc.td12">보스의 큰 한 방에는 효율이 떨어집니다. 이동기·플라스크로 피하고 저항을 먼저.</td></tr>
+        <tr><td data-i18n-html="dc.td13"><b>회피 + 생명력/ES</b></td><td data-i18n-html="dc.td14">민첩 계열 원거리·소환수 빌드</td><td data-i18n-html="dc.td15">확률이라 맞을 때는 크게 아픕니다. 붉은 섬광 보스기는 직접 피하기.</td></tr>
+        <tr><td data-i18n-html="dc.td16"><b>에너지 보호막 (ES)</b></td><td data-i18n-html="dc.td17">지능 계열 주문·메타 빌드</td><td data-i18n-html="dc.td18">전투 중엔 재충전이 안 됩니다. 출혈·독·카오스에 취약하니 카오스 저항·면역으로 보완.</td></tr>
+        <tr><td data-i18n-html="dc.td19"><b>방어도 + ES 하이브리드</b></td><td data-i18n-html="dc.td20">힘·지능 혼합 장비, 템플러 계열</td><td data-i18n-html="dc.td21">물리는 방어도·ES, 원소는 저항이 맡습니다. 생명력과 스턴 문턱을 확인.</td></tr>
+        <tr><td data-i18n-html="dc.td22"><b>회피 + ES</b></td><td data-i18n-html="dc.td23">민첩·지능 하이브리드</td><td data-i18n-html="dc.td24">회피가 뚫리면 보호막부터 녹습니다. 재충전 시작 속도와 Deflection을 챙기기.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="rule"><span>CHECKLIST</span></div>
+  <h2 data-i18n-html="dc.h26" class="sec" id="check">액트 넘어갈 때마다 확인할 것</h2>
+  <ol class="steps">
+    <li data-i18n-html="dc.li17"><span class="node num">1</span><span class="txt"><b>캐릭터 시트 열기(C)</b><small>원소 3종과 카오스 저항을 확인합니다. 액트가 넘어가면 숫자가 10%씩 내려가 있습니다.</small></span></li>
+    <li data-i18n-html="dc.li18"><span class="node num">2</span><span class="txt"><b>구간을 골라 계산기로 확인</b><small>위 계산기에 괄호 안 합계를 넣으면 75%까지 부족한 수치가 원소별로 나옵니다.</small></span></li>
+    <li data-i18n-html="dc.li19"><span class="node num">3</span><span class="txt"><b>룬·에센스로 빈 곳 채우기</b><small>방어구 소켓에는 Desert·Glacial·Storm 룬(저항)과 Iron 룬(방어도·회피·ES), 에센스는 Insulation·Thawing·Grounding을 씁니다.</small></span></li>
+    <li data-i18n-html="dc.li20"><span class="node num">4</span><span class="txt"><b>75% 넘기면 20~30% 여유 두기</b><small>저주·노출에 대비한 오버캡입니다. 에너지 보호막 빌드는 카오스 저항과 재충전 시작 속도도 함께 봅니다.</small></span></li>
+  </ol>
+
+  <div class="linkgrid">
+    <a data-i18n-html="dc.a7" class="linkcard" href="./currency-crafting.html"><span class="ar">→</span><b>화폐 · 크래프팅 입문 가이드</b><small>룬·에센스·품질로 저항을 싸게 올리는 법</small></a>
+    <a data-i18n-html="dc.a8" class="linkcard" href="./act-survival.html"><span class="ar">→</span><b>액트 막힘 3분 진단</b><small>저항·무기·젬·영구 보상 확인 순서</small></a>
+    <a data-i18n-html="dc.a9" class="linkcard" href="./spirit-guide.html"><span class="ar">→</span><b>정신력 100 총정리</b><small>+30/+30/+40 위치와 점유 비용</small></a>
+  </div>
+
+  <div class="rule"><span>FAQ</span></div>
+  <h2 data-i18n-html="dc.h27" class="sec" id="faq">자주 묻는 질문</h2>
+  <details class="faq"><summary data-i18n-html="dc.summary1">저항 75%는 어떻게 맞추나요?</summary><div class="a" data-i18n-html="dc.faq1a">캐릭터 시트(C)에서 유효 저항을 보고, 모자란 원소에 장비·룬(방어구의 Desert·Glacial·Storm 룬)·에센스(Insulation·Thawing·Grounding)를 붙입니다. 상한은 75%이고 초과분은 저주·노출에 대비한 여유로 남습니다.</div></details>
+  <details class="faq"><summary data-i18n-html="dc.summary2">엔드게임에서 저항은 몇 %가 필요한가요?</summary><div class="a" data-i18n-html="dc.faq2a">페널티 전 합계 기준으로 원소 각각 135%입니다(75 + 60). 캠페인 영구 보상 3개(+10%씩)를 다 받았다면 장비·패시브에서 125%면 됩니다. 카오스 저항은 페널티가 없어 75%가 상한입니다.</div></details>
+  <details class="faq"><summary data-i18n-html="dc.summary3">카오스 저항은 얼마나 필요한가요?</summary><div class="a" data-i18n-html="dc.faq3a">캠페인에서는 0%여도 괜찮고, 엔드게임에서는 30~40%대를 참고치로 챙깁니다. 에너지 보호막 빌드는 카오스 피해가 보호막을 2배로 깎으므로 더 신경 씁니다.</div></details>
+  <details class="faq"><summary data-i18n-html="dc.summary4">방어도만 높으면 안 되나요?</summary><div class="a" data-i18n-html="dc.faq4a">방어도는 물리 타격만, 그것도 큰 타격일수록 효율이 떨어집니다. 원소 저항 75%와 생명력·에너지 보호막이 먼저이고, 방어도는 그다음을 받쳐 주는 층입니다.</div></details>
+  <details class="faq"><summary data-i18n-html="dc.summary5">회피 빌드는 왜 한 번에 죽나요?</summary><div class="a" data-i18n-html="dc.faq5a">회피는 확률이라 맞을 때는 그대로 들어옵니다. 붉은 섬광 보스 스킬은 회피할 수 없으니 직접 피하고, 생명력·에너지 보호막과 Deflection을 함께 챙기세요.</div></details>
+  <details class="faq"><summary data-i18n-html="dc.summary6">에너지 보호막이 안 차는데 왜인가요?</summary><div class="a" data-i18n-html="dc.faq6a">에너지 보호막이나 생명력을 잃으면 재충전 대기가 4초로 되돌아갑니다. 지속 피해·장판 위에 서 있지 않은지, 재충전을 막는 패시브를 찍지 않았는지 확인하세요.</div></details>
+
+  <div hidden aria-hidden="true" id="dc-i18n">
+    <span data-i18n="dc.st.short">{n}%p 부족</span>
+    <span data-i18n="dc.st.ok">달성 · 여유 +{n}%p</span>
+    <span data-i18n="dc.st.exact">달성 (딱 75%)</span>
+    <span data-i18n="dc.st.none">—</span>
+    <span data-i18n="dc.sum.need">75%까지 필요한 페널티 전 합계 — 화염 {f}% · 냉기 {c}% · 번개 {l}% (카오스는 페널티 없음 · 75%)</span>
+    <span data-i18n="dc.sum.short">아직 부족: {list}</span>
+    <span data-i18n="dc.sum.allok">원소 3종 모두 75% 달성</span>
+    <span data-i18n="dc.sum.none">저항 값을 넣으면 부족한 수치를 계산합니다.</span>
+    <span data-i18n="dc.sum.eff">시트의 유효 저항 기준으로 계산했습니다. 구간 페널티는 다시 붙이지 않습니다.</span>
+    <span data-i18n="dc.sum.item">{name} {n}%p 부족</span>
+    <span data-i18n="dc.pen.none">없음</span>
+  </div>
+<script>
+(function () {
+  "use strict";
+  var STORE = "poe2.def.v1";
+  var ELS = ["fire", "cold", "lightning", "chaos"];
+  var DEFAULT_PEN = "-60";
+
+  function boot() {
+    var P = window.POE2;
+    var root = document.getElementById("def-calc");
+    if (!P || !root) return;
+    var t = P.t;
+    var segBtns = [].slice.call(root.querySelectorAll(".def-seg button"));
+    var inputs = {};
+    ELS.forEach(function (k) { inputs[k] = document.getElementById("dc-in-" + k); });
+    var modeEls = [].slice.call(root.querySelectorAll('input[name="dc-mode"]'));
+    var sumEl = document.getElementById("dc-sum");
+    var resetBtn = document.getElementById("dc-reset");
+    var cell = function (id) { return document.getElementById(id); };
+    var state = { pen: DEFAULT_PEN, mode: "raw", vals: { fire: "", cold: "", lightning: "", chaos: "" } };
+
+    try {
+      var saved = JSON.parse(localStorage.getItem(STORE) || "null");
+      if (saved && typeof saved === "object") {
+        if (typeof saved.pen === "string" && /^(0|-[1-6]0)$/.test(saved.pen)) state.pen = saved.pen;
+        if (saved.mode === "eff" || saved.mode === "raw") state.mode = saved.mode;
+        if (saved.vals && typeof saved.vals === "object") {
+          ELS.forEach(function (k) {
+            var v = saved.vals[k];
+            state.vals[k] = (typeof v === "string" || typeof v === "number") ? String(v) : "";
+          });
+        }
+      }
+    } catch (e) { /* private mode */ }
+
+    function save() {
+      try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) { /* ignore */ }
+    }
+
+    function num(v) {
+      if (v === null || v === undefined) return null;
+      var s = String(v).trim();
+      if (s === "") return null;
+      var n = Number(s);
+      return isFinite(n) ? n : null;
+    }
+
+    function signed(pen) {
+      return pen < 0 ? "\u2212" + Math.abs(pen) + "%" : "+" + pen + "%";
+    }
+
+    function render() {
+      var pen = parseInt(state.pen, 10) || 0;
+      var rawMode = state.mode === "raw";
+      segBtns.forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-pen") === state.pen ? "true" : "false");
+      });
+      modeEls.forEach(function (r) { r.checked = (r.value === state.mode); });
+      ELS.forEach(function (k) {
+        if (document.activeElement !== inputs[k] && inputs[k].value !== state.vals[k]) inputs[k].value = state.vals[k];
+      });
+
+      var shortList = [];
+      var anyEl = false;
+      ELS.forEach(function (k) {
+        var raw = num(state.vals[k]);
+        var isChaos = (k === "chaos");
+        var effPen = (rawMode && !isChaos) ? pen : 0;
+        var vEl = cell("dc-v-" + k), pEl = cell("dc-p-" + k), eEl = cell("dc-e-" + k), gEl = cell("dc-g-" + k), sEl = cell("dc-s-" + k);
+        sEl.className = "";
+        if (raw === null) {
+          vEl.textContent = t("dc.st.none");
+          pEl.textContent = rawMode ? (isChaos ? t("dc.pen.none") : signed(pen)) : t("dc.st.none");
+          eEl.textContent = t("dc.st.none");
+          gEl.textContent = t("dc.st.none");
+          sEl.textContent = t("dc.st.none");
+          return;
+        }
+        var eff = raw + effPen;
+        var applied = Math.min(eff, 75);
+        var gap = Math.max(0, 75 - eff);
+        var sur = Math.max(0, eff - 75);
+        vEl.textContent = raw + "%";
+        pEl.textContent = rawMode ? (isChaos ? t("dc.pen.none") : signed(pen)) : t("dc.st.none");
+        eEl.textContent = applied + "%";
+        gEl.textContent = gap > 0 ? gap + "%" : t("dc.st.none");
+        if (gap > 0) {
+          sEl.textContent = t("dc.st.short", { n: gap });
+          sEl.className = "bad";
+          shortList.push(t("dc.sum.item", { name: t("dc." + k), n: gap }));
+        } else if (sur > 0) {
+          sEl.textContent = t("dc.st.ok", { n: sur });
+          sEl.className = "ok";
+        } else {
+          sEl.textContent = t("dc.st.exact");
+          sEl.className = "ok";
+        }
+        if (!isChaos) anyEl = true;
+      });
+
+      if (rawMode) {
+        var need = 75 - pen;
+        var line1 = t("dc.sum.need", { f: need, c: need, l: need });
+        var line2;
+        if (shortList.length > 0) line2 = t("dc.sum.short", { list: shortList.join(" \u00b7 ") });
+        else if (anyEl) line2 = t("dc.sum.allok");
+        else line2 = t("dc.sum.none");
+        sumEl.textContent = line1 + "\n" + line2;
+      } else {
+        sumEl.textContent = t("dc.sum.eff");
+      }
+    }
+
+    segBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.pen = b.getAttribute("data-pen");
+        save();
+        render();
+      });
+    });
+    modeEls.forEach(function (r) {
+      r.addEventListener("change", function () {
+        if (r.checked) { state.mode = r.value; save(); render(); }
+      });
+    });
+    ELS.forEach(function (k) {
+      inputs[k].addEventListener("input", function () {
+        state.vals[k] = inputs[k].value;
+        save();
+        render();
+      });
+    });
+    resetBtn.addEventListener("click", function () {
+      state = { pen: DEFAULT_PEN, mode: "raw", vals: { fire: "", cold: "", lightning: "", chaos: "" } };
+      save();
+      render();
+    });
+
+    if (P.onChange) P.onChange(function () { render(); });
+    render();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<footer>
+  <div class="wrap">
+    <nav class="pages" aria-label="사이트 페이지" data-i18n-aria="nav.footAria">
+      <a href="./index.html" data-i18n="nav.home">홈 · 30초 추천</a>
+      <a href="./starter-builds.html" data-i18n="nav.builds">스타터 티어</a>
+      <a href="./spirit-guide.html" data-i18n="nav.spirit">정신력 100</a>
+      <a href="./act-survival.html" data-i18n="nav.act">액트 막힘</a>
+      <a href="./ascendancy-trials.html" data-i18n="nav.trials">전직 시험</a>
+      <a href="./currency-crafting.html" data-i18n="nav.currency">화폐 가이드</a>
+      <a href="./defense-calculator.html" data-i18n="nav.defense">저항 계산기</a>
+      <a href="./about.html" data-i18n="nav.about">소개</a>
+      <a href="./privacy.html" data-i18n="nav.privacy">개인정보처리방침</a>
+    </nav>
+    <h4>SOURCES</h4>
+    <div class="links">
+      <a href="https://poe2source.com/learn/poe2/foundations/survival-resistances" target="_blank" rel="noopener nofollow" data-i18n="defense-calculator.src1">Survival & resistances (PoE Source, 1.0)</a>
+      <a href="https://conquestcapped.com/guides/path-of-exile-2/defences/" target="_blank" rel="noopener nofollow" data-i18n="defense-calculator.src2">Defences Explained (ConquestCapped, 1.0)</a>
+      <a href="https://loyd.gg/en/poe2/mechaniken/widerstaende" target="_blank" rel="noopener nofollow" data-i18n="defense-calculator.src3">저항 페널티·계산기 (loyd.gg)</a>
+      <a href="https://mobalytics.gg/poe-2/guides/armour" target="_blank" rel="noopener nofollow" data-i18n="defense-calculator.src4">Armour Explained (Mobalytics, 1.0)</a>
+      <a href="https://raiddex.com/en/path-of-exile-2/guides/defences" target="_blank" rel="noopener nofollow" data-i18n="defense-calculator.src5">Armour vs Evasion vs ES (raiddex)</a>
+      <a href="https://poe2.mgn.gg/resistance-calculator" target="_blank" rel="noopener nofollow" data-i18n="defense-calculator.src6">저항 계산기 (poe2.mgn.gg)</a>
+      <a href="https://poe2db.tw/" target="_blank" rel="noopener nofollow" data-i18n="defense-calculator.src7">PoE2DB</a>
+    </div>
+    <p data-i18n="defense-calculator.foot">데이터 기준: 패치 1.0.0c (Hotfix 5) · 2026-12-18. 저항 페널티·상한과 방어 공식은 1.0 게임 데이터와 PoE2DB, 1.0 기준 공개 가이드(PoE Source, ConquestCapped, loyd.gg, Mobalytics, raiddex)를 교차 확인했습니다. GGG 1.0 패치노트에 단계별 페널티 수치가 없어 일부는 참고값이며, 항상 캐릭터 시트가 우선입니다.</p>
+    <p class="sig" data-i18n="foot.sig">엑자일의 정복자들 리그 · 첫 캐릭터를 위한 카드</p>
+  </div>
+</footer>
+</body>
+</html>
