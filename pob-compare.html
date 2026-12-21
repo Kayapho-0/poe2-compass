@@ -1,0 +1,1079 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="pob-compare.title">POE2 PoB2 빌드 비교기 — 패시브 트리·스킬·장비 차이 한눈에 | POE2 입문 나침반</title>
+<meta name="description" data-i18n-content="pob-compare.desc" content="패스 오브 엑자일 2 Path of Building 2(PoB2) 공유 코드 두 개를 붙여 넣으면 패시브 트리 차이, 스킬 보조 젬 구성, 장비 슬롯 옵션을 나란히 비교합니다. 100% 브라우저에서 처리하고 AI 질문용 요약 프롬프트를 복사할 수 있습니다.">
+<meta name="theme-color" content="#12100d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="Y326fFnNPCX1C-b8WJOAD9W-u5FisNqVxiM7HN39fFc" />
+<meta name="google-adsense-account" content="ca-pub-8540178118395444">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8540178118395444" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://poe2-compass.pages.dev/pob-compare.html">
+<link rel="alternate" hreflang="ko" href="https://poe2-compass.pages.dev/pob-compare.html?lang=ko">
+<link rel="alternate" hreflang="en" href="https://poe2-compass.pages.dev/pob-compare.html?lang=en">
+<link rel="alternate" hreflang="ja" href="https://poe2-compass.pages.dev/pob-compare.html?lang=ja">
+<link rel="alternate" hreflang="zh-Hans" href="https://poe2-compass.pages.dev/pob-compare.html?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://poe2-compass.pages.dev/pob-compare.html">
+<link rel="stylesheet" href="./assets/site.css">
+<meta property="og:image" content="https://poe2-compass.pages.dev/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="POE2 PoB2 빌드 비교기 — 패시브 트리·스킬·장비 차이 한눈에 | POE2 입문 나침반">
+<meta name="twitter:description" content="패스 오브 엑자일 2 Path of Building 2(PoB2) 공유 코드 두 개를 붙여 넣으면 패시브 트리 차이, 스킬 보조 젬 구성, 장비 슬롯 옵션을 나란히 비교합니다. 100% 브라우저에서 처리하고 AI 질문용 요약 프롬프트를 복사할 수 있습니다.">
+<meta name="twitter:image" content="https://poe2-compass.pages.dev/og.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="POE2 입문 나침반">
+<meta property="og:title" content="POE2 PoB2 빌드 비교기 — 패시브 트리·스킬·장비 차이 한눈에 | POE2 입문 나침반">
+<meta property="og:description" content="패스 오브 엑자일 2 Path of Building 2(PoB2) 공유 코드 두 개를 붙여 넣으면 패시브 트리 차이, 스킬 보조 젬 구성, 장비 슬롯 옵션을 나란히 비교합니다. 100% 브라우저에서 처리하고 AI 질문용 요약 프롬프트를 복사할 수 있습니다.">
+<meta property="og:url" content="https://poe2-compass.pages.dev/pob-compare.html">
+<script src="./assets/i18n/pob-compare.js" defer></script>
+<script src="./assets/lang.js" defer></script>
+</head>
+<body data-page="pob-compare">
+<a class="skip" href="#main" data-i18n="skip">본문으로</a>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="kicker"><span class="dot"></span><span data-i18n="kicker">PATH OF EXILE 2 · 패치 1.0.0c (Hotfix 5)</span>
+      <div class="langsw" role="group" aria-label="Language">
+        <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="ja" aria-pressed="false">JA</button>
+        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+    <a class="brand" href="./index.html" data-i18n-html="brand">POE2 <em>입문 나침반</em></a>
+    <p class="lede" data-i18n="pob-compare.lede">PoB2 공유 코드 두 개만 넣으면 패시브 트리·스킬·장비가 어디서 갈리는지 한 화면에 정리합니다.</p>
+    <div class="chips">
+      <span class="chip" data-i18n-html="pob-compare.chip1"><b class="num">100%</b> 브라우저 내 처리</span>
+      <span class="chip" data-i18n-html="pob-compare.chip2">비교 항목 <b class="num">4</b>가지</span>
+      <span class="chip hot" data-i18n-html="pob-compare.chip3">2026-12-21 기준</span>
+    </div>
+  </div>
+</header>
+
+<nav class="site" aria-label="사이트 메뉴" data-i18n-aria="nav.aria">
+  <div class="inner">
+    <a href="./index.html" data-nav="index" data-i18n="nav.home">홈 · 30초 추천</a>
+    <a href="./starter-builds.html" data-nav="starter-builds" data-i18n="nav.builds">스타터 티어</a>
+    <a href="./spirit-guide.html" data-nav="spirit-guide" data-i18n="nav.spirit">정신력 100</a>
+    <a href="./act-survival.html" data-nav="act-survival" data-i18n="nav.act">액트 막힘</a>
+    <a href="./ascendancy-trials.html" data-nav="ascendancy-trials" data-i18n="nav.trials">전직 시험</a>
+    <a href="./currency-crafting.html" data-nav="currency-crafting" data-i18n="nav.currency">화폐 가이드</a>
+    <a href="./defense-calculator.html" data-nav="defense-calculator" data-i18n="nav.defense">저항 계산기</a>
+    <a href="./pob-compare.html" data-nav="pob-compare" aria-current="page" data-i18n="nav.pob">빌드 비교</a>
+    <a href="./about.html" data-nav="about" data-i18n="nav.about">소개</a>
+  </div>
+</nav>
+
+
+<main class="wrap" id="main">
+
+  <h1 data-i18n-html="pc.h11" class="page">POE2 <em>PoB2 빌드 비교기</em></h1>
+  <p data-i18n-html="pc.p1" class="pmeta">기준 패치 1.0.0c (Hotfix 5) · 2026-12-21 · 100% 브라우저 내 처리</p>
+
+  <div class="prose">
+    <p data-i18n-html="pc.p2" class="lead">Path of Building 2(PoB2)에서 복사한 <b>공유 코드</b> 두 개를 붙여 넣으면 <b>패시브 트리·스킬·장비 차이</b>를 한 화면에서 비교합니다. 코드는 서버로 전송되지 않고 브라우저 안에서만 풀립니다.</p>
+    <p data-i18n-html="pc.p3">왼쪽에 내 빌드(A), 오른쪽에 비교할 빌드(B)를 넣고 비교 버튼을 누르세요. 코드가 없어도 <b>샘플 불러와 비교</b> 한 번으로 바로 결과를 볼 수 있습니다. 결과 아래에는 ChatGPT·Claude·피클에 붙여넣어 “내 빌드에서 뭐부터 바꿀지” 물어볼 수 있는 <b>AI 질문용 프롬프트</b>가 자동으로 만들어집니다.</p>
+    <div data-i18n-html="pc.div1" class="note"><b>코드는 어디로 가나요?</b> — 입력한 공유 코드는 이 브라우저의 메모리에서만 해독됩니다. 서버·계정으로 저장하거나 보내지 않고, 새로고침하면 사라집니다.</div>
+  </div>
+
+  <div class="toc" aria-label="목차" data-i18n-aria="pc.tocAria">
+    <a data-i18n-html="pc.a1" href="#input">코드 입력</a>
+    <a data-i18n-html="pc.a2" href="#summary">기본 요약</a>
+    <a data-i18n-html="pc.a3" href="#tree">패시브 트리 차이</a>
+    <a data-i18n-html="pc.a4" href="#skills">스킬·보조 젬</a>
+    <a data-i18n-html="pc.a5" href="#gear">장비 슬롯</a>
+    <a data-i18n-html="pc.a6" href="#prompt">AI 질문 프롬프트</a>
+    <a data-i18n-html="pc.a7" href="#howto">공유 코드 얻는 법</a>
+    <a data-i18n-html="pc.a8" href="#faq">자주 묻는 질문</a>
+  </div>
+
+  <div class="rule"><span>BUILD COMPARE</span></div>
+  <h2 data-i18n-html="pc.h21" class="sec" id="input">PoB2 공유 코드 입력 — 내 빌드(A) vs 비교 빌드(B)</h2>
+
+  <div class="panel pob-app" id="pob-app">
+    <div class="pob-cols">
+      <label class="pob-field" for="pob-a">
+        <span class="pob-k"><b>A</b> <span data-i18n="pob.aLabel">내 빌드</span> <small data-i18n="pob.aHint">지금 쓰는 빌드</small></span>
+        <textarea id="pob-a" class="pob-ta" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="PoB2 공유 코드 또는 PathOfBuilding2 XML을 붙여 넣으세요" data-i18n-ph="pob.aPh"></textarea>
+      </label>
+      <label class="pob-field" for="pob-b">
+        <span class="pob-k"><b>B</b> <span data-i18n="pob.bLabel">비교 빌드</span> <small data-i18n="pob.bHint">목표로 삼을 빌드</small></span>
+        <textarea id="pob-b" class="pob-ta" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="비교할 PoB2 공유 코드 또는 XML을 붙여 넣으세요" data-i18n-ph="pob.bPh"></textarea>
+      </label>
+    </div>
+    <div class="pob-actions">
+      <button type="button" class="pob-btn primary" id="pob-compare" data-i18n="pob.compare">두 빌드 비교</button>
+      <button type="button" class="pob-btn" id="pob-sample" data-i18n="pob.sample">샘플 불러와 비교</button>
+      <button type="button" class="pob-btn" id="pob-clear" data-i18n="pob.clear">지우기</button>
+    </div>
+    <p class="pob-status" id="pob-status" aria-live="polite"></p>
+  </div>
+
+  <div data-i18n-html="pc.div2" class="note"><b>공유 코드가 뭐예요?</b> — PoB2의 <b>Export → Copy</b>로 받은 문자열(URL-safe Base64 + zlib 압축 XML)이나 XML 원문을 그대로 넣어도 됩니다. poe.ninja 빌드 페이지의 <b>Path of Building 가져오기 코드</b>도 같은 형식입니다.</div>
+
+  <div id="pob-result" hidden>
+    <div class="rule"><span>SUMMARY</span></div>
+    <h2 data-i18n-html="pc.h22" class="sec" id="summary">1. 기본 요약 — 클래스·전직·레벨·주요 스킬</h2>
+    <div class="scroll pob-scroll" id="pob-summary"></div>
+
+    <div class="rule"><span>PASSIVE TREE</span></div>
+    <h2 data-i18n-html="pc.h23" class="sec" id="tree">2. 패시브 트리 차이</h2>
+    <div class="panel tight" id="pob-tree"></div>
+
+    <div class="rule"><span>SKILLS &amp; SUPPORTS</span></div>
+    <h2 data-i18n-html="pc.h24" class="sec" id="skills">3. 스킬 &amp; 보조 젬 차이</h2>
+    <div class="scroll pob-scroll" id="pob-skills"></div>
+
+    <div class="rule"><span>EQUIPMENT</span></div>
+    <h2 data-i18n-html="pc.h25" class="sec" id="gear">4. 장비 슬롯 비교</h2>
+    <div class="scroll pob-scroll" id="pob-gear"></div>
+
+    <div class="rule"><span>AI PROMPT</span></div>
+    <h2 data-i18n-html="pc.h26" class="sec" id="prompt">5. AI 질문용 요약 프롬프트</h2>
+    <div class="panel tight pob-prompt-panel">
+      <p data-i18n-html="pc.p4" class="pob-note">두 빌드의 차이를 AI가 읽기 좋게 정리한 텍스트입니다. 버튼을 누르면 클립보드에 복사되고, ChatGPT·Claude·피클에 붙여넣어 “내 빌드에서 뭐부터 바꿀지” 바로 물어볼 수 있습니다.</p>
+      <textarea id="pob-prompt" class="pob-prompt" rows="10" readonly aria-label="AI 질문용 요약 프롬프트" data-i18n-aria="pc.promptAria"></textarea>
+      <div class="pob-actions">
+        <button type="button" class="pob-btn primary" id="pob-copy" data-i18n="pob.copy">AI 질문용 프롬프트 복사</button>
+      </div>
+      <p class="pob-status" id="pob-copy-status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="rule"><span>HOW TO</span></div>
+  <h2 data-i18n-html="pc.h27" class="sec" id="howto">PoB2 공유 코드 얻는 법</h2>
+  <div class="prose">
+    <ol class="steps">
+      <li data-i18n-html="pc.li1"><span class="node num">1</span><span class="txt"><b>Path of Building 2에서 빌드 열기</b><small>비교할 빌드가 저장된 PoB2 탭이나 불러온 빌드를 엽니다.</small></span></li>
+      <li data-i18n-html="pc.li2"><span class="node num">2</span><span class="txt"><b>Import/Export → Export Build</b><small>내보내기 창에서 공유 코드를 복사합니다. 코드가 길어도 그대로 전부 복사해야 합니다.</small></span></li>
+      <li data-i18n-html="pc.li3"><span class="node num">3</span><span class="txt"><b>poe.ninja 같은 빌드 사이트</b><small>캐릭터 페이지의 <b>Path of Building 가져오기 코드</b>를 그대로 복사해도 됩니다.</small></span></li>
+      <li data-i18n-html="pc.li4"><span class="node num">4</span><span class="txt"><b>A·B 칸에 붙여 넣고 비교</b><small>위 입력 칸에 각각 붙여 넣고 <b>두 빌드 비교</b>를 누릅니다.</small></span></li>
+    </ol>
+    <div data-i18n-html="pc.div3" class="note"><b>XML 원문도 됩니다</b> — PathOfBuilding2 XML을 파일에서 복사해 붙여 넣어도 같은 결과가 나옵니다. 코드 안의 줄바꿈·공백은 무시합니다.</div>
+  </div>
+
+  <div class="rule"><span>READ THE RESULT</span></div>
+  <h2 data-i18n-html="pc.h28" class="sec" id="reading">결과를 읽는 법</h2>
+  <div class="prose">
+    <ul>
+      <li data-i18n-html="pc.li5"><b>기본 요약</b> — 클래스·전직·레벨·주력 스킬·찍은 패시브 노드 수를 나란히 보여 줍니다.</li>
+      <li data-i18n-html="pc.li6"><b>패시브 트리</b> — 두 빌드가 같이 찍은 노드와 한쪽만 찍은 노드 수를 세고, 주요 노드(주요·키스톤·보석 홈·특화)는 이름을 나열합니다.</li>
+      <li data-i18n-html="pc.li7"><b>스킬</b> — 같은 액티브 스킬끼리 묶어 보조 젬 구성이 다른 부분을 표시합니다.</li>
+      <li data-i18n-html="pc.li8"><b>장비</b> — 무기·방어구·장신구 슬롯마다 아이템 이름·희귀도·주요 옵션을 나란히 놓습니다.</li>
+      <li data-i18n-html="pc.li9"><b>AI 프롬프트</b> — 위 차이를 요약한 텍스트를 복사해 AI에게 그대로 붙여 넣으면 우선순위를 물어볼 수 있습니다.</li>
+    </ul>
+  </div>
+
+  <div class="linkgrid">
+    <a data-i18n-html="pc.a9" class="linkcard" href="./starter-builds.html"><span class="ar">→</span><b>1.0 스타터 티어 16종</b><small>전직 26종과 최신 메타 트렌드(2026-12-21)</small></a>
+    <a data-i18n-html="pc.a10" class="linkcard" href="./defense-calculator.html"><span class="ar">→</span><b>저항 · 방어력 계산기</b><small>액트 페널티와 75%까지 부족한 수치</small></a>
+    <a data-i18n-html="pc.a11" class="linkcard" href="./currency-crafting.html"><span class="ar">→</span><b>화폐 · 크래프팅 입문</b><small>오브 사용 순서와 룬·에센스·품질</small></a>
+  </div>
+
+  <div class="rule"><span>FAQ</span></div>
+  <h2 data-i18n-html="pc.h29" class="sec" id="faq">자주 묻는 질문</h2>
+  <details class="faq"><summary data-i18n-html="pc.summary1">내 공유 코드가 서버로 올라가나요?</summary><div class="a" data-i18n-html="pc.faq1a">아니요. 코드 해독과 비교는 모두 브라우저 안에서만 일어납니다. 서버로 보내거나 저장하지 않으며, 새로고침하면 입력이 지워집니다.</div></details>
+  <details class="faq"><summary data-i18n-html="pc.summary2">PoB2 코드가 해독되지 않는다고 나옵니다.</summary><div class="a" data-i18n-html="pc.faq2a">PoB2의 Export에서 복사한 전체 코드인지 확인하세요. 앞뒤가 잘렸거나 다른 프로그램의 코드를 넣으면 해독할 수 없습니다. 코드 대신 PathOfBuilding2 XML 원문을 붙여 넣어도 됩니다.</div></details>
+  <details class="faq"><summary data-i18n-html="pc.summary3">어떤 코드를 넣을 수 있나요?</summary><div class="a" data-i18n-html="pc.faq3a">Path of Building 2(PoE2)의 공유 코드와 XML을 지원합니다. PoE1 Path of Building 코드나 HTML 링크는 지원하지 않습니다.</div></details>
+  <details class="faq"><summary data-i18n-html="pc.summary4">패시브 노드 이름이 왜 일부만 보이나요?</summary><div class="a" data-i18n-html="pc.faq4a">일반(작은) 노드는 게임에 이름이 따로 없어 개수만 셉니다. 주요 노드·키스톤·보석 홈·특화 노드만 이름을 표시합니다. 노드 이름은 1.0.0 공식 트리 데이터 기준 영문 표기입니다.</div></details>
+  <details class="faq"><summary data-i18n-html="pc.summary5">모바일에서도 되나요?</summary><div class="a" data-i18n-html="pc.faq5a">네. 휴대폰 브라우저에서도 같은 기능을 씁니다. 입력 칸과 결과 표는 좁은 화면에서도 가로 스크롤로 볼 수 있게 되어 있습니다.</div></details>
+
+  <div hidden aria-hidden="true" id="pob-i18n">
+    <span data-i18n="pc.sm.a">내 빌드 (A)</span>
+    <span data-i18n="pc.sm.b">비교 빌드 (B)</span>
+    <span data-i18n="pc.sm.class">클래스</span>
+    <span data-i18n="pc.sm.asc">전직</span>
+    <span data-i18n="pc.sm.level">레벨</span>
+    <span data-i18n="pc.sm.main">주력 스킬</span>
+    <span data-i18n="pc.sm.points">찍은 패시브</span>
+    <span data-i18n="pc.sm.groups">스킬 그룹</span>
+    <span data-i18n="pc.none">—</span>
+    <span data-i18n="pc.noAsc">전직 전</span>
+    <span data-i18n="pc.points">{n}개</span>
+    <span data-i18n="pc.tr.summary">A {a}개 · B {b}개 · 공통 {c}개 · A만 {x}개 · B만 {y}개</span>
+    <span data-i18n="pc.tr.headA">A만 찍은 주요 노드 ({n})</span>
+    <span data-i18n="pc.tr.headB">B만 찍은 주요 노드 ({n})</span>
+    <span data-i18n="pc.tr.headC">둘 다 찍은 주요 노드 ({n})</span>
+    <span data-i18n="pc.tr.noMajor">주요 노드는 없습니다.</span>
+    <span data-i18n="pc.tr.more">외 {n}개</span>
+    <span data-i18n="pc.tr.note">일반 노드는 개수만 세고, 주요 노드(주요·키스톤·보석 홈·특화)만 이름을 표시합니다. 노드 이름은 영문 게임 표기입니다.</span>
+    <span data-i18n="pc.kind.1">주요</span>
+    <span data-i18n="pc.kind.2">키스톤</span>
+    <span data-i18n="pc.kind.3">보석 홈</span>
+    <span data-i18n="pc.kind.4">특화</span>
+    <span data-i18n="pc.sk.thSkill">액티브 스킬</span>
+    <span data-i18n="pc.sk.thA">A 보조 젬</span>
+    <span data-i18n="pc.sk.thB">B 보조 젬</span>
+    <span data-i18n="pc.sk.onlyA">A에만 있음</span>
+    <span data-i18n="pc.sk.onlyB">B에만 있음</span>
+    <span data-i18n="pc.sk.none">보조 젬 없음</span>
+    <span data-i18n="pc.sk.main">주력</span>
+    <span data-i18n="pc.sk.diffNote">보조 젬 강조 표시는 두 빌드에서 서로 다른 젬입니다.</span>
+    <span data-i18n="pc.gr.thSlot">슬롯</span>
+    <span data-i18n="pc.gr.thA">A (내 빌드)</span>
+    <span data-i18n="pc.gr.thB">B (비교 빌드)</span>
+    <span data-i18n="pc.gr.empty">—</span>
+    <span data-i18n="pc.gr.more">외 {n}개 옵션</span>
+    <span data-i18n="pc.gr.note">슬롯별로 아이템 이름·희귀도·옵션을 나란히 비교합니다. 옵션은 최대 8줄까지 표시합니다.</span>
+    <span data-i18n="pc.rar.RARE">레어</span>
+    <span data-i18n="pc.rar.UNIQUE">고유</span>
+    <span data-i18n="pc.rar.MAGIC">매직</span>
+    <span data-i18n="pc.rar.NORMAL">일반</span>
+    <span data-i18n="pc.slot.0">무기 1</span>
+    <span data-i18n="pc.slot.1">무기 2</span>
+    <span data-i18n="pc.slot.2">투구</span>
+    <span data-i18n="pc.slot.3">갑옷</span>
+    <span data-i18n="pc.slot.4">장갑</span>
+    <span data-i18n="pc.slot.5">장화</span>
+    <span data-i18n="pc.slot.6">목걸이</span>
+    <span data-i18n="pc.slot.7">반지 1</span>
+    <span data-i18n="pc.slot.8">반지 2</span>
+    <span data-i18n="pc.slot.9">반지 3</span>
+    <span data-i18n="pc.slot.10">허리띠</span>
+    <span data-i18n="pc.slot.11">플라스크 1</span>
+    <span data-i18n="pc.slot.12">플라스크 2</span>
+    <span data-i18n="pc.slot.13">무기 1 (교체)</span>
+    <span data-i18n="pc.slot.14">무기 2 (교체)</span>
+    <span data-i18n="pc.copied">복사했습니다 — 이제 AI 대화에 그대로 붙여넣으세요.</span>
+    <span data-i18n="pc.copyFail">복사하지 못했습니다. 위 텍스트 상자를 선택해 직접 복사하세요.</span>
+    <span data-i18n="pc.pr.title">[POE2 1.0 PoB2 빌드 비교] 내 빌드 A vs 비교 빌드 B</span>
+    <span data-i18n="pc.pr.a">A (내 빌드): {cls} / {asc} · Lv {lv} · 주력 {main} · 패시브 {pts}개</span>
+    <span data-i18n="pc.pr.b">B (비교 빌드): {cls} / {asc} · Lv {lv} · 주력 {main} · 패시브 {pts}개</span>
+    <span data-i18n="pc.pr.tree">■ 패시브 트리: A {a}개 · B {b}개 · 공통 {c}개 · A만 {x}개 · B만 {y}개</span>
+    <span data-i18n="pc.pr.treeA">  · A만 찍은 주요 노드: {list}</span>
+    <span data-i18n="pc.pr.treeB">  · B만 찍은 주요 노드: {list}</span>
+    <span data-i18n="pc.pr.skills">■ 스킬·보조 젬 차이:</span>
+    <span data-i18n="pc.pr.skillDiff">  · {skill} — A: {a} / B: {b}</span>
+    <span data-i18n="pc.pr.skillOnlyA">  · {skill} — A에만: {a}</span>
+    <span data-i18n="pc.pr.skillOnlyB">  · {skill} — B에만: {b}</span>
+    <span data-i18n="pc.pr.gear">■ 장비 슬롯 차이:</span>
+    <span data-i18n="pc.pr.gearLine">  · {slot}: A = {a} / B = {b}</span>
+    <span data-i18n="pc.pr.none">차이 없음</span>
+    <span data-i18n="pc.pr.empty">없음</span>
+    <span data-i18n="pc.pr.ask">위 두 빌드를 비교해서, 내 빌드(A)에서 뭐부터 바꾸면 좋을지 우선순위대로 알려줘. ① 패시브 포인트 재분배 ② 스킬·보조 젬 교체 ③ 장비 교체 순으로, 각 항목을 '무엇을 → 무엇으로, 왜(위 차이 근거), 대략의 비용·난이도'로 짧게 정리해줘.</span>
+    <span data-i18n="pc.status.idle">PoB2 공유 코드 두 개를 넣고 '두 빌드 비교'를 누르세요. 코드는 이 브라우저 안에서만 처리됩니다.</span>
+    <span data-i18n="pc.status.sample">샘플 빌드 2개를 불러와 비교했습니다.</span>
+    <span data-i18n="pc.status.ok">비교 완료 — A {a}개 노드 · B {b}개 노드</span>
+    <span data-i18n="pc.status.empty">A와 B 두 칸에 PoB2 공유 코드를 모두 넣어 주세요.</span>
+    <span data-i18n="pc.status.decode">공유 코드를 해독하지 못했습니다. PoB2에서 복사한 코드가 잘리지 않았는지 확인하세요.</span>
+    <span data-i18n="pc.status.xml">XML을 읽지 못했습니다. 코드가 잘렸거나 Path of Building 2 형식이 아닙니다.</span>
+    <span data-i18n="pc.status.badA">A 빌드: </span>
+    <span data-i18n="pc.status.badB">B 빌드: </span>
+    <span data-i18n="pc.status.busy">해독하고 비교하는 중…</span>
+  </div>
+
+<script src="./assets/pob-nodes.js"></script>
+<script>
+(function () {
+  "use strict";
+  var SAMPLE_A = "eNrtWttu48gRfV59RUPAAgnMjNnNu2HPQr6NvbBnHMvjTZ4GbaolEcOLlmz5kqd8RL4wX5JTTckmZdI7RjCZyWJfLLG6LqcOq4tdlHd_us9SdqvKKinyvSF_Yw-ZyuNikuSzveHHq-O_hMOf3g52L6Sef5juL5OUVsTbwQ-75oKl6lale8PIGTJZxSqfHKSyqt7LTO0NT_NpkupS6qIcsnguSxlrVZ6RxWipi_NiAqWpTCuF5Sez8VxOirshy2SSj4v4s9LvymK5ALohu03UXW13dXl0NGRaljOlr9f47U98CGwEbjqtWLwsK3WWVHpviAhFdiP1-uoGCqvv28biKslUqqrqUGrJKhP2GOhVeQgtmccICW4qJct4TobHMk1vZPyZnD1J6WqibgsNONeyTGSuhQG-IeQkpMC724ZH-nZQgK8ZA0nJraovxkqTogH4KGE60SngHKqpXKZ6yJLJk7day7iTaVwZy9N8sdQsN-RmSRV_ouSJRSDXpbnTR8fHRwdXp9dHKzaaJtXnJE0_5cvsRuE-1p-NgKswu-8LrUy8scwWqWIj9u9__os1aoAdylKzq1Iu2J8uiiMmGMrNYgup4zl9fWPH7KTQ0-SeeX9-w47uaz83ps6msNdzxS4-HAl2UGQLlMtqKaYrE-ENAVrj2L0qlVqxOV6o-JFIumA50q_2hq7rh47Fbcd3LVeEXmAFXuBbjhP6vuVGQtiW4wdBiL9uEFlcRMKzfM4j3_J82_UsKEJfBBG3Lc-JHNKMHG5xN4Cm4woH7jlULR7YYYgggQefgR9xeHA9x4psCIQbeViMfE9YwnZCqNi-68ClCANLRG7gWp7HuWs5ngNnIgoEwrpABR3uRpYjKBNYOa7lk7Hl2rYPnyGPQiuwPQgC24YigNnAh9S478C7xwMXYIJQcMvhge9ZXuRRIm7EheX65KrOLPBD85f7COF7kQVPAdxwAdhOFHGOGBHxJ1yA5z5HPM92oOkF5JKHIvQpiOeBD8C3vNAJgcl34IGHDm6A6xA3DheIxYUD8L7jEKhAOOBY-BHugM3hzeVhEOBeub5j9H2K6FJaWAaeMAQeF7cAOKOAWwKJErbAhtwhWzcI4Q33IXKQKBgAmT4iCjtCjiICNUAVckg4WEYuRAmHN2AQUYgbARrACRAiuh255jbBm_Btx5SUTf5DQydYQdaoJ6oUUA4GqPgi7oFPj-6Nj1rwLDJCSSAj5Os7qCM39ELI7RCVRWGRHcIGYCakO-JFyMinaoDP0HOpd1ZoXQ9H06mKdWXaHzXYU3QKt9WpSSKog8VFPpHlw6i9lCfpWh098OE0h9dcprSE5osN9th6-SfbbK8fdj9enr3d3aa_5rJu4dV2ffUBz5oywd6r-8w2bUbTR2i30pfTbFGgTah7-rhAx3hYPyNMvxlTM6rQoEv9TmXV_sPhxXhvqMslNbOm8DhRKVCiVdwkuZpAQk3YdEzonNWPrbwoM5mey_skW2ZwMC_uxsvFovZz9bCgFjE6Oxuu2wgFX_XkhrO_LmWaEE571WBWaqvGvKKBhCzJ43Q5Uaf58TJNG9BVLm9SNVlf0qNv9BTSxNuQmb5rFlJ5Q7nUcX7YBSD26xqRwDNrpjK6X-dKywkebtunGhxtE1HbxhO-UWemxjw0Lb_ulo_dGryQGvl40rutn2Nt4UYWq7MBMGz_F9jOQXKCJ8hidWeaGB_XGhhXao2lBtaG9KuAPVRykj5cFElV5Fd3RQfkWoPVKuz09DnyDR9trjfXvkoW-zg3aZwLLlI5W6qOJNYKrNZ4nkPbQyuFzaWvksFxUX7uwE3i52BraQNiLfgqwE7UVHcAI_FzYLW0AawW_Aaw3TrY_0HbGc-xE3OVbraetXyz_bT1G7y0F_5oQ5cYSLLu_mOWOvvO2qiF9En4u6m6E1XKdPJhum5AzV1IK6yYPu9rm0atTdle-jrlJ2d5Mk3UpD7SdRXhWoPVKh212PbRrsjNtd_N7b4q7pP4XVnc6XmTLiNma_kjVS3tBj8teTc3PPrj6JCdFfkMx-iuAl0vPYf9tNLA-yT88lJcfcXZ28wU9bBAX80ggSM7nTykNgPLKMVoM8aJfzS5pfc7V0WRVo_vo-RigZmnNXrQhHKdqLvV656xLmkI-kdRZH8374bo22qu8Oqrv9XvjGiq0FIfJthapUKoapWKcWtIZMtKjc0M9ouSiyI3Q8YaitkYpLYePfo91i9voNqcPS5Bqn7YYZejy6PBIXCxY5nPBkf3C4Uj_qGczVQ5OCjlVKvJDiM_g4tSTZP7Hfa-yF-6GC-nX3KxGpB2mLAHhqFL9esO870Bhr00iRNd7TB7MJpMKiZcpgvmBOxi_lAlsUyBL5MzNeBu-CO1mFLJCj1uc3kL4zJZjuJ4Wcr4gV1KOmQOeMtqpLWMPzPUo5oMthxjcajuMdQCnqkf4q5Nougg8V1KLI4pAqj7LonkISUnoudEOuJlIr0fyfIA6Rr5SaLZwZx2CNbCNmNbRC8pz2VRsUtVrd6V9lDpdFFZJhm7RlN65PHoVtIrBXai0kzpb8Gn3eSTI0uvydga36rCtiJTRln9EoGdJVMQ5ax4KXCcaNCy5bhGfpbM5jqnAaqx2C7VjSjdhLodhL4n32hsZbGcbFL6s6R3Md-8REFpvc_HiwTIQXBdrW0OXWG4Ok5K1ebQ7-ew7Ve8nlGvg9H91FB6IvNnhKIR3KrqWxAqOva8IZG7z_e030Gvwzvp5aK3YXYz5nc9ZJbVZwxvOHFsErZfFLr6DnqkYzfTPMddzFSu10-GoGtL-91betUvO8uxm7Ggg7F6eKBGWmaDsVZpKks2ypbpt9mubputLW5SpHWajmRaj-asPmCBA9Hczd5z9rjfpBu75gbV2fWI6WYs7NqVicZTCPcjSQdjHNfmppBpZ__v-fI2qmtLdPd_s0t9s0vtzV1qTi9mu4FQ13tegFy85lkbdVB2rXIcW86KYjEY4dGK-Pq7YazvJNHdu5zO3mXoNcxFL7HbTRi3Oxirp8SxrOaDjzqhPNi-Sr_9oQSEhR09qj6fYTJR-UzPB8Jt7rrjVKIrU4eZqYrNJP0s8vgY2KzUHo42Jorz0bvTg8FhcgtfBkIdZPAx1UkmdUv2SJkZa17IzGu15lFWLNGYLzEc3WLWmQyo3-JzGavJWmpO-72YRRfmc5nLTbAN2ReDdV8G-wwS_Sz0wqzX-sUoLdY_wdeKDKNfAh8XNx8vz2j2pIvTxx__O01Ej4noMKkP3D0GTofBfjF5YKMSSZc9Vm6HVX1m6jHwOsPgzNCj73fo14_NHoOgw4B6YC-5YZ9BH7VRn4HTY2B35azSvgx4l369uXsLhPea9GXBRX9RcTa-o3fXX5zNuhhfa4fa6s2pT1-8Qv9MzV7ln_Rf498c514VobZ4fYzfqK26C9XvxehNlpygBdFbrF8UnVur-n95zKuot4Pd7c1_9_oPP4XqdQ";
+  var SAMPLE_B = "eNrtWutu28oR_n30FAsBB21hNuYu74adA9mWL4Wd-FhO0v4K1tLKYk1ydciVL_3Vh-gT9kn6zVKydSGTGG2atAgQxOTszOw3387O7tDe_eUhz9idKqtUF3td_srtMlUM9Sgtbva6766O_hh3f3nd2b2QZvJ2vD9LMxoRrzs_7doXlqk7le11E9FlshqqYnSQyap6I3O11-0NdfZoFNNjdjCRj7NMdtlwIks5NKo8I8PezOhzPYLuWGaVwvCz9bkubrssl2kx0MNbZY5LPZsCYpfdpeq-trq67Pe7zMjyRpn3iyDcj7wLgIRwPK7YcFZW6iytzF4X_nV-Lc3i7RoK8-dta3GV5ipTVXUojWSVnfYozYD2EFqyGGJKEFQpWQ4nZHgks-xaDm_J2bOU3kbqThvAeS_LVBZGWOBrQk5Cmnh325JJTwe6GKc3DBSld6p-GShDihbgk4SZ1GSAc6jGcpaZLktHz95qLetOZsPKWp4W05lhhaU2T6vhRwqeWARyU9rl7h8d9Q-uTt_352wsm1S3aZZ9LGb5tSq7rP65NOF8mt032ig730Dm00yxffbPv_-DbSYCu9BppYtrrI1hvbLU9-z3F7rPBEMKOmwqzXBCj6_cITvRZpw-sOAPr1j_oXZ7bXNvrEtmJopdvO0LdqDzKXJnPjSkt1IaXb4ifAtYu1elUnNyB1M1fOKVXlgBNqq9ru-Hsedw1wt9xxdxEDlREIWO58Vh6PiJEK4TeEnoOnESBU7IeRI6Qej6gQMNKIoo4VbFix0vTDzucJEIjIZ-lDjCxw_SCSARYYA5_IT70Od-QhKam8OdwyM3jp3IJZXIdTEYicB1uA8AIvFdeOcxNDzfc13Hx1TcETzyATKMYgGPYRI7wk146PDQiyMnwCh3Agxy2EZhQB58chlxROK5MXAIN4I6poXjEIqBF8BJGEWYgnwHPHE4oPhOJAR08CpcX-D_OEoieMHMoQeq4JWi9oXnIeokiEFeGAhoe7HreG7oe3AOK8cLPMQrkkiAySQg3sCJcEKYhU4c-hgEcihGIYKB9wAYeBwROmCnZw8rJCLgTVyQBEWwEYR-4Dk-FGEK8HiGL-ATATBFNtIEsYHfhFZY-IDEQw6uOQIEmNiLwXvoATamQCoI7mGmUCSgyucQgIAQkcEtogySiJgVMTHOidnQ5RYB58glD-tfw0DYsAkFrU-M9fRdDsYEfAVIKywtGIaJ5wYhZoZ3zAl_sIwjG2mAoOEaXsMACRIkvpV4WHffJXbiCKyFLmJyeIAQkVhxAL0oouW0-SF4YlGFmMj3I4-qbYVi99gfj9XQVLZgUkE-pdrirlR4EnlU9Ia6GMnysbc6VKTZQh1l8_G0gNtCZjSEeo1N-FSt-UfXbsGfdt9dnr3e3ab_7Wtd9avt-u0tzqgyxf6sS9M2bVhbemhH08NpPtWlYeqBflzI0jwuDhVbogZUvyrU9NIcq7zafzy8GOx1TTmj-rcsPEpVBpQoJ9dpoUaQUN22RRY6Z_VxV-gyl9m5fEjzWQ4HE30_mE2ntZ-rxymVkd7ZWXdRamjyeRlfcvbrTGYp4XTnRWiuNq_lcxpIyNJimM1G6rQ4mmXZEnRVyOtMjRavdFr2nqe0863JbKm2A5m8pljqeX7aBSD22wKRwGrfqJzW61wZOcJ5uH1qwNE2EbVtPeFpqYrbIt61p0VdWTcqPHgiM_K5aXdXH4nNg2tRzu8cwLj9b2A_VHKUPdaTXd3r-fotR1BrzI8qdnq6FMBce83HShgbY18lin2iCaf3RSZvZqohiIUCqzU2Y1j1sBLC-tBXieBIl7cNuEm8CbaWLkGsBV8F2IkamwZgJN4EVkuXgNWCrwJscJ-OTW88ztIh3Sabk9cqsWetxvzd9LQSQ9PwZyLarVH-D9SuY1lt1CzINmrVs94SM8_CZj548qM25efypkjHqRrV94mGKJ40WK2yGcWaj5UoNsb-b3LzRJUyG70dLwrvcvWhEeqkNur5utFKMVod-rHc39VyX-mHdHiMcmImy3RZMVvIn6ha0V7iZ0X-oyy1RnGmixvc2JsSdDG0Cft5ZAnvs_DLU3H-iGu-bV_qvoQebc-C7oBuXNLY3qiXoYsaoLnoje7o69OV1ln19K1MTqdor1a6HGqG3qfqfv4xamBK6rf-pnX-F_vlip7mLUxQv_25_qJFDYyR5jDF1ioVpqrmoVi3lkQ2q9TAtnsflJzqwvYzCyh2Y5Daostp91h_WoLqcptzCVLN4w677F32Oye6LJT5XcUulRxOOv2HqUJnBx5Kc63vOwelHBs12mHkrnNRqnH6sMPe6OJTL4PZ-Ete5i3ZDhNuxxJ1qX7bYWHQQXuJW1Bqqh3mdnqjUcU8zoxmfswuJo9VOpQZO5S5vFEdHoqfqdKUSlYodevDW4LsrHMq4xJl6aLUf0VFSzPF6nzocH_ZRc8YObxlyFE1gn1CDg7VA3pqYLU5RXyuEisaiH2vCp2zX2dYq3JB6_ztG5AqGkjlllSerLNG0pqFqrPlWwbzuvtmZ-kYnMcrlC_xWXPmuT-TzVFaKmRVNf-a20Kd10Ddh3Sk75GSJ1qPFtT17yR9w2AnKsuV-RYUussU8s4WD5ZpWOC7lNTEdbbieIO3LS9qJGbL86z8QOOysSwXopZPpK4-z6TfwORAlahbtL2R68U6l3-S9NXnm-9xcCl8CnQwTYEdzPLNpNvyeTNJXmDlZ-nNxBTUe68wGC75Ff4nFqyZ06CB08VNIZ1W64QeZ_pOVd_L_rali4ef3N6Rv8m0SJqZ5tFL0jFs3NjFqDJqus7bvtam-g7OGm_lMDnHYubYPYu6FrkNW9pv3tLCb8_KZr6iBr4OgSQnwiucGgOjskyWrJfPsm-za_1Vtrb4FxyuW4Ivb22_oSyK-CV5FTfwNL8CH-g06_RwPCDhDbukbf3fZykI1llKmsPbCjf3nt23kd234pP71muuhs2UJa3Xk31ZjDoDXG4nNoG_E8ZE1FyA_HAzeThvYdd78Q7kbgNP57BhA1lNOu-Q1pCzfZV9-_sHWIqatlK4el1tu4utXuFAXpnPPxOww1lpO6I2ktaaiPPe8elB5zC9SwtlQbCjTFa3nXeZSXNpVmRPpNlO5hOx-StXq16uZ6jCl-iHcHtGJb5UOZ2zi84X_9AuteEVTXjPZSHXgS7J_lNANyDRL5w-0dqt_C4q04u_B6gVGTq9FD4urt9dnlGrSS-nT3-J0GgiWkxEg0l9s24x8BoM9vXokfVKBF22WPkNVvUdqcUgaJwGl4MW_bBBvz4fWwyiBgMqe63kxm0GbdQmbQZei4HbFLPK2iLgTfo2bdsThLeatEXBRXtScTa4l9MXRLNIxpfaIbdaY2rTFy_QP1M3L_JP-i_xX9dV_mKLl8_xmdyqq1D9GYw-XMkRShB9tPqg6His6j8ssl-eXnd2t9f_AO1f4RIeCA";
+  var SLOT_KEYS = ["Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots", "Amulet",
+                   "Ring 1", "Ring 2", "Ring 3", "Belt", "Flask 1", "Flask 2",
+                   "Weapon 1 Swap", "Weapon 2 Swap", "Arm 1", "Arm 2", "Leg 1", "Leg 2",
+                   "Charm 1", "Charm 2", "Charm 3"];
+  var SLOT_NAMES = { "Weapon 1": "pc.slot.0", "Weapon 2": "pc.slot.1", "Helmet": "pc.slot.2", "Body Armour": "pc.slot.3",
+                     "Gloves": "pc.slot.4", "Boots": "pc.slot.5", "Amulet": "pc.slot.6", "Ring 1": "pc.slot.7",
+                     "Ring 2": "pc.slot.8", "Ring 3": "pc.slot.9", "Belt": "pc.slot.10", "Flask 1": "pc.slot.11",
+                     "Flask 2": "pc.slot.12", "Weapon 1 Swap": "pc.slot.13", "Weapon 2 Swap": "pc.slot.14" };
+  var MAJOR_LIMIT = 12;
+  var MOD_LIMIT = 8;
+  var state = { result: null, statusKey: "pc.status.idle", statusVars: null, statusErr: false, noNative: false };
+
+  function T(k, vars) {
+    if (window.POE2 && typeof window.POE2.t === "function") return window.POE2.t(k, vars);
+    return k;
+  }
+  function lang() { return (window.POE2 && window.POE2.lang) ? window.POE2.lang() : "ko"; }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = String(text);
+    return e;
+  }
+  function clear(e) { while (e.firstChild) e.removeChild(e.firstChild); }
+  function cleanText(s) {
+    return String(s === null || s === undefined ? "" : s)
+      .replace(/\[([^\]|]+)\|([^\]]+)\]/g, "$2")
+      .replace(/\[([^\]]+)\]/g, "$1")
+      .replace(/\{[^{}]*\}/g, "")
+      .trim();
+  }
+  function locName(kind, value) {
+    if (!value) return "";
+    var loc = window.POE2_POB_LOC || {};
+    var map = kind === "asc" ? (loc.asc || {}) : (loc.classes || {});
+    var row = map[value];
+    if (!row) return value;
+    var l = lang();
+    if (l === "ko") return row.ko || value;
+    if (l === "ja") return row.ja || value;
+    if (l === "zh") return row.zh || value;
+    return value;
+  }
+
+  /* ── decoding: URL-safe base64 + zlib inflate (DecompressionStream first, pure JS fallback) ── */
+  var decoder = (typeof TextDecoder !== "undefined") ? new TextDecoder("utf-8") : null;
+  function utf8(bytes) {
+    if (decoder) return decoder.decode(bytes);
+    var s = "", i = 0;
+    while (i < bytes.length) {
+      var c = bytes[i++];
+      if (c < 128) s += String.fromCharCode(c);
+      else if (c > 191 && c < 224) s += String.fromCharCode(((c - 192) << 6) | (bytes[i++] & 63));
+      else if (c > 223 && c < 240) s += String.fromCharCode(((c - 224) << 12) | ((bytes[i++] & 63) << 6) | (bytes[i++] & 63));
+      else { var cp = ((c & 7) << 18) | ((bytes[i++] & 63) << 12) | ((bytes[i++] & 63) << 6) | (bytes[i++] & 63); s += String.fromCharCode(0xd800 | ((cp - 0x10000) >> 10), 0xdc00 | ((cp - 0x10000) & 1023)); }
+    }
+    return s;
+  }
+  function b64ToBytes(s) {
+    s = s.replace(/[\s\u200b\ufeff]+/g, "").replace(/-/g, "+").replace(/_/g, "/");
+    if (/[^A-Za-z0-9+/=]/.test(s)) throw new Error("b64");
+    while (s.length % 4) s += "=";
+    var bin = atob(s);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function isZlib(b) {
+    return b.length > 2 && (b[0] & 15) === 8 && (((b[0] << 8) | b[1]) % 31) === 0 && (b[1] & 32) === 0;
+  }
+  var LBASE = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258];
+  var LEXT = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
+  var DBASE = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577];
+  var DEXT = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13];
+  function huffBuild(lengths) {
+    var counts = new Array(16), offs = new Array(16), max = 0, i, l;
+    for (i = 0; i < 16; i++) counts[i] = 0;
+    for (i = 0; i < lengths.length; i++) { l = lengths[i]; counts[l]++; if (l > max) max = l; }
+    counts[0] = 0;
+    var total = 0;
+    for (l = 1; l <= max; l++) { offs[l] = total; total += counts[l]; }
+    var symbols = new Array(total);
+    var cursor = offs.slice();
+    for (i = 0; i < lengths.length; i++) { l = lengths[i]; if (l) symbols[cursor[l]++] = i; }
+    return { counts: counts, symbols: symbols, max: max };
+  }
+  function inflateRaw(data, start) {
+    var pos = start || 0, bitbuf = 0, bitcnt = 0;
+    function bits(n) {
+      while (bitcnt < n) {
+        if (pos >= data.length) throw new Error("eof");
+        bitbuf |= data[pos++] << bitcnt;
+        bitcnt += 8;
+      }
+      var v = bitbuf & ((1 << n) - 1);
+      bitbuf >>>= n;
+      bitcnt -= n;
+      return v;
+    }
+    function sym(h) {
+      var code = 0, first = 0, index = 0, len, count;
+      for (len = 1; len <= h.max; len++) {
+        code |= bits(1);
+        count = h.counts[len];
+        if (code - first < count) return h.symbols[index + (code - first)];
+        index += count;
+        first = (first + count) << 1;
+        code <<= 1;
+      }
+      throw new Error("huff");
+    }
+    var cap = 65536, out = new Uint8Array(cap), olen = 0;
+    function ensure(n) {
+      if (olen + n > cap) {
+        while (cap < olen + n) cap *= 2;
+        var nb = new Uint8Array(cap);
+        nb.set(out.subarray(0, olen));
+        out = nb;
+      }
+    }
+    var LIT_FIX = null, DIST_FIX = huffBuild([5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]);
+    var last = 0, i, r;
+    while (!last) {
+      last = bits(1);
+      var type = bits(2);
+      if (type === 0) {
+        bitcnt = 0; bitbuf = 0;
+        if (pos + 4 > data.length) throw new Error("eof");
+        var LEN = data[pos] | (data[pos + 1] << 8);
+        pos += 4;
+        if (pos + LEN > data.length) throw new Error("eof");
+        ensure(LEN);
+        for (i = 0; i < LEN; i++) out[olen++] = data[pos + i];
+        pos += LEN;
+        continue;
+      }
+      var litH, distH;
+      if (type === 1) {
+        if (!LIT_FIX) {
+          var fl = new Array(288);
+          for (i = 0; i < 288; i++) fl[i] = (i < 144) ? 8 : (i < 256) ? 9 : (i < 280) ? 7 : 8;
+          LIT_FIX = huffBuild(fl);
+        }
+        litH = LIT_FIX; distH = DIST_FIX;
+      } else if (type === 2) {
+        var hlit = bits(5) + 257, hdist = bits(5) + 1, hclen = bits(4) + 4;
+        var order = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
+        var clen = new Array(19), j;
+        for (j = 0; j < 19; j++) clen[j] = 0;
+        for (j = 0; j < hclen; j++) clen[order[j]] = bits(3);
+        var ch = huffBuild(clen), lens = [], s;
+        while (lens.length < hlit + hdist) {
+          s = sym(ch);
+          if (s < 16) lens.push(s);
+          else if (s === 16) {
+            if (!lens.length) throw new Error("rep");
+            var prev = lens[lens.length - 1], rep = 3 + bits(2);
+            for (j = 0; j < rep; j++) lens.push(prev);
+          } else if (s === 17) {
+            var r17 = 3 + bits(3);
+            for (j = 0; j < r17; j++) lens.push(0);
+          } else {
+            var r18 = 11 + bits(7);
+            for (j = 0; j < r18; j++) lens.push(0);
+          }
+        }
+        litH = huffBuild(lens.slice(0, hlit));
+        distH = huffBuild(lens.slice(hlit));
+      } else {
+        throw new Error("type");
+      }
+      while (true) {
+        var code = sym(litH);
+        if (code < 256) { ensure(1); out[olen++] = code; }
+        else if (code === 256) break;
+        else {
+          var li = code - 257;
+          if (li >= LBASE.length) throw new Error("len");
+          var len = LBASE[li] + bits(LEXT[li]);
+          var ds = sym(distH);
+          var dist = DBASE[ds] + bits(DEXT[ds]);
+          if (dist > olen) throw new Error("dist");
+          ensure(len);
+          for (r = 0; r < len; r++) { out[olen] = out[olen - dist]; olen++; }
+        }
+      }
+    }
+    return out.subarray(0, olen);
+  }
+  function inflateZlib(bytes) {
+    var start = isZlib(bytes) ? 2 : 0;
+    if (bytes.length > 2 && (bytes[0] & 15) === 8 && (bytes[1] & 32)) start = 6;
+    return inflateRaw(bytes, start);
+  }
+  function tryStream(bytes, fmt) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var ds = new DecompressionStream(fmt);
+        var stream = new Blob([bytes]).stream().pipeThrough(ds);
+        new Response(stream).arrayBuffer().then(function (buf) { resolve(new Uint8Array(buf)); }, reject);
+      } catch (e) { reject(e); }
+    });
+  }
+  function decodeInput(raw) {
+    var s = String(raw === null || raw === undefined ? "" : raw).trim();
+    if (!s) return Promise.reject(new Error("empty"));
+    if (s.charAt(0) === "<" || s.indexOf("PathOfBuilding") >= 0 && s.indexOf("<") >= 0 && s.indexOf("<") < 400) {
+      return Promise.resolve(s);
+    }
+    var bytes;
+    try { bytes = b64ToBytes(s); } catch (e) { return Promise.reject(new Error("decode")); }
+    function fallback() {
+      try { return Promise.resolve(utf8(inflateZlib(bytes))); }
+      catch (e) { return Promise.reject(new Error("decode")); }
+    }
+    var hasNative = !state.noNative && typeof DecompressionStream !== "undefined" &&
+                    typeof Response !== "undefined" && typeof Blob !== "undefined";
+    if (!hasNative) return Promise.resolve().then(fallback);
+    var first = isZlib(bytes) ? "deflate" : "deflate-raw";
+    var second = isZlib(bytes) ? "deflate-raw" : "deflate";
+    return tryStream(bytes, first).then(function (u) { return utf8(u); }, function () {
+      return tryStream(bytes, second).then(function (u) { return utf8(u); }, fallback);
+    });
+  }
+
+  /* ── PoB2 XML parsing ── */
+  function parseItemText(text) {
+    var lines = String(text || "").split(/\r?\n/);
+    var i, rar = "NORMAL", ci = -1;
+    for (i = 0; i < lines.length; i++) {
+      var ln = lines[i].trim();
+      if (/^Rarity\s*:/i.test(ln)) { rar = ln.split(":").slice(1).join(":").trim().toUpperCase(); ci = i; break; }
+    }
+    if (ci < 0) return null;
+    var rest = [], k;
+    for (k = ci + 1; k < lines.length; k++) {
+      var t = lines[k].trim();
+      if (t && !/^-+$/.test(t)) rest.push(t);
+    }
+    var name = rest.shift() || "", base = "";
+    if (rar !== "NORMAL" && rest.length) base = rest.shift() || "";
+    while (rest.length && /^(Item Class|Crafted|Prefix|Suffix|Quality|LevelReq|Requires|Sockets|Item Level|Note|Rune|Enchant|ScourgeMod|Extras|Implicit|Explicit)\b/.test(rest[0])) {
+      if (/^Implicits\s*:/i.test(rest[0])) break;
+      rest.shift();
+    }
+    var implicits = 0, mods = [];
+    for (k = 0; k < rest.length; k++) {
+      var line = rest[k];
+      var m = line.match(/^Implicits\s*:\s*(\d+)/i);
+      if (m) { implicits = parseInt(m[1], 10) || 0; continue; }
+      if (/^[A-Za-z][A-Za-z ]{0,20}:\s/.test(line)) continue;
+      var cl = cleanText(line);
+      if (!cl) continue;
+      if (implicits > 0) { implicits--; continue; }
+      mods.push(cl);
+    }
+    return { rarity: rar, name: name, base: base, mods: mods };
+  }
+  function parseXml(xmlText) {
+    var doc = new DOMParser().parseFromString(xmlText, "application/xml");
+    var perr = doc.getElementsByTagName("parsererror");
+    var root = doc.documentElement;
+    if ((perr && perr.length) || !root || String(root.tagName).toLowerCase().indexOf("pathofbuilding") !== 0) {
+      throw new Error("xml");
+    }
+    var buildEl = root.getElementsByTagName("Build")[0];
+    var out = { level: 0, cls: "", asc: "", nodes: [], groups: [], items: {}, slots: {} };
+    if (buildEl) {
+      out.level = parseInt(buildEl.getAttribute("level") || buildEl.getAttribute("characterLevel") || "0", 10) || 0;
+      out.cls = buildEl.getAttribute("className") || "";
+      out.asc = buildEl.getAttribute("ascendClassName") || "";
+      if (out.asc === "None") out.asc = "";
+      var mainIdx = parseInt(buildEl.getAttribute("mainSocketGroup") || "0", 10) || 0;
+      out.mainIdx = mainIdx;
+    }
+    var specs = root.getElementsByTagName("Spec"), si, sj;
+    for (si = 0; si < specs.length; si++) {
+      var ns = (specs[si].getAttribute("nodes") || "").trim();
+      if (ns) {
+        var parts = ns.split(",");
+        for (sj = 0; sj < parts.length; sj++) {
+          var id = parts[sj].trim();
+          if (/^\d+$/.test(id)) out.nodes.push(id);
+        }
+        break;
+      }
+    }
+    var skillSet = root.getElementsByTagName("SkillSet")[0];
+    if (skillSet) {
+      var skillEls = skillSet.getElementsByTagName("Skill"), gi;
+      for (gi = 0; gi < skillEls.length; gi++) {
+        var sk = skillEls[gi];
+        if (sk.getAttribute("enabled") === "false") continue;
+        var gems = sk.getElementsByTagName("Gem"), gk;
+        var supports = [], actives = [];
+        for (gk = 0; gk < gems.length; gk++) {
+          var g = gems[gk];
+          if (g.getAttribute("enabled") === "false") continue;
+          var nm = cleanText(g.getAttribute("nameSpec") || g.getAttribute("skillId") || g.getAttribute("gemId") || "");
+          if (!nm) continue;
+          var sid = g.getAttribute("skillId") || "", gid = g.getAttribute("gemId") || "";
+          var isSup = g.getAttribute("support") === "true" || /^Support/.test(sid) || /Support/.test(gid);
+          var lv = parseInt(g.getAttribute("level") || "0", 10) || 0;
+          var q = parseInt(g.getAttribute("quality") || "0", 10) || 0;
+          if (isSup) supports.push({ name: nm, level: lv });
+          else actives.push({ name: nm, level: lv, quality: q });
+        }
+        for (gk = 0; gk < actives.length; gk++) {
+          out.groups.push({ active: actives[gk], supports: supports, main: (gi + 1) === out.mainIdx });
+        }
+      }
+    }
+    var itemEls = root.getElementsByTagName("Item"), ii;
+    for (ii = 0; ii < itemEls.length; ii++) {
+      var it = itemEls[ii];
+      var idAttr = it.getAttribute("id");
+      if (!idAttr) continue;
+      var parsed = parseItemText(it.textContent || "");
+      if (parsed) out.items[idAttr] = parsed;
+    }
+    var itemSets = root.getElementsByTagName("ItemSet"), chosen = null, is;
+    if (itemSets.length) {
+      var activeSetEl = root.getElementsByTagName("Items")[0];
+      var want = activeSetEl ? activeSetEl.getAttribute("activeItemSet") : "";
+      for (is = 0; is < itemSets.length; is++) {
+        if (itemSets[is].getAttribute("id") === want) { chosen = itemSets[is]; break; }
+      }
+      if (!chosen) chosen = itemSets[0];
+    }
+    if (chosen) {
+      var slots = chosen.getElementsByTagName("Slot"), sl;
+      for (sl = 0; sl < slots.length; sl++) {
+        var sname = slots[sl].getAttribute("name") || "";
+        var iid = slots[sl].getAttribute("itemId") || "0";
+        if (sname && iid !== "0" && out.items[iid]) out.slots[sname] = out.items[iid];
+      }
+    }
+    return out;
+  }
+
+  /* ── compare & render ── */
+  function mainGroup(b) {
+    for (var i = 0; i < b.groups.length; i++) if (b.groups[i].main) return b.groups[i];
+    return b.groups[0] || null;
+  }
+  function mainSkillName(b) {
+    var g = mainGroup(b);
+    return g ? g.active.name : T("pc.none");
+  }
+  function skillMap(b) {
+    var map = {}, order = [];
+    for (var i = 0; i < b.groups.length; i++) {
+      var g = b.groups[i];
+      var key = g.active.name.toLowerCase();
+      if (!map[key]) {
+        map[key] = { name: g.active.name, a: g, b: null };
+        order.push(key);
+      } else {
+        var row = map[key];
+        var names = {};
+        var j;
+        for (j = 0; j < row.a.supports.length; j++) names[row.a.supports[j].name.toLowerCase()] = 1;
+        for (j = 0; j < g.supports.length; j++) if (!names[g.supports[j].name.toLowerCase()]) row.a.supports.push(g.supports[j]);
+        if (g.main) row.a.main = true;
+      }
+    }
+    return { map: map, order: order };
+  }
+  function compareSkills(a, b) {
+    var ma = skillMap(a), mb = skillMap(b);
+    var keys = ma.order.slice();
+    for (var i = 0; i < mb.order.length; i++) if (keys.indexOf(mb.order[i]) < 0) keys.push(mb.order[i]);
+    var rows = [];
+    for (var k = 0; k < keys.length; k++) {
+      var key = keys[k];
+      var ga = ma.map[key] ? ma.map[key].a : null;
+      var gb = mb.map[key] ? mb.map[key].a : null;
+      var name = (ma.map[key] ? ma.map[key].name : mb.map[key].name) || key;
+      var sa = ga ? ga.supports.map(function (s) { return s.name; }) : [];
+      var sb = gb ? gb.supports.map(function (s) { return s.name; }) : [];
+      var setA = {}, setB = {}, j, same = false;
+      for (j = 0; j < sa.length; j++) setA[sa[j].toLowerCase()] = sa[j];
+      for (j = 0; j < sb.length; j++) setB[sb[j].toLowerCase()] = sb[j];
+      var ka = Object.keys(setA).sort(), kb = Object.keys(setB).sort();
+      same = ka.length === kb.length && ka.every(function (x, idx) { return x === kb[idx]; });
+      rows.push({ name: name, a: ga, b: gb, sa: sa, sb: sb, same: same, main: (ga && ga.main) || (gb && gb.main) });
+    }
+    return rows;
+  }
+  function majorNodesFor(ids, exclude, include) {
+    var map = window.POE2_POB_NODES || {};
+    var out = [];
+    for (var i = 0; i < ids.length; i++) {
+      var id = ids[i];
+      if (exclude && exclude[id]) continue;
+      if (include && !include[id]) continue;
+      var row = map[id];
+      if (!row) continue;
+      out.push({ id: id, name: row[0], kind: row[1] });
+    }
+    var pri = { 2: 0, 1: 1, 3: 2, 4: 3 };
+    out.sort(function (x, y) {
+      var d = (pri[x.kind] === undefined ? 9 : pri[x.kind]) - (pri[y.kind] === undefined ? 9 : pri[y.kind]);
+      return d !== 0 ? d : x.name.localeCompare(y.name);
+    });
+    return out;
+  }
+  function gearSlotsFor(a, b) {
+    var seen = {}, list = [];
+    var user = SLOT_KEYS.slice();
+    function add(s) {
+      if (!seen[s] && (a.slots[s] || b.slots[s])) { seen[s] = 1; list.push(s); }
+    }
+    for (var i = 0; i < user.length; i++) add(user[i]);
+    var extra = Object.keys(a.slots).concat(Object.keys(b.slots));
+    for (var j = 0; j < extra.length; j++) add(extra[j]);
+    return list;
+  }
+  function itemSame(x, y) {
+    if (!x && !y) return true;
+    if (!x || !y) return false;
+    if (x.name !== y.name || x.base !== y.base) return false;
+    if (x.mods.length !== y.mods.length) return false;
+    for (var i = 0; i < x.mods.length; i++) if (x.mods[i] !== y.mods[i]) return false;
+    return true;
+  }
+
+  function renderSummary(root, res) {
+    clear(root);
+    var tbl = el("table", "pob-table"), thead = el("thead"), tr = el("tr");
+    tr.appendChild(el("th", "", ""));
+    tr.appendChild(el("th", "", T("pc.sm.a")));
+    tr.appendChild(el("th", "", T("pc.sm.b")));
+    thead.appendChild(tr); tbl.appendChild(thead);
+    var tb = el("tbody");
+    function row(labelKey, va, vb) {
+      var r = el("tr");
+      r.appendChild(el("td", "pob-rowh", T(labelKey)));
+      r.appendChild(el("td", "", va));
+      r.appendChild(el("td", "", vb));
+      tb.appendChild(r);
+    }
+    var a = res.a, b = res.b;
+    row("pc.sm.class", locName("class", a.cls) || T("pc.none"), locName("class", b.cls) || T("pc.none"));
+    row("pc.sm.asc", a.asc ? locName("asc", a.asc) : T("pc.noAsc"), b.asc ? locName("asc", b.asc) : T("pc.noAsc"));
+    row("pc.sm.level", String(a.level || T("pc.none")), String(b.level || T("pc.none")));
+    row("pc.sm.main", mainSkillName(a), mainSkillName(b));
+    row("pc.sm.points", T("pc.points", { n: a.nodes.length }), T("pc.points", { n: b.nodes.length }));
+    row("pc.sm.groups", T("pc.points", { n: a.groups.length }), T("pc.points", { n: b.groups.length }));
+    tbl.appendChild(tb);
+    root.appendChild(tbl);
+  }
+
+  function nodeListBlock(titleKey, n, nodes) {
+    var box = el("div", "pob-treecol");
+    box.appendChild(el("h4", "pob-h", T(titleKey, { n: n })));
+    if (!nodes.length) { box.appendChild(el("p", "pob-empty", T("pc.tr.noMajor"))); return box; }
+    var ul = el("ul", "pob-nodes");
+    var lim = Math.min(nodes.length, MAJOR_LIMIT);
+    for (var i = 0; i < lim; i++) {
+      var li = el("li");
+      li.appendChild(el("span", "pob-kind k" + nodes[i].kind, T("pc.kind." + nodes[i].kind)));
+      li.appendChild(el("span", "pob-nname", nodes[i].name));
+      ul.appendChild(li);
+    }
+    box.appendChild(ul);
+    if (nodes.length > lim) box.appendChild(el("p", "pob-more", T("pc.tr.more", { n: nodes.length - lim })));
+    return box;
+  }
+  function renderTree(root, res) {
+    clear(root);
+    var setA = {}, setB = {}, i;
+    for (i = 0; i < res.a.nodes.length; i++) setA[res.a.nodes[i]] = 1;
+    for (i = 0; i < res.b.nodes.length; i++) setB[res.b.nodes[i]] = 1;
+    var common = {}, onlyA = {}, onlyB = {};
+    var ca = 0, cb = 0, cc = 0, xa = 0, xb = 0;
+    for (i = 0; i < res.a.nodes.length; i++) { var id = res.a.nodes[i]; if (setB[id]) { if (!common[id]) { common[id] = 1; cc++; } } else if (!onlyA[id]) { onlyA[id] = 1; xa++; } }
+    for (i = 0; i < res.b.nodes.length; i++) { var id2 = res.b.nodes[i]; if (!setA[id2] && !onlyB[id2]) { onlyB[id2] = 1; xb++; } }
+    var majA = majorNodesFor(res.a.nodes, setB, null);
+    var majB = majorNodesFor(res.b.nodes, setA, null);
+    var majC = majorNodesFor(res.a.nodes, null, common);
+    root.appendChild(el("p", "pob-treesum", T("pc.tr.summary", { a: res.a.nodes.length, b: res.b.nodes.length, c: cc, x: xa, y: xb })));
+    var grid = el("div", "pob-treecols");
+    grid.appendChild(nodeListBlock("pc.tr.headA", majA.length, majA));
+    grid.appendChild(nodeListBlock("pc.tr.headB", majB.length, majB));
+    grid.appendChild(nodeListBlock("pc.tr.headC", majC.length, majC));
+    root.appendChild(grid);
+    root.appendChild(el("p", "pob-note", T("pc.tr.note")));
+  }
+
+  function supportChips(list, otherSet) {
+    var wrap = el("div", "pob-sups");
+    if (!list.length) { wrap.appendChild(el("span", "pob-empty", T("pc.sk.none"))); return wrap; }
+    for (var i = 0; i < list.length; i++) {
+      var nm = (typeof list[i] === "string") ? list[i] : list[i].name;
+      var diff = otherSet && !otherSet[nm.toLowerCase()];
+      wrap.appendChild(el("span", "pob-sup" + (diff ? " diff" : ""), nm));
+    }
+    return wrap;
+  }
+  function renderSkills(root, res) {
+    clear(root);
+    var rows = compareSkills(res.a, res.b);
+    var tbl = el("table", "pob-table pob-sktable"), thead = el("thead"), tr = el("tr");
+    tr.appendChild(el("th", "", T("pc.sk.thSkill")));
+    tr.appendChild(el("th", "", T("pc.sk.thA")));
+    tr.appendChild(el("th", "", T("pc.sk.thB")));
+    thead.appendChild(tr); tbl.appendChild(thead);
+    var tb = el("tbody");
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i], r = el("tr", row.same ? "" : "pob-diff");
+      var td0 = el("td");
+      var nm = el("b", "", row.name);
+      td0.appendChild(nm);
+      if (row.main) td0.appendChild(el("span", "pob-tag main", T("pc.sk.main")));
+      if (!row.b) td0.appendChild(el("span", "pob-tag only", T("pc.sk.onlyA")));
+      if (!row.a) td0.appendChild(el("span", "pob-tag only", T("pc.sk.onlyB")));
+      var lv = "";
+      if (row.a) lv += "A Lv " + row.a.active.level;
+      if (row.a && row.b) lv += " · ";
+      if (row.b) lv += "B Lv " + row.b.active.level;
+      if (lv) td0.appendChild(el("small", "", lv));
+      r.appendChild(td0);
+      var setA = {}, setB = {}, j;
+      for (j = 0; j < row.sb.length; j++) setB[row.sb[j].toLowerCase()] = 1;
+      for (j = 0; j < row.sa.length; j++) setA[row.sa[j].toLowerCase()] = 1;
+      var tdA = el("td"); tdA.appendChild(row.a ? supportChips(row.a.supports, setB) : el("span", "pob-empty", T("pc.none"))); r.appendChild(tdA);
+      var tdB = el("td"); tdB.appendChild(row.b ? supportChips(row.b.supports, setA) : el("span", "pob-empty", T("pc.none"))); r.appendChild(tdB);
+      tb.appendChild(r);
+    }
+    tbl.appendChild(tb);
+    root.appendChild(tbl);
+    root.appendChild(el("p", "pob-note pob-tablenote", T("pc.sk.diffNote")));
+  }
+
+  function itemCell(item) {
+    if (!item) return el("span", "pob-empty", T("pc.gr.empty"));
+    var wrap = el("div", "pob-item");
+    var head = el("div", "pob-itemh");
+    head.appendChild(el("span", "pob-rar rar-" + String(item.rarity).toLowerCase(), T("pc.rar." + (item.rarity || "NORMAL"))));
+    head.appendChild(el("b", "", item.name || item.base));
+    wrap.appendChild(head);
+    if (item.base && item.base !== item.name) wrap.appendChild(el("small", "pob-base", item.base));
+    if (item.mods.length) {
+      var ul = el("ul", "pob-mods");
+      var lim = Math.min(item.mods.length, MOD_LIMIT);
+      for (var i = 0; i < lim; i++) ul.appendChild(el("li", "", item.mods[i]));
+      wrap.appendChild(ul);
+      if (item.mods.length > lim) wrap.appendChild(el("small", "pob-more", T("pc.gr.more", { n: item.mods.length - lim })));
+    }
+    return wrap;
+  }
+  function renderGear(root, res) {
+    clear(root);
+    var slots = gearSlotsFor(res.a, res.b);
+    var tbl = el("table", "pob-table pob-geartable"), thead = el("thead"), tr = el("tr");
+    tr.appendChild(el("th", "", T("pc.gr.thSlot")));
+    tr.appendChild(el("th", "", T("pc.gr.thA")));
+    tr.appendChild(el("th", "", T("pc.gr.thB")));
+    thead.appendChild(tr); tbl.appendChild(thead);
+    var tb = el("tbody");
+    for (var i = 0; i < slots.length; i++) {
+      var s = slots[i];
+      var r = el("tr", itemSame(res.a.slots[s], res.b.slots[s]) ? "" : "pob-diff");
+      var key = SLOT_NAMES[s];
+      r.appendChild(el("td", "pob-rowh", key ? T(key) : s));
+      var tdA = el("td"); tdA.appendChild(itemCell(res.a.slots[s])); r.appendChild(tdA);
+      var tdB = el("td"); tdB.appendChild(itemCell(res.b.slots[s])); r.appendChild(tdB);
+      tb.appendChild(r);
+    }
+    tbl.appendChild(tb);
+    root.appendChild(tbl);
+    root.appendChild(el("p", "pob-note pob-tablenote", T("pc.gr.note")));
+  }
+
+  function buildPrompt(res) {
+    var lines = [];
+    lines.push(T("pc.pr.title"));
+    lines.push(T("pc.pr.a", { cls: locName("class", res.a.cls) || "-", asc: res.a.asc ? locName("asc", res.a.asc) : "-", lv: res.a.level || "-", main: mainSkillName(res.a), pts: res.a.nodes.length }));
+    lines.push(T("pc.pr.b", { cls: locName("class", res.b.cls) || "-", asc: res.b.asc ? locName("asc", res.b.asc) : "-", lv: res.b.level || "-", main: mainSkillName(res.b), pts: res.b.nodes.length }));
+    var setA = {}, setB = {}, i;
+    for (i = 0; i < res.a.nodes.length; i++) setA[res.a.nodes[i]] = 1;
+    for (i = 0; i < res.b.nodes.length; i++) setB[res.b.nodes[i]] = 1;
+    var common = {}, onlyA = {}, onlyB = {};
+    var cc = 0, xa = 0, xb = 0;
+    for (i = 0; i < res.a.nodes.length; i++) { var id = res.a.nodes[i]; if (setB[id]) { if (!common[id]) { common[id] = 1; cc++; } } else if (!onlyA[id]) { onlyA[id] = 1; xa++; } }
+    for (i = 0; i < res.b.nodes.length; i++) { var id2 = res.b.nodes[i]; if (!setA[id2] && !onlyB[id2]) { onlyB[id2] = 1; xb++; } }
+    lines.push(T("pc.pr.tree", { a: res.a.nodes.length, b: res.b.nodes.length, c: cc, x: xa, y: xb }));
+    var majA = majorNodesFor(res.a.nodes, setB, null);
+    var majB = majorNodesFor(res.b.nodes, setA, null);
+    if (majA.length) lines.push(T("pc.pr.treeA", { list: majA.slice(0, 10).map(function (x) { return x.name; }).join(", ") + (majA.length > 10 ? " …" : "") }));
+    if (majB.length) lines.push(T("pc.pr.treeB", { list: majB.slice(0, 10).map(function (x) { return x.name; }).join(", ") + (majB.length > 10 ? " …" : "") }));
+    lines.push(T("pc.pr.skills"));
+    var srows = compareSkills(res.a, res.b), anyS = false;
+    for (i = 0; i < srows.length; i++) {
+      var r = srows[i];
+      if (r.same) continue;
+      anyS = true;
+      var sa = r.sa.length ? r.sa.join(", ") : T("pc.sk.none");
+      var sb = r.sb.length ? r.sb.join(", ") : T("pc.sk.none");
+      if (r.a && r.b) lines.push(T("pc.pr.skillDiff", { skill: r.name, a: sa, b: sb }));
+      else if (r.a) lines.push(T("pc.pr.skillOnlyA", { skill: r.name, a: sa }));
+      else lines.push(T("pc.pr.skillOnlyB", { skill: r.name, b: sb }));
+    }
+    if (!anyS) lines.push("  " + T("pc.pr.none"));
+    lines.push(T("pc.pr.gear"));
+    var slots = gearSlotsFor(res.a, res.b), anyG = false;
+    for (i = 0; i < slots.length; i++) {
+      var s = slots[i];
+      var ia = res.a.slots[s], ib = res.b.slots[s];
+      if (itemSame(ia, ib)) continue;
+      anyG = true;
+      var key = SLOT_NAMES[s];
+      var sn = key ? T(key) : s;
+      var ta = ia ? (ia.name || ia.base) + " (" + T("pc.rar." + (ia.rarity || "NORMAL")) + ")" : T("pc.pr.empty");
+      var tb2 = ib ? (ib.name || ib.base) + " (" + T("pc.rar." + (ib.rarity || "NORMAL")) + ")" : T("pc.pr.empty");
+      lines.push(T("pc.pr.gearLine", { slot: sn, a: ta, b: tb2 }));
+    }
+    if (!anyG) lines.push("  " + T("pc.pr.none"));
+    lines.push("");
+    lines.push(T("pc.pr.ask"));
+    return lines.join("\n");
+  }
+
+  function renderResult() {
+    var res = state.result;
+    if (!res) return;
+    renderSummary(document.getElementById("pob-summary"), res);
+    renderTree(document.getElementById("pob-tree"), res);
+    renderSkills(document.getElementById("pob-skills"), res);
+    renderGear(document.getElementById("pob-gear"), res);
+    document.getElementById("pob-prompt").value = buildPrompt(res);
+    document.getElementById("pob-copy-status").textContent = "";
+    document.getElementById("pob-copy-status").className = "pob-status";
+  }
+  function setStatus(text, isErr) {
+    var elS = document.getElementById("pob-status");
+    if (!elS) return;
+    elS.textContent = text;
+    elS.className = "pob-status" + (isErr ? " err" : (text ? " ok" : ""));
+  }
+  function refreshStatus() {
+    if (state.statusText !== undefined) { setStatus(state.statusText, state.statusErr); return; }
+    setStatus(T(state.statusKey, state.statusVars), state.statusErr);
+  }
+
+  function runCompare() {
+    var taA = document.getElementById("pob-a"), taB = document.getElementById("pob-b");
+    var rawA = taA.value, rawB = taB.value;
+    var resEl = document.getElementById("pob-result");
+    if (!String(rawA || "").trim() || !String(rawB || "").trim()) {
+      state.statusText = T("pc.status.empty");
+      state.statusErr = true;
+      state.statusKey = null;
+      refreshStatus();
+      return Promise.resolve(null);
+    }
+    var btn = document.getElementById("pob-compare");
+    btn.disabled = true;
+    setStatus(T("pc.status.busy"), false);
+    function loadOne(raw, side) {
+      return decodeInput(raw).then(parseXml).then(function (b) { return b; }, function (e) {
+        var code = (e && e.message === "xml") ? "pc.status.xml" : "pc.status.decode";
+        var err = new Error(side + ":" + code);
+        err.side = side; err.key = code;
+        throw err;
+      });
+    }
+    return Promise.all([loadOne(rawA, "A"), loadOne(rawB, "B")]).then(function (list) {
+      btn.disabled = false;
+      state.result = { a: list[0], b: list[1] };
+      state.statusKey = "pc.status.ok";
+      state.statusVars = { a: list[0].nodes.length, b: list[1].nodes.length };
+      state.statusText = undefined;
+      state.statusErr = false;
+      resEl.hidden = false;
+      renderResult();
+      refreshStatus();
+      return state.result;
+    }, function (err) {
+      btn.disabled = false;
+      state.result = null;
+      resEl.hidden = true;
+      var sideKey = (err && err.side === "B") ? "pc.status.badB" : "pc.status.badA";
+      state.statusText = T(sideKey) + T((err && err.key) || "pc.status.decode");
+      state.statusKey = null;
+      state.statusErr = true;
+      refreshStatus();
+      return null;
+    });
+  }
+  function loadSample() {
+    var taA = document.getElementById("pob-a"), taB = document.getElementById("pob-b");
+    taA.value = SAMPLE_A;
+    taB.value = SAMPLE_B;
+    return runCompare().then(function (res) {
+      if (res) {
+        state.statusText = undefined;
+        state.statusKey = "pc.status.sample";
+        state.statusVars = null;
+        state.statusErr = false;
+        refreshStatus();
+      }
+      return res;
+    });
+  }
+  function clearAll() {
+    document.getElementById("pob-a").value = "";
+    document.getElementById("pob-b").value = "";
+    document.getElementById("pob-result").hidden = true;
+    state.result = null;
+    state.statusKey = "pc.status.idle";
+    state.statusVars = null;
+    state.statusText = undefined;
+    state.statusErr = false;
+    refreshStatus();
+  }
+  function legacyCopy(ta) {
+    try {
+      ta.focus();
+      ta.select();
+      var ok = document.execCommand("copy");
+      ta.setSelectionRange(0, 0);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyPrompt() {
+    var ta = document.getElementById("pob-prompt");
+    var out = document.getElementById("pob-copy-status");
+    if (!ta || !ta.value) return;
+    function done(ok) {
+      out.textContent = T(ok ? "pc.copied" : "pc.copyFail");
+      out.className = "pob-status " + (ok ? "ok" : "err");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ta.value).then(function () { done(true); }, function () { done(legacyCopy(ta)); });
+    } else {
+      done(legacyCopy(ta));
+    }
+  }
+
+  function boot() {
+    var P = window.POE2;
+    if (!P) return;
+    document.getElementById("pob-compare").addEventListener("click", function () { runCompare(); });
+    document.getElementById("pob-sample").addEventListener("click", function () { loadSample(); });
+    document.getElementById("pob-clear").addEventListener("click", function () { clearAll(); });
+    document.getElementById("pob-copy").addEventListener("click", copyPrompt);
+    refreshStatus();
+    if (P.onChange) P.onChange(function () {
+      state.statusText = undefined;
+      if (state.result) renderResult();
+      refreshStatus();
+    });
+  }
+
+  window.POE2_POB = {
+    decodeInput: decodeInput,
+    parseXml: parseXml,
+    parseItemText: parseItemText,
+    runCompare: runCompare,
+    loadSample: loadSample,
+    setNoNative: function (v) { state.noNative = !!v; },
+    inflateZlib: inflateZlib,
+    getPrompt: function () { return document.getElementById("pob-prompt").value; },
+    getState: function () { return state; }
+  };
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<footer>
+  <div class="wrap">
+    <nav class="pages" aria-label="사이트 페이지" data-i18n-aria="nav.footAria">
+      <a href="./index.html" data-i18n="nav.home">홈 · 30초 추천</a>
+      <a href="./starter-builds.html" data-i18n="nav.builds">스타터 티어</a>
+      <a href="./spirit-guide.html" data-i18n="nav.spirit">정신력 100</a>
+      <a href="./act-survival.html" data-i18n="nav.act">액트 막힘</a>
+      <a href="./ascendancy-trials.html" data-i18n="nav.trials">전직 시험</a>
+      <a href="./currency-crafting.html" data-i18n="nav.currency">화폐 가이드</a>
+      <a href="./defense-calculator.html" data-i18n="nav.defense">저항 계산기</a>
+      <a href="./pob-compare.html" data-i18n="nav.pob">빌드 비교</a>
+      <a href="./about.html" data-i18n="nav.about">소개</a>
+      <a href="./privacy.html" data-i18n="nav.privacy">개인정보처리방침</a>
+    </nav>
+    <h4>SOURCES</h4>
+    <div class="links">
+      <a href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2" target="_blank" rel="noopener nofollow" data-i18n="pob-compare.src1">Path of Building Community (PoE2) — GitHub</a>
+      <a href="https://poe.ninja/ko/poe2/builds/conquerorsofwraeclast" target="_blank" rel="noopener nofollow" data-i18n="pob-compare.src2">poe.ninja POE2 빌드 (가져오기 코드)</a>
+      <a href="https://www.pathofexile.com/passive-skill-tree" target="_blank" rel="noopener nofollow" data-i18n="pob-compare.src3">GGG 공식 패시브 트리</a>
+      <a href="https://poe2db.tw/" target="_blank" rel="noopener nofollow" data-i18n="pob-compare.src4">PoE2DB</a>
+      <a href="https://mobalytics.gg/poe-2" target="_blank" rel="noopener nofollow" data-i18n="pob-compare.src5">Mobalytics</a>
+    </div>
+    <p data-i18n="pob-compare.foot">데이터 기준: 패치 1.0.0c (Hotfix 5) · 2026-12-21. PoB2 공유 코드 해독(URL-safe Base64 + zlib)과 XML 파싱은 모두 브라우저에서 처리하며, 패시브 노드 이름은 GGG 공식 1.0.0 트리 데이터를 기준으로 표시합니다.</p>
+    <p class="sig" data-i18n="foot.sig">엑자일의 정복자들 리그 · 첫 캐릭터를 위한 카드</p>
+  </div>
+</footer>
+</body>
+</html>
