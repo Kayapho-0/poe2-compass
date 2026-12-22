@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="farming-guide.title">POE2 1.0 한국식 쌀먹 가이드 — 화폐 파밍 루트 12종·순수익 계산기 | POE2 입문 나침반</title>
+<meta name="description" data-i18n-content="farming-guide.desc" content="패스 오브 엑자일 2 1.0(1.0.0c) 화폐 파밍 가이드. 대탐험·심연·의식·환영·균열·보스 러시·시련·크래프팅·플리핑 등 자본별 파밍 루트 12종, 시간당 순수익·ROI·손익분기 계산기와 런 기록, 거래소 골드 수수료와 가격·정산 팁, 흔한 함정 5가지.">
+<meta name="theme-color" content="#12100d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="Y326fFnNPCX1C-b8WJOAD9W-u5FisNqVxiM7HN39fFc" />
+<meta name="google-adsense-account" content="ca-pub-8540178118395444">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8540178118395444" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://poe2-compass.pages.dev/farming-guide">
+<link rel="alternate" hreflang="ko" href="https://poe2-compass.pages.dev/farming-guide?lang=ko">
+<link rel="alternate" hreflang="en" href="https://poe2-compass.pages.dev/farming-guide?lang=en">
+<link rel="alternate" hreflang="ja" href="https://poe2-compass.pages.dev/farming-guide?lang=ja">
+<link rel="alternate" hreflang="zh-Hans" href="https://poe2-compass.pages.dev/farming-guide?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://poe2-compass.pages.dev/farming-guide">
+<link rel="stylesheet" href="./assets/site.css">
+<meta property="og:image" content="https://poe2-compass.pages.dev/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="POE2 1.0 한국식 쌀먹 가이드 — 화폐 파밍 루트 12종·순수익 계산기 | POE2 입문 나침반">
+<meta name="twitter:description" content="패스 오브 엑자일 2 1.0(1.0.0c) 화폐 파밍 가이드. 대탐험·심연·의식·환영·균열·보스 러시·시련·크래프팅·플리핑 등 자본별 파밍 루트 12종, 시간당 순수익·ROI·손익분기 계산기와 런 기록, 거래소 골드 수수료와 가격·정산 팁, 흔한 함정 5가지.">
+<meta name="twitter:image" content="https://poe2-compass.pages.dev/og.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="POE2 입문 나침반">
+<meta property="og:title" content="POE2 1.0 한국식 쌀먹 가이드 — 화폐 파밍 루트 12종·순수익 계산기 | POE2 입문 나침반">
+<meta property="og:description" content="패스 오브 엑자일 2 1.0(1.0.0c) 화폐 파밍 가이드. 대탐험·심연·의식·환영·균열·보스 러시·시련·크래프팅·플리핑 등 자본별 파밍 루트 12종, 시간당 순수익·ROI·손익분기 계산기와 런 기록, 거래소 골드 수수료와 가격·정산 팁, 흔한 함정 5가지.">
+<meta property="og:url" content="https://poe2-compass.pages.dev/farming-guide">
+<script src="./assets/i18n/farming-guide.js" defer></script>
+<script src="./assets/lang.js" defer></script>
+</head>
+<body data-page="farming-guide">
+<a class="skip" href="#main" data-i18n="skip">본문으로</a>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="kicker"><span class="dot"></span><span data-i18n="kicker">PATH OF EXILE 2 · 패치 1.0.0c (Hotfix 5)</span>
+      <div class="langsw" role="group" aria-label="Language">
+        <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="ja" aria-pressed="false">JA</button>
+        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+    <a class="brand" href="./index.html" data-i18n-html="brand">POE2 <em>입문 나침반</em></a>
+    <p class="lede" data-i18n="farming-guide.lede">무엇을 돌려야 화폐가 쌓이는지. 자본별 파밍 루트 12종과 순수익 계산기, 거래소·정산 실전 팁까지 한 페이지에.</p>
+    <div class="chips">
+      <span class="chip" data-i18n-html="farming-guide.chip1">파밍 루트 <b class="num">12</b>종</span>
+      <span class="chip" data-i18n-html="farming-guide.chip2">순수익 <b class="num">계산기</b> + 런 로그</span>
+      <span class="chip hot" data-i18n-html="farming-guide.chip3">2026-12-22 기준</span>
+    </div>
+  </div>
+</header>
+
+<nav class="site" aria-label="사이트 메뉴" data-i18n-aria="nav.aria">
+  <div class="inner">
+    <a href="./index.html" data-nav="index" data-i18n="nav.home">홈 · 30초 추천</a>
+    <a href="./starter-builds.html" data-nav="starter-builds" data-i18n="nav.builds">스타터 티어</a>
+    <a href="./campaign-guide.html" data-nav="campaign-guide" data-i18n="nav.campaign">캠페인 공략</a>
+    <a href="./uniques-db.html" data-nav="uniques-db" data-i18n="nav.uniques">유니크 DB</a>
+    <a href="./ascendancy-trials.html" data-nav="ascendancy-trials" data-i18n="nav.trials">전직 시험</a>
+    <details class="nav-more"><summary data-i18n="nav.guides">가이드</summary>
+      <div class="pop">
+        <a href="./spirit-guide.html" data-nav="spirit-guide" data-i18n="nav.spirit">정신력 100</a>
+        <a href="./act-survival.html" data-nav="act-survival" data-i18n="nav.act">액트 막힘</a>
+        <a href="./currency-crafting.html" data-nav="currency-crafting" data-i18n="nav.currency">화폐 가이드</a>
+        <a href="./farming-guide.html" data-nav="farming-guide" aria-current="page" data-i18n="nav.farming">쌀먹 가이드</a>
+      </div>
+    </details>
+    <details class="nav-more"><summary data-i18n="nav.tools">도구</summary>
+      <div class="pop">
+        <a href="./defense-calculator.html" data-nav="defense-calculator" data-i18n="nav.defense">저항 계산기</a>
+        <a href="./pob-compare.html" data-nav="pob-compare" data-i18n="nav.pob">빌드 비교</a>
+      </div>
+    </details>
+    <a href="./about.html" data-nav="about" data-i18n="nav.about">소개</a>
+  </div>
+</nav>
+
+
+<main class="wrap" id="main">
+
+  <h1 data-i18n-html="fg.h11" class="page">POE2 <em>한국식 쌀먹 가이드</em> — 1.0 화폐 파밍·효율 총정리</h1>
+  <p data-i18n-html="fg.p1" class="pmeta">기준 패치 1.0.0c (Hotfix 5) · 2026-12-22 · 커뮤니티 공개 자료 교차 정리</p>
+
+  <div class="prose">
+    <p class="lead" data-i18n-html="fg.hero.lead">1.0 '레이클라스트의 정복자들'에서 무엇을 돌려야 화폐가 쌓이는지, <b>자본별 파밍 루트 12종</b>과 <b>내 순수익 계산기</b>, <b>거래소·정산 실전 팁</b>까지 한 페이지에 정리했습니다.</p>
+    <p data-i18n-html="fg.hero.p2">여기서 "쌀먹"은 현금을 버는 행위가 아니라 <b>인게임 화폐를 효율적으로 모으는 일</b>을 뜻합니다. 화폐를 모으고, 투자비와 수수료를 빼고, 남는 시간당 수익을 계산하는 순서입니다.</p>
+    <div class="warn" data-i18n-html="fg.hero.rmt"><b>현금 거래(RMT)는 다루지 않습니다</b> — <span>현금 거래(RMT)는 계정 정지 위험이 있어 다루지 않으며, 순수 인게임 화폐 파밍·거래 효율 정리입니다.</span></div>
+  </div>
+
+  <div class="kpigrid fg-topkpi">
+    <div class="kpi"><span class="kl" data-i18n="fg.kpi1l">DIVINE / EXALTED</span><span class="kv num">≈ 300<small>Ex</small></span><span class="ks" data-i18n="fg.kpi1s">2026-12-22 · 24시간 295~325 Ex</span></div>
+    <div class="kpi up"><span class="kl" data-i18n="fg.kpi2l">TOP FARM</span><span class="kv num">S</span><span class="ks" data-i18n="fg.kpi2s">대탐험 화폐 상자 · Maxroll·Kami Labs</span></div>
+    <div class="kpi"><span class="kl" data-i18n="fg.kpi3l">FARM ROUTES</span><span class="kv num">12</span><span class="ks" data-i18n="fg.kpi3s">무자본 2 · 저자본 3 · 중자본 3 · 고자본 2 · 거래 2</span></div>
+    <div class="kpi hot"><span class="kl" data-i18n="fg.kpi4l">DATA BASIS</span><span class="kv num">1.0.0c</span><span class="ks">Hotfix 5 · 2026-12-22</span></div>
+  </div>
+
+  <div class="panel tight">
+    <p class="fg-notice" data-i18n-html="fg.hero.notice"><b>정직 고지</b> — 아래 등급과 수치는 2026-12-22 기준 공개 티어리스트·가이드와 창작자 보고를 모은 <b>추정치</b>입니다. 시간당 Divine 수치는 빌드 속도·투자금·시장 변동에 따라 크게 달라지고, 창작자 개인 주장은 보장이 아닙니다. 거래 전 화폐 거래소 시세를 꼭 확인하세요.</p>
+    <div class="toc fg-anchors" aria-label="빠른 이동" data-i18n-aria="fg.anchors.aria">
+      <a href="#routes" data-i18n="fg.anchor.routes">자본별 전략</a>
+      <a href="#calc" data-i18n="fg.anchor.calc">효율 계산기</a>
+      <a href="#trade" data-i18n="fg.anchor.trade">거래·정산 팁</a>
+      <a href="#traps" data-i18n="fg.anchor.traps">흔한 함정</a>
+      <a href="#faq" data-i18n="fg.anchor.faq">FAQ</a>
+    </div>
+  </div>
+
+  <!-- ══════════ 1. FARM ROUTES EXPLORER ══════════ -->
+  <div class="rule"><span>FARM ROUTES · 12</span></div>
+  <h2 data-i18n-html="fg.h21" class="sec" id="routes">자본별 파밍 전략 비교 탐색기</h2>
+  <div class="prose">
+    <p data-i18n-html="fg.routes.intro">무자본·입문부터 고자본, 크래프팅·거래까지 <b>실전 루트 12종</b>을 한 카드씩 정리했습니다. 자본 구간 칩으로 좁히거나, 콘텐츠·드롭·빌드 이름으로 검색해 보세요.</p>
+    <p data-i18n-html="fg.routes.grades"><b>기대 효율 등급</b>은 커뮤니티 티어리스트 기준입니다. <b>S</b> 주류 리스트 상위 · <b>A</b> 추천 · <b>B</b> 조건부 · <b>C</b> 성장·특수용 — 등급이 낮아도 내 빌드에 맞으면 더 잘 돌립니다.</p>
+  </div>
+
+  <div class="panel tight fg-explorer" id="fg-explorer">
+    <div class="fg-bar">
+      <div class="fg-chips" role="group" aria-label="자본 구간 필터" data-i18n-aria="fg.filter.aria">
+        <button type="button" class="fg-chip" data-cap="all" aria-pressed="true" data-i18n="fg.filter.all">전체</button>
+        <button type="button" class="fg-chip" data-cap="zero" aria-pressed="false" data-i18n="fg.filter.zero">무자본·입문</button>
+        <button type="button" class="fg-chip" data-cap="low" aria-pressed="false" data-i18n="fg.filter.low">저자본</button>
+        <button type="button" class="fg-chip" data-cap="mid" aria-pressed="false" data-i18n="fg.filter.mid">중자본</button>
+        <button type="button" class="fg-chip" data-cap="high" aria-pressed="false" data-i18n="fg.filter.high">고자본</button>
+        <button type="button" class="fg-chip" data-cap="trade" aria-pressed="false" data-i18n="fg.filter.trade">크래프팅·거래</button>
+      </div>
+      <input id="fg-search" class="fg-search" type="search" autocomplete="off" placeholder="전략·드롭·빌드 검색 (예: 대탐험, 디바인, 보스)" data-i18n-ph="fg.search.ph" aria-label="전략 검색" data-i18n-aria="fg.search.aria">
+    </div>
+    <div class="fg-meta"><span id="fg-count" data-i18n="fg.count.init">전체 12개 전략</span><span class="fg-hint" data-i18n="fg.sortNote">등급은 2026-12-22 기준 커뮤니티 추정치입니다.</span></div>
+
+    <div class="fg-grid" id="fg-grid">
+
+      <!-- 01 -->
+      <article class="fg-card" data-cap="zero" data-grade="S" data-search="대탐험 grand expedition 화폐 상자 chest run 연금술 alch T15 경로석 waystone 도리아니 doryani 잔류물 remnant 탐험 일지 logbook 디바인 divine 엑잘 exalted 무자본 입문">
+        <div class="fg-head">
+          <span class="fg-rank num">01</span>
+          <div class="fg-t"><h3 data-i18n="fg.c1.name">대탐험 화폐 상자 연금술 파밍</h3><small>Grand Expedition · Chest Run</small></div>
+          <span class="fg-grade"><b>S</b><small data-i18n="fg.grade.label">기대 효율</small></span>
+        </div>
+        <div class="fg-tags">
+          <span class="fg-tag cap" data-i18n="fg.filter.zero">무자본·입문</span>
+          <span class="fg-tag" data-i18n="fg.c1.inv">초기 투자: T15 경로석 + 연금술의 오브 (서판 없음)</span>
+          <span class="fg-tag" data-i18n="fg.c1.build">빌드: 아무 클리어 빌드 · 이동 속도가 빠를수록 유리</span>
+        </div>
+        <div class="fg-line"><b data-i18n="fg.lbl.drops">핵심 드롭</b><span data-i18n="fg.c1.drops">화폐 상자에서 나오는 신성한 오브(디바인)·엑잘티드 오브, 탐험 일지, 상위·완벽 등급 화폐.</span></div>
+        <ul class="fg-tips">
+          <li data-i18n="fg.c1.tip1">폭발물은 화폐 상자에서 상자로만 이어 터뜨리고, 지도를 끝까지 청소하지 말고 다음 지도로 넘어갑니다.</li>
+          <li data-i18n="fg.c1.tip2">아틀라스 대가는 부활 1회를 주는 도리아니. 메인 트리는 상자 화폐 20%·아이템 희귀도 노드를 먼저 찍습니다.</li>
+          <li data-i18n="fg.c1.tip3">희귀도는 장비가 아니라 경로석·지역에 싣습니다. 상자에도 지역 희귀도가 적용되기 때문입니다.</li>
+        </ul>
+        <div class="fg-risk"><b data-i18n="fg.lbl.risk">리스크·단점</b><span data-i18n="fg.c1.risk">T15 경로석과 대탐험 개방(킹스마치 폐허 퀘스트·탐험 패시브)이 먼저 필요합니다. 리그가 지나 화폐 값이 내리면 수익도 함께 줄어듭니다.</span></div>
+        <p class="fg-basis" data-i18n="fg.c1.basis">근거: Maxroll(12-17) S · Kami Labs(12-20) S · ConquestCapped(12-13) S. 알려진 보고: 3~4시간에 디바인 20개 이상 (Fubgun, 리그 2일차 · 제작자 개인 주장, 보장 아님). 8~10 Divine/h 보고(Magicky, 12-13)도 있습니다.</p>
+      </article>
+
+      <!-- 02 -->
+      <article class="fg-card" data-cap="zero" data-grade="C" data-search="초반 정착 저티어 지도 low tier waystone mapping 경로석 캠페인 직후 엑잘 연금술 바알 베이스 무자본 입문">
+        <div class="fg-head">
+          <span class="fg-rank num">02</span>
+          <div class="fg-t"><h3 data-i18n="fg.c2.name">초반 정착형 저티어 맵 파밍</h3><small>Early Mapping · Tier 1–10</small></div>
+          <span class="fg-grade c"><b>C</b><small data-i18n="fg.grade.label">기대 효율</small></span>
+        </div>
+        <div class="fg-tags">
+          <span class="fg-tag cap" data-i18n="fg.filter.zero">무자본·입문</span>
+          <span class="fg-tag" data-i18n="fg.c2.inv">초기 투자: 거의 없음 · 드롭된 경로석 + 연금술의 오브</span>
+          <span class="fg-tag" data-i18n="fg.c2.build">빌드: 캠페인을 막 끝낸 빌드 · 안 죽는 것이 우선</span>
+        </div>
+        <div class="fg-line"><b data-i18n="fg.lbl.drops">핵심 드롭</b><span data-i18n="fg.c2.drops">엑잘티드·연금술·바알 오브, 경로석·서판, 저등급 베이스와 유니크 일부.</span></div>
+        <ul class="fg-tips">
+          <li data-i18n="fg.c2.tip1">죽지 않고 도는 가장 높은 등급부터 도세요. 지도 완료가 다음 경로석과 아틀라스 포인트로 이어집니다.</li>
+          <li data-i18n="fg.c2.tip2">캠페인 직후에는 수익보다 아틀라스 진행(요새 아이콘 지도·퀘스트 목표)이 먼저입니다.</li>
+          <li data-i18n="fg.c2.tip3">경로석 풀이 마르면 도리아니 상점과 같은 등급 3장을 조합하는 포지마스터 작업대를 기억하세요.</li>
+        </ul>
+        <div class="fg-risk"><b data-i18n="fg.lbl.risk">리스크·단점</b><span data-i18n="fg.c2.risk">저티어 지도는 드롭 풀이 좁고 상위·완벽 등급 화폐가 나오지 않아 시간당 수익은 낮습니다. T15를 안정적으로 돌 수 있게 되면 미련 없이 넘어가세요.</span></div>
+        <p class="fg-basis" data-i18n="fg.c2.basis">근거: poefarm 아틀라스 개요(12-11) · 177shop 아틀라스 입문(12-12). 등급별 수익 통계는 없음 — 성장 구간용 루트입니다.</p>
+      </article>
+
+      <!-- 03 -->
+      <article class="fg-card" data-cap="low" data-grade="A" data-search="심연 abyss 울라만 ulaman 아마나무 amanamu 빛의 징조 omen of light 징조 턱뼈 뼈 화폐 상자 심연 서판 저자본">
+        <div class="fg-head">
+          <span class="fg-rank num">03</span>
+          <div class="fg-t"><h3 data-i18n="fg.c3.name">심연 화폐 상자 · 빛의 징조</h3><small>Abyss · Ulaman / Amanamu</small></div>
+          <span class="fg-grade a"><b>A</b><small data-i18n="fg.grade.label">기대 효율</small></span>
+        </div>
+        <div class="fg-tags">
+          <span class="fg-tag cap" data-i18n="fg.filter.low">저자본</span>
+          <span class="fg-tag" data-i18n="fg.c3.inv">초기 투자: T15+ 경로석 6옵션·타락 + 심연 서판</span>
+          <span class="fg-tag" data-i18n="fg.c3.build">빌드: 광역 클리어가 빠른 빌드 · 화염·점화 대비</span>
+        </div>
+        <div class="fg-line"><b data-i18n="fg.lbl.drops">핵심 드롭</b><span data-i18n="fg.c3.drops">빛의 징조·심연의 메아리 징조, 고대 턱뼈·보존된 뼈, 울라만 화폐 상자, 우물의 심장.</span></div>
+        <ul class="fg-tips">
+          <li data-i18n="fg.c3.tip1">세력은 울라만을 골라 '이상한 혐오감'을 찍으면 화폐 상자가 확정됩니다. 한 방을 노리면 아마나무입니다.</li>
+          <li data-i18n="fg.c3.tip2">심연 서판은 '심연 몬스터가 심연 속성을 가질 확률' 접미어가 핵심입니다. 심연 지하 확률 옵션도 함께 봅니다.</li>
+          <li data-i18n="fg.c3.tip3">아마나무 연기 구름 안에서 잡으면 낮은 등급 징조로 고정됩니다. 희귀 몬스터는 구름 밖으로 끌어내서 잡으세요.</li>
+        </ul>
+        <div class="fg-risk"><b data-i18n="fg.lbl.risk">리스크·단점</b><span data-i18n="fg.c3.risk">심연 몬스터의 화염·점화 피해가 세고, 1.0에서 심연 징조 기본 확률이 낮아져 수량 스케일로 바뀌었습니다. 빌드가 약하면 A~B 등급 사이를 오갑니다.</span></div>
+        <p class="fg-basis" data-i18n="fg.c3.basis">근거: Maxroll(12-17) A · Kami Labs(12-20) A · ConquestCapped(12-13) S. 알려진 보고: 징조·턱뼈·화폐 상자 조합으로 꾸준한 디바인 수입(제작자 보고, 시간당 수치 비공개).</p>
+      </article>
+
+      <!-- 04 -->
+      <article class="fg-card" data-cap="low" data-grade="B" data-search="혼돈의 시련 trial of chaos 트라이얼마스터 trialmaster 최후통첩 ultimatum 영혼 핵 soul core 각인된 최후통첩 저자본">
+        <div class="fg-head">
+          <span class="fg-rank num">04</span>
+          <div class="fg-t"><h3 data-i18n="fg.c4.name">혼돈의 시련 · 트라이얼마스터</h3><small>Trial of Chaos · Ultimatum</small></div>
+          <span class="fg-grade b"><b>B</b><small data-i18n="fg.grade.label">기대 효율</small></span>
+        </div>
+        <div class="fg-tags">
+          <span class="fg-tag cap" data-i18n="fg.filter.low">저자본</span>
+          <span class="fg-tag" data-i18n="fg.c4.inv">초기 투자: 입장용 각인된 최후통첩 ~7~10 Ex (12-20 시세)</span>
+          <span class="fg-tag" data-i18n="fg.c4.build">빌드: 빠른 보스 화력 + 원소 저항 오버캡 · 물리 피해 유리</span>
+        </div>
+        <div class="fg-line"><b data-i18n="fg.lbl.drops">핵심 드롭</b><span data-i18n="fg.c4.drops">보류 보상 화폐(디바인·엑잘·카오스), 영혼 핵, 트라이얼마스터 유니크(장식된 주얼 등), 운명 조각.</span></div>
+        <ul class="fg-tips">
+          <li data-i18n="fg.c4.tip1">10층 한 판은 방 10개 중 보스가 3번입니다. 내 한 판 시간이 지도보다 길면 아직 이 파밍이 맞지 않습니다.</li>
+          <li data-i18n="fg.c4.tip2">다음 방을 보고 페널티를 고릅니다. 저항 감소·치명타·저주 조합은 피하고, 확정 피해를 줄이는 쪽으로 고르세요.</li>
+          <li data-i18n="fg.c4.tip3">죽으면 보류 보상이 전부 사라집니다. 욕심내지 말고 10층을 안정적으로 도는 것이 먼저입니다.</li>
+        </ul>
+        <div class="fg-risk"><b data-i18n="fg.lbl.risk">리스크·단점</b><span data-i18n="fg.c4.risk">한 번 죽으면 끝나는 구조라 빌드가 약하면 도박입니다. 좁은 방에서 싸우는 길목에 취약한 빌드가 많습니다.</span></div>
+        <p class="fg-basis" data-i18n="fg.c4.basis">근거: Kami Labs(12-20) B · Maxroll(12-17) C · ConquestCapped(12-13) B. vtomes(12-16)은 14 Divine/h 보고(제작자 주장)를 A로 분류했습니다.</p>
+      </article>
+
+      <!-- 05 -->
+      <article class="fg-card" data-cap="low" data-grade="B" data-search="세케마의 시련 trial of the sekhemas 진 바리아 djinn barya 명예 honour 유물 relic 시간 잃은 주얼 시간잃은 주얼 대 스펙트럼 자로크 zarokh 저자본">
+        <div class="fg-head">
+          <span class="fg-rank num">05</span>
+          <div class="fg-t"><h3 data-i18n="fg.c5.name">세케마의 시련 · 유물 캐시</h3><small>Trial of the Sekhemas · Barya</small></div>
+          <span class="fg-grade b"><b>B</b><small data-i18n="fg.grade.label">기대 효율</small></span>
+        </div>
+        <div class="fg-tags">
+          <span class="fg-tag cap" data-i18n="fg.filter.low">저자본</span>
+          <span class="fg-tag" data-i18n="fg.c5.inv">초기 투자: 진 바리아(75+ 권장) · 아틀라스 진행 불필요</span>
+          <span class="fg-tag" data-i18n="fg.c5.build">빌드: 명예(생명력+ES+룬 수호)가 큰 빌드 · 이동기·원거리 유리</span>
+        </div>
+        <div class="fg-line"><b data-i18n="fg.lbl.drops">핵심 드롭</b><span data-i18n="fg.c5.drops">시간 잃은 주얼·대 스펙트럼 주얼, 유물(유니크 유물 포함), 화폐·지도 캐시, 자로크 유니크.</span></div>
+        <ul class="fg-tips">
+          <li data-i18n="fg.c5.tip1">방을 고를 때는 보상보다 어플릭션(저주)을 먼저 봅니다. 보라색 테두리가 없는 방이 안전합니다.</li>
+          <li data-i18n="fg.c5.tip2">상인 → 명예 성소·분수 → 열쇠 순으로 고릅니다. 보상 방에 상자가 많으니 상자보다 열쇠가 낫습니다.</li>
+          <li data-i18n="fg.c5.tip3">층을 깰 체력이 안 되면 다음 층 욕심내지 말고 캐시만 챙기고 나옵니다. 실패해도 진 바리아 값만 날립니다.</li>
+        </ul>
+        <div class="fg-risk"><b data-i18n="fg.lbl.risk">리스크·단점</b><span data-i18n="fg.c5.risk">한 판에 20~30분이 걸리는 경우가 많고 이동이 느리면 더 길어집니다. 전직 대리(3차 ~0.5 Divine, 12-13 기준)는 값이 빠르게 떨어졌습니다.</span></div>
+        <p class="fg-basis" data-i18n="fg.c5.basis">근거: ConquestCapped(12-13) B · Maxroll(12-17) A · Kami Labs(12-20) 미평가. 드롭 표는 1.0 초기 공개 가이드 기준이라 실제 확률 데이터는 아직 얇습니다.</p>
+      </article>
+
+      <!-- 06 -->
+      <article class="fg-card" data-cap="mid" data-grade="A" data-search="의식 ritual 이름 없는 자의 의례 rite of the nameless 왕의 머리 head of the king 절사의 징조 omen of whittling 말소 소멸 징조 신념의 자유 freedom of faith 중자본">
+        <div class="fg-head">
+          <span class="fg-rank num">06</span>
+          <div class="fg-t"><h3 data-i18n="fg.c6.name">의식 · 이름 없는 자의 의례</h3><small>Ritual · Rite of the Nameless</small></div>
+          <span class="fg-grade a"><b>A</b><small data-i18n="fg.grade.label">기대 효율</small></span>
+        </div>
+        <div class="fg-tags">
+          <span class="fg-tag cap" data-i18n="fg.filter.mid">중자본</span>
+          <span class="fg-tag" data-i18n="fg.c6.inv">초기 투자: 신념의 자유 + 의식 서판 2장 + 왕의 머리 (카오스 20~60)</span>
+          <span class="fg-tag" data-i18n="fg.c6.build">빌드: 좁은 의식 원 안에서 지도 보스·무리를 함께 버티는 빌드</span>
+        </div>
+        <div class="fg-line"><b data-i18n="fg.lbl.drops">핵심 드롭</b><span data-i18n="fg.c6.drops">절사의 징조·말소의 징조·소멸의 징조, 우연의 징조(최상위), 왕의 머리, 추격 유니크.</span></div>
+        <ul class="fg-tips">
+          <li data-i18n="fg.c6.tip1">왕의 머리로 '이름 없는 자의 의례'를 걸면 지도 보스가 의식에서 되살아나 공물이 크게 늘어납니다.</li>
+          <li data-i18n="fg.c6.tip2">좋은 징조는 바로 사지 말고 보류해 값을 낮춘 뒤 다시 만나는 쪽이 쌉니다. 싼 물건은 보류하지 않습니다.</li>
+          <li data-i18n="fg.c6.tip3">저예산은 신념의 자유 + 징조 확률 서판이면 충분합니다. 서판 하나에 디바인 7~17개짜리 고예산 세팅은 손실 위험이 큽니다.</li>
+        </ul>
+        <div class="fg-risk"><b data-i18n="fg.lbl.risk">리스크·단점</b><span data-i18n="fg.c6.risk">의식은 도박에 가깝다는 평가와 제작용 징조가 꾸준히 팔린다는 평가가 갈립니다. 1.0에서 혼돈 계열 징조 4종이 빠졌습니다.</span></div>
+        <p class="fg-basis" data-i18n="fg.c6.basis">근거: Maxroll(12-17) A · ConquestCapped(12-13) A · Kami Labs(12-20) B. 징조 시세는 날마다 바뀝니다: 절사의 징조 등 2~2.7 Divine(12-13), 3.8 Divine(12-20).</p>
+      </article>
+
+      <!-- 07 -->
+      <article class="fg-card" data-cap="mid" data-grade="B" data-search="환영 delirium 시뮬라크럼 simulacrum 파편 splinter 액체 감정 liquid emotion 메갈로마니아 megalomaniac 안개 중자본">
+        <div class="fg-head">
+          <span class="fg-rank num">07</span>
+          <div class="fg-t"><h3 data-i18n="fg.c7.name">환영 · 시뮬라크럼 파편</h3><small>Delirium · Simulacrum Splinters</small></div>
+          <span class="fg-grade b"><b>B</b><small data-i18n="fg.grade.label">기대 효율</small></span>
+        </div>
+        <div class="fg-tags">
+          <span class="fg-tag cap" data-i18n="fg.filter.mid">중자본</span>
+          <span class="fg-tag" data-i18n="fg.c7.inv">초기 투자: 환영 서판 + 고등급 경로석</span>
+          <span class="fg-tag" data-i18n="fg.c7.build">빌드: 광역 클리어·생존력 · 깊은 안개를 버틸 체력 필요</span>
+        </div>
+        <div class="fg-line"><b data-i18n="fg.lbl.drops">핵심 드롭</b><span data-i18n="fg.c7.drops">시뮬라크럼 파편, 액체 감정(농축된 고립 등), 메갈로마니아 등 안개 전용 보상.</span></div>
+        <ul class="fg-tips">
+          <li data-i18n="fg.c7.tip1">'Is this about me... or you?' 노드를 찍어야 레벨 75+ 지도에서 시뮬라크럼 파편이 떨어집니다.</li>
+          <li data-i18n="fg.c7.tip2">안개는 지도 사이로 퍼집니다. '항상 같음'으로 꾸준히 쌓거나 '항상 다름'으로 큰 판을 노립니다.</li>
+          <li data-i18n="fg.c7.tip3">파편 300개가 시뮬라크럼 1개입니다. 시뮬라크럼 자체를 돌아 유니크를 노리는 방법도 있습니다.</li>
+        </ul>
+        <div class="fg-risk"><b data-i18n="fg.lbl.risk">리스크·단점</b><span data-i18n="fg.c7.risk">환영은 초반 캐릭터에 가혹합니다. 파편·감정을 파는 사람이 많아 시세가 눌리기 쉬운 것도 단점입니다.</span></div>
+        <p class="fg-basis" data-i18n="fg.c7.basis">근거: ConquestCapped(12-13) B · Kami Labs(12-20) 평가 갈림 · Fubgun 초반 비권장. 농축된 고립 ~4 Divine(12-13), 시뮬라크럼 1개 환산 파편 300개 ~8 Divine.</p>
+      </article>
+
+      <!-- 08 -->
+      <article class="fg-card" data-cap="mid" data-grade="B" data-search="보스 러시 boss rush 요새 성채 citadel 정복자 성채 sevira 세비라 인장 위기 조각 crisis fragment 기원 요람 origin cradle 왕 알현 중자본">
+        <div class="fg-head">
+          <span class="fg-rank num">08</span>
+          <div class="fg-t"><h3 data-i18n="fg.c8.name">보스 러시 · 요새·성채·정복자 성채</h3><small>Boss Rush · Citadel &amp; Conqueror Castles</small></div>
+          <span class="fg-grade b"><b>B</b><small data-i18n="fg.grade.label">기대 효율</small></span>
+        </div>
+        <div class="fg-tags">
+          <span class="fg-tag cap" data-i18n="fg.filter.mid">중자본</span>
+          <span class="fg-tag" data-i18n="fg.c8.inv">초기 투자: 14~15등급 경로석, 왕 알현·균열석(한 판 카오스 13~35)</span>
+          <span class="fg-tag" data-i18n="fg.c8.build">빌드: 단일 보스 화력이 강한 빌드 · 1목숨 지도에 안 죽는 컨트롤</span>
+        </div>
+        <div class="fg-line"><b data-i18n="fg.lbl.drops">핵심 드롭</b><span data-i18n="fg.c8.drops">위기 조각(고대·빛바랜·풍화), 기원 요람·기원 전기불꽃, 세비라의 인장, 왕의 머리.</span></div>
+        <ul class="fg-tips">
+          <li data-i18n="fg.c8.tip1">아틀라스를 한 방향으로 뻗어 선도자 탑을 깨면 보스 지역이 계속 드러납니다. 지도 청소는 건너뜁니다.</li>
+          <li data-i18n="fg.c8.tip2">성채·두 전당의 조각 확률은 경로석 자체의 '경로석 드롭 확률' 옵션으로만 올라갑니다. 1.0에서 서판은 조각에 영향이 없습니다.</li>
+          <li data-i18n="fg.c8.tip3">정복자 요새는 병력을 모아 성을 함락하고, 서로 다른 세비라의 인장 3개로 최종 보스 세비라를 엽니다.</li>
+        </ul>
+        <div class="fg-risk"><b data-i18n="fg.lbl.risk">리스크·단점</b><span data-i18n="fg.c8.risk">보스 지도 여럿이 1.0에서 한 번 죽으면 실패로 바뀌었습니다. 조각 값은 하루에도 변하니 사기 전 거래소 확인이 필수입니다.</span></div>
+        <p class="fg-basis" data-i18n="fg.c8.basis">근거: ConquestCapped(12-13) A · Maxroll(12-17) B · Kami Labs(12-20) C — 평가가 가장 크게 갈립니다. 알려진 보고: 위기 조각 3종 합 ~7.6 Divine(12-20), 세비라 인장 1.8~2.5 Divine.</p>
+      </article>
+
+      <!-- 09 -->
+      <article class="fg-card" data-cap="high" data-grade="A" data-search="균열 breach 하이브블러드 hiveblood 생명의 결실 wombgift 촉매 catalyst 균열석 breachstone 균열 서판 고자본">
+        <div class="fg-head">
+          <span class="fg-rank num">09</span>
+          <div class="fg-t"><h3 data-i18n="fg.c9.name">균열 · 하이브블러드·촉매</h3><small>Breach · Hiveblood &amp; Catalysts</small></div>
+          <span class="fg-grade a"><b>A</b><small data-i18n="fg.grade.label">기대 효율</small></span>
+        </div>
+        <div class="fg-tags">
+          <span class="fg-tag cap" data-i18n="fg.filter.high">고자본</span>
+          <span class="fg-tag" data-i18n="fg.c9.inv">초기 투자: 6옵션 경로석 + 레어 균열 서판(희귀 몬스터 +2 등)</span>
+          <span class="fg-tag" data-i18n="fg.c9.build">빌드: 화면 전체를 지우는 클리어 속도 · 시체 폭발·연쇄 폭발이 잘 맞음</span>
+        </div>
+        <div class="fg-line"><b data-i18n="fg.lbl.drops">핵심 드롭</b><span data-i18n="fg.c9.drops">생명의 결실, 촉매, 균열석, 안정화 때 나오는 희귀 몬스터의 디바인 직접 드롭.</span></div>
+        <ul class="fg-tips">
+          <li data-i18n="fg.c9.tip1">불안정한 균열을 안정화하면 희귀 몬스터가 쏟아집니다. 서판으로 안정화마다 10~12마리까지 늘려 잡습니다.</li>
+          <li data-i18n="fg.c9.tip2">'포위당한 레이클라스트(3~5마리 추가)' + '희귀 몬스터 2마리 추가' 레어 균열 서판 조합이 기본입니다.</li>
+          <li data-i18n="fg.c9.tip3">생명의 결실을 열지 않고 그대로 팔거나 기원의 나무에서 반지·허리띠로 바꿉니다. 골드도 많이 벌려 공성전과 번갈아 하기 좋습니다.</li>
+        </ul>
+        <div class="fg-risk"><b data-i18n="fg.lbl.risk">리스크·단점</b><span data-i18n="fg.c9.risk">희귀 몬스터 몰이 세팅은 결과가 크지만 가장 위험해집니다. 서판·경로석 가격이 먼저 들어가 저자본에는 부담입니다.</span></div>
+        <p class="fg-basis" data-i18n="fg.c9.basis">근거: Kami Labs(12-20) A(대량 희귀) · Maxroll(12-17) A(골드) / B(희귀). 알려진 보고: 하루 디바인 100개 이상(제작자 개인 주장). Breachlord Sac ~5.4 Divine(12-20).</p>
+      </article>
+
+      <!-- 10 -->
+      <article class="fg-card" data-cap="high" data-grade="S" data-search="8옵션 대탐험 8-mod 타락 경로석 방사능 노출 서판 irradiated 몬스터 효율 베리시움 액체 베리시움 perfect flux 풍요 룬 고자본">
+        <div class="fg-head">
+          <span class="fg-rank num">10</span>
+          <div class="fg-t"><h3 data-i18n="fg.c10.name">8옵션 타락 대탐험 · 몬스터 효율</h3><small>Grand Expedition · 8-Mod Corrupted</small></div>
+          <span class="fg-grade"><b>S</b><small data-i18n="fg.grade.label">기대 효율</small></span>
+        </div>
+        <div class="fg-tags">
+          <span class="fg-tag cap" data-i18n="fg.filter.high">고자본</span>
+          <span class="fg-tag" data-i18n="fg.c10.inv">초기 투자: 8옵션 타락 경로석 + 3옵션 방사능 서판(개당 디바인 1~3) + 액체 베리시움</span>
+          <span class="fg-tag" data-i18n="fg.c10.build">빌드: 완성된 캐릭터 · 매우 강한 몬스터를 버티고 잡을 화력</span>
+        </div>
+        <div class="fg-line"><b data-i18n="fg.lbl.drops">핵심 드롭</b><span data-i18n="fg.c10.drops">바닥 디바인·완벽한 유동체, 감정한 5등급 레어 장비, 보스 퀘스트 화폐, 탐험 일지.</span></div>
+        <ul class="fg-tips">
+          <li data-i18n="fg.c10.tip1">경로석은 연금술 → 엑잘로 6옵션 → 바알 타락으로 8옵션을 만듭니다. 몬스터 효율·희귀도가 높은 것만 씁니다.</li>
+          <li data-i18n="fg.c10.tip2">폭발물 경로는 처음엔 좋은 보라 룬(특히 풍요 룬)을 지나, 마지막에 룬 속성이 7개 이상 쌓인 잔류물로 잇습니다.</li>
+          <li data-i18n="fg.c10.tip3">무리 규모는 이 세팅에서 가장 나쁜 옵션입니다. 적을 많게가 아니라 세고 귀하게 만듭니다.</li>
+        </ul>
+        <div class="fg-risk"><b data-i18n="fg.lbl.risk">리스크·단점</b><span data-i18n="fg.c10.risk">몬스터가 아주 세지고 서판 하나에 디바인 1~3개가 들어갑니다. 죽으면 경로석·서판·시간을 한 번에 잃습니다.</span></div>
+        <p class="fg-basis" data-i18n="fg.c10.basis">근거: SSL 정리(12-18, Fubgun 방식) · 제작자 주장 1,000+ Divine(바닥 직접 획득 400+). 단일 창작자 기록이라 추정치로만 보세요.</p>
+      </article>
+
+      <!-- 11 -->
+      <article class="fg-card" data-cap="trade" data-grade="C" data-search="크래프팅 crafting 경로석 서판 제작 waystone tablet 에센스 essence 판매 시세 고급 베이스 크래프팅 거래">
+        <div class="fg-head">
+          <span class="fg-rank num">11</span>
+          <div class="fg-t"><h3 data-i18n="fg.c11.name">경로석·서판 크래프팅 &amp; 에센스 판매</h3><small>Crafting · Waystones, Tablets &amp; Essences</small></div>
+          <span class="fg-grade c"><b>C</b><small data-i18n="fg.grade.label">기대 효율</small></span>
+        </div>
+        <div class="fg-tags">
+          <span class="fg-tag cap" data-i18n="fg.filter.trade">크래프팅·거래</span>
+          <span class="fg-tag" data-i18n="fg.c11.inv">초기 투자: 연금술·엑잘·바알 오브, 에센스용 경로석</span>
+          <span class="fg-tag" data-i18n="fg.c11.build">빌드: 강한 단일 화력(에센스 보스) · 아틀라스 에센스 노드</span>
+        </div>
+        <div class="fg-line"><b data-i18n="fg.lbl.drops">핵심 드롭</b><span data-i18n="fg.c11.drops">상위·완벽한 에센스, 팔릴 만한 크래프팅 서판, 정예 크래프팅 베이스.</span></div>
+        <ul class="fg-tips">
+          <li data-i18n="fg.c11.tip1">내가 쓸 경로석은 직접 굴리는 게 남습니다. 다만 팔려고 경로석을 만드는 것은 리그 첫 주에 값이 빠르게 빠집니다.</li>
+          <li data-i18n="fg.c11.tip2">에센스는 '에센스 등장 확률'을 올린 아틀라스·서판으로 모아서 팔 때 시세가 나옵니다.</li>
+          <li data-i18n="fg.c11.tip3">크래프팅 판매는 베이스 값·재료값·실패 확률을 모두 계산한 뒤에만. 감으로 들어가면 재료값만 날립니다.</li>
+        </ul>
+        <div class="fg-risk"><b data-i18n="fg.lbl.risk">리스크·단점</b><span data-i18n="fg.c11.risk">지식과 시세 파악이 필요한데다 1.0 초반에는 수요가 흔들립니다. 초보자는 대탐험·심연보다 수익이 낮기 쉽습니다.</span></div>
+        <p class="fg-basis" data-i18n="fg.c11.basis">근거: ConquestCapped(12-13) C · Maxroll(12-17) 서판 크래프팅 B~C · vtomes(12-16) B(크래프팅·거래). 공개된 시간당 수치 없음.</p>
+      </article>
+
+      <!-- 12 -->
+      <article class="fg-card" data-cap="trade" data-grade="B" data-search="플리핑 flipping 벌크 거래 bulk 화폐 거래소 currency exchange 시세차익 스프레드 골드 수수료 크래프팅 거래">
+        <div class="fg-head">
+          <span class="fg-rank num">12</span>
+          <div class="fg-t"><h3 data-i18n="fg.c12.name">화폐 거래소 플리핑 &amp; 벌크 거래</h3><small>Currency Exchange · Flipping &amp; Bulk</small></div>
+          <span class="fg-grade b"><b>B</b><small data-i18n="fg.grade.label">기대 효율</small></span>
+        </div>
+        <div class="fg-tags">
+          <span class="fg-tag cap" data-i18n="fg.filter.trade">크래프팅·거래</span>
+          <span class="fg-tag" data-i18n="fg.c12.inv">초기 투자: 골드(주문 수수료)와 유동 화폐</span>
+          <span class="fg-tag" data-i18n="fg.c12.build">빌드: 상관없음 · 골드를 버는 파밍과 병행</span>
+        </div>
+        <div class="fg-line"><b data-i18n="fg.lbl.drops">핵심 드롭</b><span data-i18n="fg.c12.drops">호가 스프레드 차익, 낱개로 사서 묶음으로 파는 벌크 마진, 은신처 상인 탭 비동기 판매.</span></div>
+        <ul class="fg-tips">
+          <li data-i18n="fg.c12.tip1">수수료는 요청하는 화폐 기준입니다. Divine 800골드 · Chaos 160 · Exalted 120(1개당, 주문 시 지불·취소 시 미환불).</li>
+          <li data-i18n="fg.c12.tip2">1 Divine 이상 값은 반드시 Divine로 받습니다. Exalted로 300개를 요청하면 같은 값에 36,000골드가 나갑니다.</li>
+          <li data-i18n="fg.c12.tip3">Alt+호버로 경쟁 주문을 보고, 작은 주문이 아니라 막아선 큰 주문을 살짝 앞지르거나 밑줄입니다.</li>
+        </ul>
+        <div class="fg-risk"><b data-i18n="fg.lbl.risk">리스크·단점</b><span data-i18n="fg.c12.risk">골드가 마르고 시세가 급하게 움직이면 5% 마진이 골드값으로 사라집니다. 주문 슬롯은 최대 10개(리그 공유)입니다.</span></div>
+        <p class="fg-basis" data-i18n="fg.c12.basis">근거: ConquestCapped 화폐 플리핑(12-13) · raiddex(12-12) · PoE Source 거래소 정리. 거래소 수수료 표는 1.0 클라이언트 기준이며 게임 내 표시가 우선입니다.</p>
+      </article>
+
+    </div>
+    <p class="fg-empty" id="fg-empty" hidden data-i18n="fg.empty">조건에 맞는 전략이 없습니다. 검색어나 자본 구간을 바꿔 보세요.</p>
+  </div>
+
+  <div class="note" data-i18n-html="fg.routes.note"><b>등급에 속지 말고 런 로그로 확인하세요</b> — 같은 루트도 내 빌드·투자금·지금 시세에 따라 결과가 달라집니다. 아래 계산기로 10판만 기록하면 내 시간당 순수익이 나옵니다.</div>
+
+  <!-- ══════════ 2. CALCULATOR ══════════ -->
+  <div class="rule"><span>NET PROFIT CALCULATOR</span></div>
+  <h2 data-i18n-html="fg.h22" class="sec" id="calc">내 쌀먹 순수익 계산기</h2>
+  <div class="prose">
+    <p data-i18n-html="fg.calc.intro">한 판(또는 한 배치)의 <b>투자 비용·총 획득 가치·수수료·소요 시간</b>을 넣으면 <b>순수익</b>, <b>시간당 순수익(Exalted/h · Divine/h)</b>, <b>투자 대비 수익률(ROI)</b>, <b>손익분기 획득액</b>을 바로 계산합니다. 숫자를 바꾸면 즉시 다시 계산하고, 마음에 드는 런은 기록으로 저장해 비교할 수 있습니다.</p>
+  </div>
+
+  <div class="panel fg-calc" id="fg-calc">
+    <div class="fg-inputs">
+      <label class="fg-field fg-wide" for="fg-name"><span data-i18n="fg.calc.name">파밍 이름 (선택)</span>
+        <input id="fg-name" type="text" maxlength="40" list="fg-names" placeholder="예: 대탐험 화폐 상자" data-i18n-ph="fg.calc.namePh" autocomplete="off">
+        <datalist id="fg-names"></datalist>
+      </label>
+      <label class="fg-field" for="fg-rate"><span data-i18n="fg.calc.rate">환율 (1 Divine = ? Exalted)</span>
+        <input id="fg-rate" type="number" inputmode="decimal" min="1" step="1" value="300" autocomplete="off">
+      </label>
+      <label class="fg-field" for="fg-min"><span data-i18n="fg.calc.min">소요 시간 (분)</span>
+        <input id="fg-min" type="number" inputmode="decimal" min="0" step="1" value="30" autocomplete="off">
+      </label>
+      <label class="fg-field" for="fg-invest"><span data-i18n="fg.calc.invest">회당 투자 비용</span>
+        <span class="fg-unitrow"><input id="fg-invest" type="number" inputmode="decimal" min="0" step="any" value="50" autocomplete="off"><select id="fg-invest-u" aria-label="투자 비용 단위" data-i18n-aria="fg.calc.unitAria"><option value="ex">Ex</option><option value="div">Div</option></select></span>
+      </label>
+      <label class="fg-field" for="fg-reward"><span data-i18n="fg.calc.reward">총 획득 가치</span>
+        <span class="fg-unitrow"><input id="fg-reward" type="number" inputmode="decimal" min="0" step="any" value="600" autocomplete="off"><select id="fg-reward-u" aria-label="총 획득 가치 단위" data-i18n-aria="fg.calc.unitAria2"><option value="ex">Ex</option><option value="div">Div</option></select></span>
+      </label>
+      <label class="fg-field" for="fg-fee"><span data-i18n="fg.calc.fee">수수료 · 기타 비용</span>
+        <span class="fg-unitrow"><input id="fg-fee" type="number" inputmode="decimal" min="0" step="any" value="10" autocomplete="off"><select id="fg-fee-u" aria-label="수수료·기타 비용 단위" data-i18n-aria="fg.calc.unitAria3"><option value="ex">Ex</option><option value="div">Div</option></select></span>
+      </label>
+    </div>
+    <p class="fg-hint" data-i18n="fg.calc.hint">기본값은 예시입니다(투자 50 Ex · 획득 600 Ex = 2 Div · 기타 10 Ex · 30분 · 환율 300 Ex). 입력값과 기록은 이 브라우저 localStorage에만 저장하며 서버로 보내지 않습니다.</p>
+
+    <div class="fg-out" aria-live="polite">
+      <div class="kpigrid fg-kpis">
+        <div class="kpi"><span class="kl" data-i18n="fg.out.net">순수익</span><span class="kv" id="fg-out-net">540 Ex</span><span class="ks" id="fg-out-net-d">≈ 1.8 Div</span></div>
+        <div class="kpi up"><span class="kl" data-i18n="fg.out.hr">시간당 순수익</span><span class="kv" id="fg-out-hr">1,080 Ex/h</span><span class="ks" id="fg-out-hr-d">≈ 3.6 Div/h</span></div>
+        <div class="kpi"><span class="kl" data-i18n="fg.out.roi">ROI (투자 대비)</span><span class="kv" id="fg-out-roi">900%</span><span class="ks" data-i18n="fg.out.roiS">(획득 − 비용) ÷ 비용</span></div>
+        <div class="kpi"><span class="kl" data-i18n="fg.out.be">손익분기 획득액</span><span class="kv" id="fg-out-be">60 Ex</span><span class="ks" id="fg-out-be-d">≈ 0.2 Div</span></div>
+      </div>
+      <p data-i18n-html="fg.p2" class="fg-summary" id="fg-out-sum">투자 60 Ex · 획득 600 Ex · 순수익 540 Ex · 30분 기준</p>
+    </div>
+
+    <div class="fg-actions">
+      <button type="button" class="fg-btn primary" id="fg-save" data-i18n="fg.calc.save">기록 저장</button>
+      <button type="button" class="fg-btn" id="fg-reset" data-i18n="fg.calc.reset">입력 초기화</button>
+      <span class="fg-msg" id="fg-save-msg" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <h3 data-i18n-html="fg.h31" class="sub" id="fg-log">런 기록 — 최근 20건</h3>
+  <div class="panel tight fg-logpanel">
+    <p class="fg-logsum" id="fg-logsum"></p>
+    <div class="scroll fg-tablewrap">
+      <table class="fg-table">
+        <thead><tr>
+          <th data-i18n="fg.log.th.name">파밍</th>
+          <th data-i18n="fg.log.th.min">시간</th>
+          <th data-i18n="fg.log.th.net">순수익</th>
+          <th data-i18n="fg.log.th.hr">시간당</th>
+          <th data-i18n="fg.log.th.roi">ROI</th>
+          <th data-i18n="fg.log.th.del">삭제</th>
+        </tr></thead>
+        <tbody id="fg-log-body"></tbody>
+      </table>
+    </div>
+    <div class="fg-logbar">
+      <span class="fg-hint" data-i18n="fg.log.storage">기록은 이 브라우저 localStorage에만 최대 20건 저장됩니다. 서버로 전송하지 않습니다.</span>
+      <button type="button" class="fg-btn" id="fg-log-clear" data-i18n="fg.log.clear">전체 초기화</button>
+    </div>
+  </div>
+
+  <!-- ══════════ 3. TRADE & SETTLEMENT ══════════ -->
+  <div class="rule"><span>TRADE &amp; SETTLEMENT</span></div>
+  <h2 data-i18n-html="fg.h23" class="sec" id="trade">거래소·정산 실전 팁 — 한국 유저 눈높이</h2>
+  <div class="prose">
+    <p data-i18n-html="fg.trade.intro">파밍만큼 중요한 건 판매와 정산입니다. 같은 화폐라도 <b>어떤 화폐로 받느냐</b>에 따라 골드 수수료가 몇 배 차이 나고, 같은 템이라도 <b>가격을 언제 어떻게 내리느냐</b>에 따라 팔리는 날이 달라집니다.</p>
+  </div>
+
+  <h3 data-i18n-html="fg.h32" class="sub" id="trade-bulk">① 벌크(묶음) 판매 — 단품보다 묶음이 유리한 것</h3>
+  <div class="prose">
+    <ul>
+      <li data-i18n-html="fg.trade.b1">화폐·에센스·징조·촉매·파편은 <b>화폐 거래소</b>에서 묶음 주문으로 팝니다. 주문은 부분 체결되므로 큰 묶음 하나를 올려 두면 여러 사람이 나눠 사 갑니다.</li>
+      <li data-i18n-html="fg.trade.b2">낱개로 사서 묶음으로 파는 쪽(벌크)이 가장 꾸준한 마진입니다. 1~2개 단위로 파는 사람의 물량을 모아 묶음으로 값을 붙여 내놓습니다.</li>
+      <li data-i18n-html="fg.trade.b3">1 Divine 이상 값을 받을 때는 <b>Divine로 청구</b>하세요. 수수료가 요청하는 화폐 1개당으로 붙어서, 300 Ex를 요청하면 36,000골드지만 Divine 1개면 800골드입니다(12-22 환율 300 Ex 기준).</li>
+      <li data-i18n-html="fg.trade.b4">장비는 화폐 거래소에서 거래되지 않습니다. 은신처 상인 탭에 가격을 매겨 비동기로 올리면 오프라인일 때도 팔리고, 당장 팔아야 하면 공식 거래 사이트의 귓속말 거래를 씁니다.</li>
+      <li data-i18n-html="fg.trade.b5">큰 화폐 교환은 거래 사이트의 벌크 거래(직접 거래)로 하면 골드 수수료가 0입니다. 거래소 비율과 비슷하면 직접 거래가 이득입니다.</li>
+    </ul>
+  </div>
+
+  <div class="scroll">
+    <table>
+      <thead><tr>
+        <th data-i18n="fg.fee.th.want">요청 화폐 (I Want)</th>
+        <th data-i18n="fg.fee.th.unit">1개당 골드</th>
+        <th data-i18n="fg.fee.th.div">1 Divine(≈300 Ex) 값을 이 화폐로 받을 때</th>
+      </tr></thead>
+      <tbody>
+        <tr><td><b>Divine Orb</b></td><td class="num">800</td><td class="num">800</td></tr>
+        <tr><td data-i18n-html="fg.fee.chaos"><b>Chaos Orb</b> (≈27개)</td><td class="num">160</td><td class="num">≈ 4,320</td></tr>
+        <tr><td data-i18n-html="fg.fee.ex"><b>Exalted Orb</b> (300개)</td><td class="num">120</td><td class="num">36,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="fg-hint" data-i18n-html="fg.fee.note">수수료는 주문할 때 지불하고 <b>직접 취소하면 돌려받지 못합니다</b>. 주문 슬롯은 최대 10개(리그 공유)입니다. 표는 1.0 클라이언트 기준이며, 주문 화면에 표시되는 금액이 우선입니다. 장비·화폐 거래소 수수료에 쓰는 <b>골드</b>는 플레이어끼리 거래할 수 없습니다.</p>
+
+  <h3 data-i18n-html="fg.h33" class="sub" id="trade-price">② 템 가격 매기기 — 비교 검색 3단계와 조정 루틴</h3>
+  <ol class="steps">
+    <li data-i18n-html="fg.price.s1"><span class="node num">1</span><span class="txt"><b>Shift+Alt+클릭으로 시장 검색 열기</b><small>1.0에서는 아이템 위에서 Shift+Alt+클릭하면 그 아이템의 옵션이 필터에 넣어진 상태로 시장 검색이 열립니다. 거래 사이트에서도 같은 필터로 찾을 수 있습니다.</small></span></li>
+    <li data-i18n-html="fg.price.s2"><span class="node num">2</span><span class="txt"><b>최근 매물만 보고 가격 읽기</b><small>상위 옵션 1~2개만 켜고, 결과가 없으면 마이너 옵션을 끄거나 수치를 넓힙니다. 등록된 지 하루 이내 매물과 일주일 넘은 매물을 구분하세요. 오래 안 팔린 가격은 안 팔리는 가격입니다.</small></span></li>
+    <li data-i18n-html="fg.price.s3"><span class="node num">3</span><span class="txt"><b>내 매물은 빠르게 팔리는 쪽으로</b><small>오늘 팔고 싶으면 가장 싼 신선 매물보다 조금 아래, 시간을 두고 팔아도 되면 그 가격과 비슷하게 올립니다. 옵션이 좋아도 수요가 없는 조합이면 안 팔립니다.</small></span></li>
+  </ol>
+  <div class="prose">
+    <ul>
+      <li data-i18n-html="fg.price.r1"><b>안 팔릴 때 조정 루틴</b> — 30분~1시간마다 5~10%씩 내립니다(리그 초반 기준). 이틀 넘게 안 팔리면 필터가 너무 좁았는지, 수요 없는 옵션인지 다시 봅니다.</li>
+      <li data-i18n-html="fg.price.r2">등록 후에는 가격 변경 대기 시간이 있으니, 처음부터 너무 높게 잡고 자주 고치기보다 첫 가격을 현실적으로 정합니다.</li>
+      <li data-i18n-html="fg.price.r3">유니크·상위 레어는 오래 쌓아 두지 말고 그날 시세로 정리합니다. 값이 매일 바뀌는 리그 초반일수록 쌓아 둔 시간만큼 손해입니다.</li>
+      <li data-i18n-html="fg.price.r4">못 도는 옵션이 붙은 경로석은 버리지 말고 바알로 타락시켜 팔거나 쉬운 지도에 씁니다. 내가 쓸 경로석은 직접 굴리는 것이 남습니다.</li>
+    </ul>
+  </div>
+
+  <h3 data-i18n-html="fg.h34" class="sub" id="trade-check">③ 사기·덤핑·가격 조작 피하는 체크리스트</h3>
+  <div class="prose">
+    <ul>
+      <li data-i18n-html="fg.check.c1">거래 창에서 <b>요청 화폐의 종류와 개수</b>를 확인한 뒤 수락합니다. 엑잘티드 오브·카오스 오브·신성한 오브 아이콘을 헷갈리게 하는 건 가장 흔한 수법입니다.</li>
+      <li data-i18n-html="fg.check.c2">공식 거래 사이트의 귓속말과 은신처 상인 탭만 쓰고, 외부 링크(무료 화폐·당첨)·앱 설치 요구는 무시합니다. GGG는 이런 링크를 보내지 않습니다.</li>
+      <li data-i18n-html="fg.check.c3">채팅·디스코드의 고정 비율에 속지 말고 화폐 거래소의 시장 비율과 Alt+호버 경쟁 주문을 기준으로 삼습니다.</li>
+      <li data-i18n-html="fg.check.c4">재고 1개짜리 매물로 비정상 가격을 걸어 두는 주문이 있습니다. 재고가 1인 주문은 시세 기준으로 삼지 마세요.</li>
+      <li data-i18n-html="fg.check.c5">은신처 상인 탭 구매에는 골드 수수료가 붙습니다. 구매 버튼을 누르기 전에 가격과 화폐를 한 번 더 확인합니다.</li>
+      <li data-i18n-html="fg.check.c6">시세보다 터무니없이 싼 매물은 함정일 수 있습니다. 거래를 서두르게 하는 귓속말(남은 시간·한정 수량)은 한 박자 쉬고 확인합니다.</li>
+    </ul>
+  </div>
+
+  <div class="warn" data-i18n-html="fg.check.rmt"><b>현금 거래(RMT)·대리·계정 공유는 하지 마세요</b> — <span>GGG 약관 위반으로 계정 영구 정지 대상입니다. 화폐를 현금으로 사고팔거나 전직 대리를 돈으로 사는 이야기가 나오는 순간 그 거래는 위험한 것입니다. 이 페이지는 인게임 화폐 파밍과 거래 효율만 다룹니다.</span></div>
+
+  <!-- ══════════ 4. TRAPS ══════════ -->
+  <div class="rule"><span>COMMON TRAPS · 5</span></div>
+  <h2 data-i18n-html="fg.h24" class="sec" id="traps">흔한 함정 &amp; 실패 패턴 5가지</h2>
+  <div class="prose"><p data-i18n="fg.traps.intro">같은 콘텐츠를 도는데 시간당 수익이 몇 배씩 갈리는 이유는 대개 아래 다섯 가지입니다.</p></div>
+  <ol class="fg-traps">
+    <li class="fg-trap" data-i18n-html="fg.trap1"><span class="fg-tnum num">01</span><b>하이드아웃 체류 시간 — 도는 시간보다 정리하는 시간이 길다</b><p>지도 한 판을 돌고 나서 보관함 정리·가격 검색·귓속말 응대를 10분씩 하면 시간당 수익이 그만큼 깎입니다. 화폐는 한 시간에 한 번 묶어서 팔고, 장비는 한 번에 몰아서 값을 매기세요. 은신처에 있는 시간은 수익 0인 시간입니다.</p></li>
+    <li class="fg-trap" data-i18n-html="fg.trap2"><span class="fg-tnum num">02</span><b>오버주스 적자 — 못 버티는 6·8옵션 경로석과 비싼 서판</b><p>6옵션 경로석은 사실상 1목숨 지도입니다. 죽으면 경로석·서판 사용 횟수·시간을 한 번에 잃습니다. 먼저 안정적으로 깨는 등급에서 경로석을 굴리고, 아틀라스와 장비가 받쳐 준 뒤에 옵션을 늘리세요.</p></li>
+    <li class="fg-trap" data-i18n-html="fg.trap3"><span class="fg-tnum num">03</span><b>유행이 끝난 재료·고정관념 사재기</b><p>리그 초반 화폐 가치는 하루에도 크게 움직입니다(1 Divine이 12-11 25 Ex에서 12-22 300 Ex로). 지난주 영상의 대박 재료를 지금 사서 쌓아 두면 값이 빠지기 십상입니다. 재료를 사기 전에 거래소에서 오늘 가격과 거래량을 확인하고, 팔 시점이 없으면 사지 마세요.</p></li>
+    <li class="fg-trap" data-i18n-html="fg.trap4"><span class="fg-tnum num">04</span><b>아틀라스 포인트 분산과 스트리머 세팅 베끼기</b><p>모든 콘텐츠를 조금씩 하는 아틀라스는 어느 쪽도 잘 굴러가지 않습니다. 한두 개 콘텐츠에 포인트를 몰아 주세요. 화면에 나오는 시간당 수치는 그 사람의 투자금·장비·시세 기준입니다. 비싼 재료만 사다가 손해 보지 말고, 그 전략의 재료를 파는 쪽도 방법입니다.</p></li>
+    <li class="fg-trap" data-i18n-html="fg.trap5"><span class="fg-tnum num">05</span><b>계산 없는 감과 런 로그 없는 반복</b><p>투자비·수수료를 빼지 않은 번 돈은 수익이 아닙니다. 같은 지도를 돌 때마다 위 계산기로 10판 기록을 남기고, 시간당 순수익과 손익분기를 비교하세요. 손익분기 아래인 파밍을 계속 돌고 있다면 콘텐츠를 바꾸거나 빌드를 먼저 올려야 합니다.</p></li>
+  </ol>
+
+  <div class="rule"><span>FAQ</span></div>
+  <h2 data-i18n-html="fg.h25" class="sec" id="faq">자주 묻는 질문</h2>
+  <details class="faq"><summary data-i18n="fg.faq1q">쌀먹이 현금 거래(RMT)인가요?</summary><div class="a" data-i18n-html="fg.faq1a">아니요. 이 페이지에서 쌀먹은 인게임 화폐(오브·징조·촉매 등)를 효율적으로 파밍·거래해 게임 안에서 부를 쌓는 일을 말합니다. 현금 거래·대리·계정 공유는 약관 위반으로 계정 정지 대상이라 다루지 않습니다.</div></details>
+  <details class="faq"><summary data-i18n="fg.faq2q">무자본·입문이 가장 먼저 할 것은?</summary><div class="a" data-i18n-html="fg.faq2a">T15 경로석을 굴릴 수 있게 되는 즉시 대탐험 화폐 상자 연금술 파밍(01번)이 가장 간단합니다. 서판도 없고, 위험한 잔류물을 건너뛰면 아무 빌드나 할 수 있습니다. 그 전에는 저티어 지도로 아틀라스 진행과 장비를 먼저 챙깁니다.</div></details>
+  <details class="faq"><summary data-i18n="fg.faq3q">1.0에서 지금 제일 좋은 파밍은 무엇인가요?</summary><div class="a" data-i18n-html="fg.faq3a">12월 셋째 주 기준 Maxroll(12-17)과 Kami Labs(12-20) 둘 다 대탐험 화폐 상자를 S로, 심연을 A로 봤습니다. 균열·의식·보스 러시는 빌드와 투자금에 따라 평가가 갈립니다. 내 빌드가 안정적으로 도는지가 등급보다 중요합니다.</div></details>
+  <details class="faq"><summary data-i18n="fg.faq4q">1 Divine은 Exalted 몇 개인가요?</summary><div class="a" data-i18n-html="fg.faq4a">2026-12-22 기준 약 299~301 Exalted입니다(poe.ninja·Exile Radar·poe2base). 리그 초반에는 25 Ex에서 며칠 만에 300 Ex까지 올랐고, 하루 24시간 범위도 295~325 Ex였습니다. 계산기의 환율을 직접 바꿔 쓰세요.</div></details>
+  <details class="faq"><summary data-i18n="fg.faq5q">창작자 수치(시간당 몇 Div)를 믿어도 되나요?</summary><div class="a" data-i18n-html="fg.faq5a">그 사람의 장비·빌드·시세·운이 반영된 개인 기록이거나 추정입니다. 보장이 아니고, 시세가 바뀌면 금방 어긋납니다. 이 페이지도 수치를 등급·범위·기준일·주장으로만 표기했으니, 내 런 로그로 직접 확인하는 쪽이 정확합니다.</div></details>
+  <details class="faq"><summary data-i18n="fg.faq6q">골드가 부족한데 어떻게 모으나요?</summary><div class="a" data-i18n-html="fg.faq6a">1.0.0c에서 엔드게임 병력 비용이 절반으로 줄었습니다. '지도 내 골드 획득 증가' 서판, 정복자 임무 종료 보상, 성 보물 창고, 활주로(캐스트어웨이) 유니크 맵이 골드 수급처입니다. 아이템 희귀도가 높으면 골드로 바뀌는 비율이 낮아지니 골드가 목표면 희귀도를 낮추세요.</div></details>
+
+  <div class="linkgrid">
+    <a class="linkcard" href="./starter-builds.html" data-i18n-html="fg.link1"><span class="ar">→</span><b>스타터 티어 · 래더 메타</b><small>파밍 속도를 올려 줄 1.0 상위 빌드와 전직 점유율</small></a>
+    <a class="linkcard" href="./currency-crafting.html" data-i18n-html="fg.link2"><span class="ar">→</span><b>화폐 · 크래프팅 입문</b><small>1.0 오브 사용 순서와 아껴야 할 오브</small></a>
+    <a class="linkcard" href="./defense-calculator.html" data-i18n-html="fg.link3"><span class="ar">→</span><b>저항 · 방어력 계산기</b><small>지도 들어가기 전 75%까지 부족한 저항 확인</small></a>
+    <a class="linkcard" href="./pob-compare.html" data-i18n-html="fg.link4"><span class="ar">→</span><b>PoB2 빌드 비교기</b><small>내 빌드와 파밍용 빌드의 패시브·스킬·장비 차이</small></a>
+  </div>
+
+  <div hidden aria-hidden="true" id="fg-i18n">
+    <span data-i18n="fg.js.eqDiv">≈ {d} Div</span>
+    <span data-i18n="fg.js.eqDivH">≈ {d} Div/h</span>
+    <span data-i18n="fg.js.roiPct">{n}%</span>
+    <span data-i18n="fg.js.roiInf">투자 0 · ROI ∞</span>
+    <span data-i18n="fg.js.dash">—</span>
+    <span data-i18n="fg.js.sum">투자 {cost} Ex · 획득 {rew} Ex · 순수익 {net} Ex · {min}분 기준</span>
+    <span data-i18n="fg.js.countTpl">{n}개 전략 표시 중</span>
+    <span data-i18n="fg.js.unnamed">이름 없는 런</span>
+    <span data-i18n="fg.js.del">이 런 기록 삭제</span>
+    <span data-i18n="fg.js.minUnit">{n}분</span>
+    <span data-i18n="fg.js.logEmpty">아직 저장한 기록이 없습니다. 계산기에서 기록 저장을 누르면 여기에 쌓입니다.</span>
+    <span data-i18n="fg.js.logSum">기록 {n}건 · 순수익 합계 {net} Ex ({netD} Div) · 평균 시간당 {ph} Ex/h ({phD} Div/h)</span>
+    <span data-i18n="fg.js.saved">{name} 런 저장 ({n}/20)</span>
+    <span data-i18n="fg.js.logMax">20건을 넘어 가장 오래된 기록을 지웠습니다.</span>
+    <span data-i18n="fg.js.saveFail">저장 공간을 쓸 수 없어 기록을 저장하지 못했습니다.</span>
+    <span data-i18n="fg.js.logCleared">기록을 모두 지웠습니다.</span>
+    <span data-i18n="fg.js.logStorageNote">이 브라우저에만 저장 · 서버 전송 없음</span>
+  </div>
+
+<script>
+(function () {
+  "use strict";
+  function boot() {
+    var P = window.POE2;
+    var t = (P && P.t) ? P.t : function (k, v) { var s = k; if (v) Object.keys(v).forEach(function (x) { s = s.split("{" + x + "}").join(v[x]); }); return s; };
+    var el = function (id) { return document.getElementById(id); };
+
+    /* ── 1) strategy explorer: filter chips + keyword search ── */
+    var grid = el("fg-grid");
+    if (grid) {
+      var cards = [].slice.call(grid.querySelectorAll("article.fg-card"));
+      var chips = [].slice.call(document.querySelectorAll("#fg-explorer .fg-chip"));
+      var search = el("fg-search");
+      var countEl = el("fg-count");
+      var emptyEl = el("fg-empty");
+      var cap = "all";
+      var applyFilter = function () {
+        var q = (search && search.value ? search.value : "").trim().toLowerCase();
+        var shown = 0;
+        cards.forEach(function (c) {
+          var okCap = (cap === "all" || c.getAttribute("data-cap") === cap);
+          var hay = ((c.getAttribute("data-search") || "") + " " + (c.textContent || "")).toLowerCase();
+          var okQ = !q || hay.indexOf(q) >= 0;
+          if (okCap && okQ) { c.removeAttribute("hidden"); shown++; }
+          else { c.setAttribute("hidden", ""); }
+        });
+        if (countEl) countEl.textContent = t("fg.js.countTpl", { n: shown });
+        if (emptyEl) { if (shown === 0) emptyEl.removeAttribute("hidden"); else emptyEl.setAttribute("hidden", ""); }
+      };
+      chips.forEach(function (b) {
+        b.addEventListener("click", function () {
+          cap = b.getAttribute("data-cap") || "all";
+          chips.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+          applyFilter();
+        });
+      });
+      if (search) search.addEventListener("input", applyFilter);
+      if (P && P.onChange) P.onChange(applyFilter);
+      applyFilter();
+    }
+
+    /* ── 2) net profit calculator + run log ── */
+    var root = el("fg-calc");
+    if (!root) return;
+    var STORE_CALC = "poe2.farm.calc.v1", STORE_RUNS = "poe2.farm.runs.v1", MAX = 20;
+    var DEF = { name: "", rate: "300", min: "30", invest: "50", investU: "ex", reward: "600", rewardU: "ex", fee: "10", feeU: "ex" };
+    var state = {};
+    Object.keys(DEF).forEach(function (k) { state[k] = DEF[k]; });
+    try {
+      var sc = JSON.parse(localStorage.getItem(STORE_CALC) || "null");
+      if (sc && typeof sc === "object") {
+        ["name", "rate", "min", "invest", "reward", "fee"].forEach(function (k) {
+          if (typeof sc[k] === "string" || typeof sc[k] === "number") state[k] = String(sc[k]);
+        });
+        ["investU", "rewardU", "feeU"].forEach(function (k) { if (sc[k] === "ex" || sc[k] === "div") state[k] = sc[k]; });
+      }
+    } catch (e) { /* private mode */ }
+
+    var nameEl = el("fg-name"), rateEl = el("fg-rate"), minEl = el("fg-min");
+    var invEl = el("fg-invest"), rewEl = el("fg-reward"), feeEl = el("fg-fee");
+    var invU = el("fg-invest-u"), rewU = el("fg-reward-u"), feeU = el("fg-fee-u");
+    var dl = el("fg-names");
+    if (dl) {
+      dl.innerHTML = "";
+      [].slice.call(document.querySelectorAll("#fg-grid .fg-t h3")).forEach(function (h) {
+        var o = document.createElement("option"); o.value = h.textContent; dl.appendChild(o);
+      });
+    }
+    function push() {
+      state.name = nameEl ? nameEl.value : "";
+      state.rate = rateEl ? rateEl.value : "";
+      state.min = minEl ? minEl.value : "";
+      state.invest = invEl ? invEl.value : "";
+      state.reward = rewEl ? rewEl.value : "";
+      state.fee = feeEl ? feeEl.value : "";
+      state.investU = invU ? invU.value : "ex";
+      state.rewardU = rewU ? rewU.value : "ex";
+      state.feeU = feeU ? feeU.value : "ex";
+    }
+    function pull() {
+      if (nameEl) nameEl.value = state.name;
+      if (rateEl) rateEl.value = state.rate;
+      if (minEl) minEl.value = state.min;
+      if (invEl) invEl.value = state.invest;
+      if (rewEl) rewEl.value = state.reward;
+      if (feeEl) feeEl.value = state.fee;
+      if (invU) invU.value = state.investU;
+      if (rewU) rewU.value = state.rewardU;
+      if (feeU) feeU.value = state.feeU;
+    }
+    function saveCalc() { try { localStorage.setItem(STORE_CALC, JSON.stringify(state)); } catch (e) {} }
+    function num(v) {
+      if (v === null || v === undefined) return NaN;
+      var s = String(v).trim().replace(/,/g, "");
+      if (s === "") return NaN;
+      var n = Number(s);
+      return isFinite(n) ? n : NaN;
+    }
+    function n0(v) { return (isFinite(v) && v > 0) ? v : 0; }
+    function fmt(n, d) {
+      if (!isFinite(n)) return t("fg.js.dash");
+      var neg = n < 0; n = Math.abs(n);
+      var p = Math.pow(10, d);
+      var r = Math.round(n * p) / p;
+      var str = r.toFixed(d);
+      if (d > 0 && str.indexOf(".") >= 0) str = str.replace(/\.?0+$/, "");
+      var parts = str.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      return (neg ? "-" : "") + parts.join(".");
+    }
+    function toEx(amount, unit, rate) { return unit === "div" ? amount * rate : amount; }
+    function readCalc() {
+      var rate = num(rateEl ? rateEl.value : state.rate);
+      var min = num(minEl ? minEl.value : state.min);
+      var inv = n0(num(invEl ? invEl.value : state.invest));
+      var rew = n0(num(rewEl ? rewEl.value : state.reward));
+      var fee = n0(num(feeEl ? feeEl.value : state.fee));
+      var okRate = (rate > 0);
+      if (!okRate) rate = 0;
+      var invUv = invU ? invU.value : "ex";
+      var rewUv = rewU ? rewU.value : "ex";
+      var feeUv = feeU ? feeU.value : "ex";
+      var invEx = okRate ? toEx(inv, invUv, rate) : inv;
+      var rewEx = okRate ? toEx(rew, rewUv, rate) : rew;
+      var feeEx = okRate ? toEx(fee, feeUv, rate) : fee;
+      var costEx = invEx + feeEx, netEx = rewEx - costEx;
+      var okMin = (isFinite(min) && min > 0);
+      var perHourEx = okMin ? netEx / (min / 60) : NaN;
+      var roi = costEx > 0 ? (netEx / costEx * 100) : NaN;
+      return { rate: rate, okRate: okRate, min: okMin ? min : NaN, okMin: okMin, costEx: costEx, rewEx: rewEx, netEx: netEx, perHourEx: perHourEx, roi: roi };
+    }
+    function renderCalc() {
+      var r = readCalc();
+      var q = function (id) { return el(id); };
+      if (q("fg-out-net")) q("fg-out-net").textContent = fmt(r.netEx, 1) + " Ex";
+      if (q("fg-out-net-d")) q("fg-out-net-d").textContent = r.okRate ? t("fg.js.eqDiv", { d: fmt(r.netEx / r.rate, 2) }) : t("fg.js.dash");
+      if (q("fg-out-hr")) q("fg-out-hr").textContent = r.okMin ? fmt(r.perHourEx, 1) + " Ex/h" : t("fg.js.dash");
+      if (q("fg-out-hr-d")) q("fg-out-hr-d").textContent = (r.okMin && r.okRate) ? t("fg.js.eqDivH", { d: fmt(r.perHourEx / r.rate, 2) }) : t("fg.js.dash");
+      if (q("fg-out-roi")) q("fg-out-roi").textContent = r.costEx > 0 ? t("fg.js.roiPct", { n: fmt(r.roi, 1) }) : t("fg.js.roiInf");
+      if (q("fg-out-be")) q("fg-out-be").textContent = fmt(r.costEx, 1) + " Ex";
+      if (q("fg-out-be-d")) q("fg-out-be-d").textContent = r.okRate ? t("fg.js.eqDiv", { d: fmt(r.costEx / r.rate, 2) }) : t("fg.js.dash");
+      if (q("fg-out-sum")) q("fg-out-sum").textContent = t("fg.js.sum", { cost: fmt(r.costEx, 1), rew: fmt(r.rewEx, 1), net: fmt(r.netEx, 1), min: r.okMin ? fmt(r.min, 0) : t("fg.js.dash") });
+    }
+    ["name", "rate", "min", "invest", "reward", "fee"].forEach(function (k) {
+      var e = el("fg-" + k);
+      if (e) e.addEventListener("input", function () { push(); saveCalc(); renderCalc(); });
+    });
+    [invU, rewU, feeU].forEach(function (e) {
+      if (e) e.addEventListener("change", function () { push(); saveCalc(); renderCalc(); });
+    });
+    if (el("fg-reset")) el("fg-reset").addEventListener("click", function () {
+      Object.keys(DEF).forEach(function (k) { state[k] = DEF[k]; });
+      pull(); saveCalc(); renderCalc();
+      if (el("fg-save-msg")) el("fg-save-msg").textContent = "";
+    });
+
+    /* run log */
+    var runs = [];
+    try { var a0 = JSON.parse(localStorage.getItem(STORE_RUNS) || "[]"); if (Array.isArray(a0)) runs = a0.slice(0, MAX); } catch (e) { runs = []; }
+    function saveRuns() { try { localStorage.setItem(STORE_RUNS, JSON.stringify(runs.slice(0, MAX))); return true; } catch (e) { return false; } }
+    function renderRuns() {
+      var tb = el("fg-log-body"), sum = el("fg-logsum");
+      if (!tb) return;
+      var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
+      if (!runs.length) {
+        tb.innerHTML = '<tr><td colspan="6" class="fg-logempty">' + esc(t("fg.js.logEmpty")) + "</td></tr>";
+        if (sum) sum.textContent = "";
+        return;
+      }
+      var html = "";
+      runs.forEach(function (rec, i) {
+        var rate = (typeof rec.rate === "number" && rec.rate > 0) ? rec.rate : 0;
+        var netEx = Number(rec.netEx) || 0, phEx = Number(rec.perHourEx) || 0;
+        var netD = rate ? t("fg.js.eqDiv", { d: fmt(netEx / rate, 2) }) : t("fg.js.dash");
+        var phD = rate ? t("fg.js.eqDivH", { d: fmt(phEx / rate, 2) }) : t("fg.js.dash");
+        var roiTxt = (rec.roi === null || rec.roi === undefined) ? t("fg.js.roiInf") : t("fg.js.roiPct", { n: fmt(Number(rec.roi), 1) });
+        var nm = (rec.name && String(rec.name).trim()) ? String(rec.name).trim() : t("fg.js.unnamed");
+        html += '<tr><td class="fg-lname">' + esc(nm) + '</td><td class="num">' + esc(t("fg.js.minUnit", { n: fmt(Number(rec.min) || 0, 0) })) + '</td><td class="num">' + esc(fmt(netEx, 1) + " Ex") + '<small>' + esc(netD) + '</small></td><td class="num">' + esc(phD) + '<small>' + esc(fmt(phEx, 1) + " Ex/h") + '</small></td><td class="num">' + esc(roiTxt) + '</td><td><button type="button" class="fg-del" data-i="' + i + '" aria-label="' + esc(t("fg.js.del")) + '" title="' + esc(t("fg.js.del")) + '">✕</button></td></tr>';
+      });
+      tb.innerHTML = html;
+      if (sum) {
+        var sumNet = 0, sumPh = 0;
+        runs.forEach(function (rec) { sumNet += Number(rec.netEx) || 0; sumPh += Number(rec.perHourEx) || 0; });
+        var avgPh = sumPh / runs.length;
+        var rateNow = num(rateEl ? rateEl.value : "");
+        var okR = rateNow > 0;
+        sum.textContent = t("fg.js.logSum", {
+          n: runs.length,
+          net: fmt(sumNet, 1),
+          netD: okR ? fmt(sumNet / rateNow, 2) : t("fg.js.dash"),
+          ph: fmt(avgPh, 1),
+          phD: okR ? fmt(avgPh / rateNow, 2) : t("fg.js.dash")
+        });
+      }
+    }
+    if (el("fg-save")) el("fg-save").addEventListener("click", function () {
+      push(); saveCalc();
+      var r = readCalc();
+      var nm = (nameEl && nameEl.value ? nameEl.value : "").trim();
+      var rec = { name: nm, min: r.okMin ? r.min : 0, rate: r.rate, costEx: r.costEx, rewEx: r.rewEx, netEx: r.netEx, perHourEx: r.okMin ? r.perHourEx : 0, roi: r.costEx > 0 ? r.roi : null, ts: Date.now() };
+      runs.unshift(rec);
+      var dropped = runs.length > MAX;
+      if (dropped) runs = runs.slice(0, MAX);
+      var ok = saveRuns();
+      var msg = "";
+      if (ok) { msg = t("fg.js.saved", { name: nm || t("fg.js.unnamed"), n: runs.length }); if (dropped) msg += " " + t("fg.js.logMax"); }
+      else msg = t("fg.js.saveFail");
+      if (el("fg-save-msg")) el("fg-save-msg").textContent = msg;
+      renderRuns();
+    });
+    if (el("fg-log-body")) el("fg-log-body").addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest(".fg-del") : null;
+      if (!b) return;
+      var i = parseInt(b.getAttribute("data-i"), 10);
+      if (i >= 0 && i < runs.length) {
+        runs.splice(i, 1); saveRuns(); renderRuns();
+        if (el("fg-save-msg")) el("fg-save-msg").textContent = "";
+      }
+    });
+    if (el("fg-log-clear")) el("fg-log-clear").addEventListener("click", function () {
+      runs = []; saveRuns(); renderRuns();
+      if (el("fg-save-msg")) el("fg-save-msg").textContent = t("fg.js.logCleared");
+    });
+    if (P && P.onChange) P.onChange(function () { renderCalc(); renderRuns(); });
+
+    pull();
+    renderCalc();
+    renderRuns();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();
+</script>
+<footer>
+  <div class="wrap">
+    <nav class="pages" aria-label="사이트 페이지" data-i18n-aria="nav.footAria">
+      <a href="./index.html" data-i18n="nav.home">홈 · 30초 추천</a>
+      <a href="./starter-builds.html" data-i18n="nav.builds">스타터 티어</a>
+      <a href="./campaign-guide.html" data-i18n="nav.campaign">캠페인 공략</a>
+      <a href="./uniques-db.html" data-i18n="nav.uniques">유니크 DB</a>
+      <a href="./ascendancy-trials.html" data-i18n="nav.trials">전직 시험</a>
+      <a href="./spirit-guide.html" data-i18n="nav.spirit">정신력 100</a>
+      <a href="./act-survival.html" data-i18n="nav.act">액트 막힘</a>
+      <a href="./currency-crafting.html" data-i18n="nav.currency">화폐 가이드</a>
+      <a href="./farming-guide.html" data-i18n="nav.farming">쌀먹 가이드</a>
+      <a href="./defense-calculator.html" data-i18n="nav.defense">저항 계산기</a>
+      <a href="./pob-compare.html" data-i18n="nav.pob">빌드 비교</a>
+      <a href="./about.html" data-i18n="nav.about">소개</a>
+      <a href="./privacy.html" data-i18n="nav.privacy">개인정보처리방침</a>
+    </nav>
+    <h4>SOURCES</h4>
+    <div class="links">
+      <a href="https://magicfinder.io/poe2-currency-farming-guide" target="_blank" rel="noopener nofollow" data-i18n="farming-guide.src1">MagicFinder — 1.0 화폐 파밍 가이드 (12-22 갱신)</a>
+      <a href="https://conquestcapped.com/guides/path-of-exile-2/farming-tier-list/" target="_blank" rel="noopener nofollow" data-i18n="farming-guide.src2">ConquestCapped — 1.0 파밍 티어리스트 (12-13)</a>
+      <a href="https://vtomes.com/poe2/guides/1-0-farming-tier-list/" target="_blank" rel="noopener nofollow" data-i18n="farming-guide.src3">vtomes — 1.0 파밍 경로 22종 (12-16)</a>
+      <a href="https://ssl-s.tistory.com/131" target="_blank" rel="noopener nofollow" data-i18n="farming-guide.src4">SSL — 1.0 파밍 방법 정리 모음 (12-18)</a>
+      <a href="https://poefarm.com/guides/poe2-atlas-farming" target="_blank" rel="noopener nofollow" data-i18n="farming-guide.src5">poefarm — 1.0 아틀라스 파밍 개요 (12-11)</a>
+      <a href="https://conquestcapped.com/guides/path-of-exile-2/currency-flipping/" target="_blank" rel="noopener nofollow" data-i18n="farming-guide.src6">ConquestCapped — 화폐 플리핑과 골드 수수료 (12-13)</a>
+      <a href="https://raiddex.com/en/path-of-exile-2/guides/currency-exchange" target="_blank" rel="noopener nofollow" data-i18n="farming-guide.src7">raiddex — 화폐 거래소 비율·수수료 (1.0)</a>
+      <a href="https://exileradar.com/guides/divine-to-exalted-ratio" target="_blank" rel="noopener nofollow" data-i18n="farming-guide.src8">Exile Radar — Divine/Exalted 비율 (12-22)</a>
+      <a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/currency/divine-orb" target="_blank" rel="noopener nofollow" data-i18n="farming-guide.src9">poe.ninja — Divine Orb 시세</a>
+      <a href="https://clipzag.com/watch?v=2Ro-D0X5uQ0" target="_blank" rel="noopener nofollow" data-i18n="farming-guide.src10">Exile Brief — 1.0 화폐 파밍 8종 순위 (12-20)</a>
+      <a href="https://guides-factory.com/guides/poe2-trade-loot-filter-guide" target="_blank" rel="noopener nofollow" data-i18n="farming-guide.src11">Guides Factory — 1.0 거래·가격 확인 가이드</a>
+      <a href="https://177shop.com/en/poe2-atlas-guide.html" target="_blank" rel="noopener nofollow" data-i18n="farming-guide.src12">177shop — 1.0 아틀라스·경로석 입문 (12-12)</a>
+    </div>
+    <p data-i18n="farming-guide.foot">데이터 기준: 패치 1.0.0c (Hotfix 5) · 2026-12-22. 파밍 등급·수치는 Maxroll(12-17)·Kami Labs(12-20)·ConquestCapped(12-13)·vtomes(12-16)와 공개된 한국어 정리글을 교차한 추정이며, 개별 창작자 보고는 보장이 아닙니다. 시세·환율은 하루에도 변하니 거래 전 화폐 거래소에서 확인하세요. 현금 거래(RMT)는 다루지 않습니다.</p>
+    <p class="sig" data-i18n="foot.sig">엑자일의 정복자들 리그 · 첫 캐릭터를 위한 카드</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -75,7 +75,7 @@
     set('meta[property="og:description"]', 'content', desc);
     set('meta[name="twitter:description"]', 'content', desc);
     set('meta[property="og:locale"]', 'content', OG_LOCALE[lang]);
-    var path = location.pathname.replace(/index\.html$/, '');
+    var path = location.pathname.replace(/index\.html$/, '').replace(/\/farming-guide\.html$/, '/farming-guide');
     var url = BASE + path;
     if (path === '/' || path === '') url = BASE + '/';
     set('meta[property="og:url"]', 'content', url);

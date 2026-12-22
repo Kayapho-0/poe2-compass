@@ -17,6 +17,7 @@
 | `pob-compare.html` | PoB2 빌드 비교기 — Path of Building 2 공유 코드(URL-safe Base64 + zlib) 두 개를 브라우저에서만 해독해 패시브 트리 차이·스킬 보조 젬·장비 슬롯을 비교, AI 질문용 요약 프롬프트 복사. 샘플 빌드 2개 내장 |
 | `uniques-db.html` | 1.0 유니크 DB — 신규·개편 18종 검색·슬롯/패치 필터, 패치 변경 이력(1.0.0c Hotfix 4·5), 빌드별 추천, 가격 등급(2026-12-13 기준) |
 | `campaign-guide.html` | 캠페인 1~6막 공략 — 액트별 영구 보상 체크리스트 28항목(localStorage, 홈과 공유)·진행률, 보스 팁, 레벨링 루틴 |
+| `farming-guide.html` | 한국식 쌀먹 가이드 — 자본별 화폐 파밍 루트 12종 비교 탐색기(자본 칩·키워드 검색), 순수익·시간당 수익·ROI·손익분기 계산기와 런 기록 20건(localStorage `poe2.farm.calc.v1`·`poe2.farm.runs.v1`), 거래소 골드 수수료·가격·정산 팁, 흔한 함정 5, FAQ 6. canonical은 확장자 없는 `/farming-guide` |
 | `ascendancy-trials.html` | 전직(어센던시) 시험 — 8점 로드맵, 세케마의 시련 명예·유물 세팅, 혼돈의 시련 디버프 선택, 전직 변경 |
 | `about.html` | 사이트 소개 · 데이터 기준 · 제작 방식 |
 | `privacy.html` | 개인정보처리방침(쿠키 · 로컬스토리지 · 애드센스 안내) |
@@ -30,7 +31,7 @@
 ## 4개 언어
 
 - 전환: 우측 상단 `KO / EN / JA / 中文`. 선택은 `localStorage`(`poe2-lang`)에 남고 URL에는 `?lang=en` 형태로 반영됩니다.
-- 번역 범위: 내비·헤더·푸터, 30초 진단(문항·결과 카드·성장 로드맵), 직업 도감, 생존 체크리스트 28항목, 패시브 트리 뷰어 UI(단계·노드 패널·안내), 가이드 7종 본문 전체(계산기·빌드 비교기 UI·결과 문구 포함), about·privacy, 모든 페이지 `<meta name="description">`. 계산기·비교기 결과 문구는 페이지 안 숨김 `data-i18n` 템플릿(`POE2.t(key, vars)`)을 씁니다.
+- 번역 범위: 내비·헤더·푸터, 30초 진단(문항·결과 카드·성장 로드맵), 직업 도감, 생존 체크리스트 28항목, 패시브 트리 뷰어 UI(단계·노드 패널·안내), 가이드 8종 본문 전체(계산기·빌드 비교기·쌀먹 가이드 UI·결과 문구 포함), about·privacy, 모든 페이지 `<meta name="description">`. 계산기·비교기 결과 문구는 페이지 안 숨김 `data-i18n` 템플릿(`POE2.t(key, vars)`)을 씁니다.
 - 패시브 노드 이름은 게임 표기 그대로 영문을 쓰고, 한국어에서만 뜻풀이를 덧붙입니다.
 - `hreflang`(ko/en/ja/zh-Hans/x-default)은 모든 페이지 `<head>`와 `sitemap.xml`에 들어 있습니다.
 - 번역 원본은 `work/poe2/i18n/`(추출·검수 스크립트 포함)에서 관리하고 `work/poe2/assemble.py`가 `index.html`에 인라인합니다(미니앱은 외부 요청이 없어야 하므로).
