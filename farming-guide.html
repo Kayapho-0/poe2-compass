@@ -634,6 +634,12 @@
     /* ── 2) net profit calculator + run log ── */
     var root = el("fg-calc");
     if (!root) return;
+    var lastMsg = [];
+    function renderMsg() {
+      var m = el("fg-save-msg"); if (!m) return;
+      m.textContent = lastMsg.map(function (p) { return t(p.key, p.vars || {}); }).join(" ");
+    }
+    function setMsg(parts) { lastMsg = parts || []; renderMsg(); }
     var STORE_CALC = "poe2.farm.calc.v1", STORE_RUNS = "poe2.farm.runs.v1", MAX = 20;
     var DEF = { name: "", rate: "300", min: "30", invest: "50", investU: "ex", reward: "600", rewardU: "ex", fee: "10", feeU: "ex" };
     var state = {};
@@ -743,7 +749,7 @@
     if (el("fg-reset")) el("fg-reset").addEventListener("click", function () {
       Object.keys(DEF).forEach(function (k) { state[k] = DEF[k]; });
       pull(); saveCalc(); renderCalc();
-      if (el("fg-save-msg")) el("fg-save-msg").textContent = "";
+      setMsg([]);
     });
 
     /* run log */
@@ -794,10 +800,11 @@
       var dropped = runs.length > MAX;
       if (dropped) runs = runs.slice(0, MAX);
       var ok = saveRuns();
-      var msg = "";
-      if (ok) { msg = t("fg.js.saved", { name: nm || t("fg.js.unnamed"), n: runs.length }); if (dropped) msg += " " + t("fg.js.logMax"); }
-      else msg = t("fg.js.saveFail");
-      if (el("fg-save-msg")) el("fg-save-msg").textContent = msg;
+      if (ok) {
+        lastMsg = [{ key: "fg.js.saved", vars: { name: nm || t("fg.js.unnamed"), n: runs.length } }];
+        if (dropped) lastMsg.push({ key: "fg.js.logMax" });
+      } else lastMsg = [{ key: "fg.js.saveFail" }];
+      renderMsg();
       renderRuns();
     });
     if (el("fg-log-body")) el("fg-log-body").addEventListener("click", function (ev) {
@@ -806,14 +813,14 @@
       var i = parseInt(b.getAttribute("data-i"), 10);
       if (i >= 0 && i < runs.length) {
         runs.splice(i, 1); saveRuns(); renderRuns();
-        if (el("fg-save-msg")) el("fg-save-msg").textContent = "";
+        setMsg([]);
       }
     });
     if (el("fg-log-clear")) el("fg-log-clear").addEventListener("click", function () {
       runs = []; saveRuns(); renderRuns();
-      if (el("fg-save-msg")) el("fg-save-msg").textContent = t("fg.js.logCleared");
+      setMsg([{ key: "fg.js.logCleared" }]);
     });
-    if (P && P.onChange) P.onChange(function () { renderCalc(); renderRuns(); });
+    if (P && P.onChange) P.onChange(function () { renderCalc(); renderRuns(); renderMsg(); });
 
     pull();
     renderCalc();
