@@ -63,12 +63,22 @@
   <div class="inner">
     <a href="./index.html" data-nav="index" data-i18n="nav.home">홈 · 30초 추천</a>
     <a href="./starter-builds.html" data-nav="starter-builds" aria-current="page" data-i18n="nav.builds">스타터 티어</a>
-    <a href="./spirit-guide.html" data-nav="spirit-guide" data-i18n="nav.spirit">정신력 100</a>
-    <a href="./act-survival.html" data-nav="act-survival" data-i18n="nav.act">액트 막힘</a>
+    <a href="./campaign-guide.html" data-nav="campaign-guide" data-i18n="nav.campaign">캠페인 공략</a>
+    <a href="./uniques-db.html" data-nav="uniques-db" data-i18n="nav.uniques">유니크 DB</a>
     <a href="./ascendancy-trials.html" data-nav="ascendancy-trials" data-i18n="nav.trials">전직 시험</a>
-    <a href="./currency-crafting.html" data-nav="currency-crafting" data-i18n="nav.currency">화폐 가이드</a>
-    <a href="./defense-calculator.html" data-nav="defense-calculator" data-i18n="nav.defense">저항 계산기</a>
-    <a href="./pob-compare.html" data-nav="pob-compare" data-i18n="nav.pob">빌드 비교</a>
+    <details class="nav-more"><summary data-i18n="nav.guides">가이드</summary>
+      <div class="pop">
+        <a href="./spirit-guide.html" data-nav="spirit-guide" data-i18n="nav.spirit">정신력 100</a>
+        <a href="./act-survival.html" data-nav="act-survival" data-i18n="nav.act">액트 막힘</a>
+        <a href="./currency-crafting.html" data-nav="currency-crafting" data-i18n="nav.currency">화폐 가이드</a>
+      </div>
+    </details>
+    <details class="nav-more"><summary data-i18n="nav.tools">도구</summary>
+      <div class="pop">
+        <a href="./defense-calculator.html" data-nav="defense-calculator" data-i18n="nav.defense">저항 계산기</a>
+        <a href="./pob-compare.html" data-nav="pob-compare" data-i18n="nav.pob">빌드 비교</a>
+      </div>
+    </details>
     <a href="./about.html" data-nav="about" data-i18n="nav.about">소개</a>
   </div>
 </nav>
@@ -130,75 +140,109 @@
   </div>
   <div data-i18n-html="sb.div4" class="note"><b>하드코어 · SSF</b> — 하드코어 1위는 마스터 앳 암즈(14.4%)이고 애컬라이트 오브 차율라(10.9%)·타이탄(8.6%)이 뒤를 잇습니다. SSF는 마스터 앳 암즈 22.2% · 타이탄 11.3% · 인필트레이터 8.0% 순입니다. 1.0 신규 전직 4개(마스터 앳 암즈·인필트레이터·어새신·나이트)가 상위 10위 점유율의 40.9%를 차지합니다.</div>
 
-  <h3 data-i18n-html="sb.h31" class="sub" id="meta-builds">지금 인기 메타 빌드 — 티어와 특징</h3>
+  <div class="rule"><span>LADDER META EXPLORER · 2026-12-22</span></div>
+  <h3 data-i18n-html="sb.h31" class="sub" id="meta-explorer">래더 메타 탐색기 — 전직 27종 점유율 · 리그 4종 비교</h3>
+  <div class="panel">
+    <div class="mx-tabs" role="group" aria-label="리그 선택" data-i18n-aria="mx.tabsAria">
+      <button type="button" class="mx-tab" data-league="sc" aria-pressed="true" data-i18n="mx.lSC">SC 트레이드</button>
+      <button type="button" class="mx-tab" data-league="hc" aria-pressed="false" data-i18n="mx.lHC">하드코어</button>
+      <button type="button" class="mx-tab" data-league="ssf" aria-pressed="false" data-i18n="mx.lSSF">SSF</button>
+      <button type="button" class="mx-tab" data-league="hcssf" aria-pressed="false" data-i18n="mx.lHCSSF">HC SSF</button>
+    </div>
+    <p class="mx-note" id="mx-league-note" data-i18n="mx.noteSC">poe.ninja·mgn.gg Day 10 스냅샷(2026-12-21) — SC 트레이드 124,060명, 전직 27종 전체.</p>
+    <div class="mx-bar">
+      <input class="mx-search" id="mx-search" type="search" data-i18n-ph="mx.ph" data-i18n-aria="mx.searchAria" placeholder="전직·직업 검색 (예: duelist, Titan)" aria-label="전직 검색">
+      <select class="mx-sort" id="mx-sort" data-i18n-aria="mx.sortAria" aria-label="정렬">
+        <option value="share" data-i18n="mx.sortShare">점유율순</option>
+        <option value="name" data-i18n="mx.sortName">이름순</option>
+      </select>
+    </div>
+    <div class="u-chips" id="mx-classes" role="group" aria-label="직업 필터" data-i18n-aria="mx.clsAria"></div>
+    <div class="barlist" id="mx-list"></div>
+    <p class="mx-empty" id="mx-empty" hidden data-i18n="mx.empty">조건에 맞는 전직이 없습니다. 검색어를 지우거나 필터를 바꿔 보세요.</p>
+    <div class="bf-count"><span data-i18n="mx.showing">표시 중</span> <span id="mx-count">27 / 27</span></div>
+    <p class="mx-note" data-i18n="mx.foot">점유율은 공개 래더의 전직 비중(인기도)이며 전투력 순위가 아닙니다. 숫자는 mgn.gg가 정리한 2026-12-21 Day 10 스냅샷(SC 124,060 · SSF 7,753 · HC 6,107 · HCSSF 5,189명)을 그대로 옮겼습니다. 위 표의 12-22 poe.ninja 값과 소수점 차이가 날 수 있습니다.</p>
+  </div>
+
+  <h3 data-i18n-html="sb.h32" class="sub" id="meta-builds">지금 인기 메타 빌드 — 티어와 특징</h3>
   <div class="prose"><p data-i18n-html="sb.p6">티어리스트마다 등급이 조금씩 다르지만, 12-18~19 기준 공통으로 최상단에 올라온 빌드는 아래 다섯 갈래입니다. 카드를 누르면 열립니다.</p></div>
   <div class="tiergroup">
-    <h3 data-i18n-html="sb.h32">S <span>2026-12-22 인기·평가 상위</span></h3>
+    <h3 data-i18n-html="sb.h33">S <span>2026-12-22 인기·평가 상위</span></h3>
 
     <details class="bld" id="meta-eviscerate">
       <summary data-i18n-html="sb.summary1"><span class="bn"><b>마스터 앳 암즈 → 내장 적출 (Eviscerate)</b><small>듀얼리스트 · 양손검 + 초록엄니(Greentusk) 쌍수</small></span><span class="tb">S</span></summary>
       <div class="body">
-        <div class="kvrow"><span class="k">주력</span><span class="v">내장 적출 (Eviscerate) + 교전 (Engage)</span></div>
-        <div class="kvrow"><span class="k">보조</span><span class="v">모래돌풍 (Sandblast) · 재의 전령 (Herald of Ash) · 광폭 (Berserk)</span></div>
-        <div class="kvrow"><span class="k">핵심</span><span class="v">초록엄니(Greentusk) 두 자루로 교전 명중 시 흘려보내기 → 격분 충전을 모아 내장 적출로 소모·순간이동 연속 베기</span></div>
-        <div class="kvrow"><span class="k">평가</span><span class="v">RankedBoost 12-19 S 티어 1위 · 래더 1위 전직 · 풍월량 방송(12-17)으로 화제</span></div>
-        <div class="gemrow"><span class="gem main">내장 적출</span><span class="gem">교전</span><span class="gem">모래돌풍</span><span class="gem">재의 전령</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv1k">주력</span><span class="v" data-i18n-html="sb.kv1v">내장 적출 (Eviscerate) + 교전 (Engage)</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv2k">보조</span><span class="v" data-i18n-html="sb.kv2v">모래돌풍 (Sandblast) · 재의 전령 (Herald of Ash) · 광폭 (Berserk)</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv3k">핵심</span><span class="v" data-i18n-html="sb.kv3v">초록엄니(Greentusk) 두 자루로 교전 명중 시 흘려보내기 → 격분 충전을 모아 내장 적출로 소모·순간이동 연속 베기</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv4k">평가</span><span class="v" data-i18n-html="sb.kv4v">RankedBoost 12-19 S 티어 1위 · 래더 1위 전직 · 풍월량 방송(12-17)으로 화제</span></div>
+        <div class="gemrow"><span class="gem main" data-i18n-html="sb.gm1">내장 적출</span><span class="gem" data-i18n-html="sb.gm2">교전</span><span class="gem" data-i18n-html="sb.gm3">모래돌풍</span><span class="gem" data-i18n-html="sb.gm4">재의 전령</span></div>
+        <div class="kvrow"><span class="k" data-i18n="mx.kTurn">전환점</span><span class="v" data-i18n-html="mx.turn_meta_eviscerate">액트 1부터 교전(Engage)으로 격분을 모읍니다. 2차 전직 후 내장 적출로 전환하고, 양손검을 한 손에 드는 <b>거인의 피</b> 패시브를 먼저 찍습니다.</span></div>
+        <div class="kvrow"><span class="k" data-i18n="mx.kUniq">필수 유니크</span><span class="v" data-i18n-html="mx.uniq_meta_eviscerate"><b>Greentusk</b> 두 자루 — 12-13 기준 약 <b>1.1 Divine</b>(expensive). 교전이 흘려보내기를 부여하고 타격이 이를 소비하는 구조를 완성합니다.</span></div>
         <p data-i18n-html="sb.p7" class="why">내장 적출은 격분 충전 1개당 기본 타격 3회, 처치할수록 피해 5% 증폭·범위 10% 증가(최대 100%)가 붙는 기술입니다. <b>격분이 없는 상태에서 교전 한 번에 3~4개가 차는지</b>만 확인하면 바로 굴러갑니다. 양손검을 한 손에 들 수 있게 하는 <b>거인의 피</b> 패시브가 사실상 필수입니다.</p>
-        <div class="caution"><b>주의</b> — 적 사이로 순간이동해 들어가는 구조라 생명력 흡수·방어도·저항이 먼저입니다. 흡수가 제한되거나 적이 단단한 지역에서는 딜이 끊기기 쉽고, 초반에는 교전으로 충전을 모으는 리듬을 익혀야 합니다.</div>
+        <div class="caution" data-i18n-html="sb.cau1"><b>주의</b> — 적 사이로 순간이동해 들어가는 구조라 생명력 흡수·방어도·저항이 먼저입니다. 흡수가 제한되거나 적이 단단한 지역에서는 딜이 끊기기 쉽고, 초반에는 교전으로 충전을 모으는 리듬을 익혀야 합니다.</div>
       </div>
     </details>
 
     <details class="bld" id="meta-darttrap">
       <summary data-i18n-html="sb.summary2"><span class="bn"><b>인필트레이터 → Dart Trap</b><small>쉐도우 · 화살침 덫 + 파편 덫</small></span><span class="tb">S</span></summary>
       <div class="body">
-        <div class="kvrow"><span class="k">주력</span><span class="v">Dart Trap (화살침 덫) · Shrapnel Trap (파편 덫)</span></div>
-        <div class="kvrow"><span class="k">보조</span><span class="v">Multitrap · Deadly Poison II · Fork · Heft</span></div>
-        <div class="kvrow"><span class="k">평가</span><span class="v">5개 리스트 공통 S · 래더 3위(8.9%, 7일간 -3.4%p) · Mobalytics "너프 유력" 경고</span></div>
-        <div class="gemrow"><span class="gem main">화살침 덫</span><span class="gem">파편 덫</span><span class="gem">다중 덫</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv5k">주력</span><span class="v" data-i18n-html="sb.kv5v">Dart Trap (화살침 덫) · Shrapnel Trap (파편 덫)</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv6k">보조</span><span class="v" data-i18n-html="sb.kv6v">Multitrap · Deadly Poison II · Fork · Heft</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv7k">평가</span><span class="v" data-i18n-html="sb.kv7v">5개 리스트 공통 S · 래더 3위(8.9%, 7일간 -3.4%p) · Mobalytics "너프 유력" 경고</span></div>
+        <div class="gemrow"><span class="gem main" data-i18n-html="sb.gm5">화살침 덫</span><span class="gem" data-i18n-html="sb.gm6">파편 덫</span><span class="gem" data-i18n-html="sb.gm7">다중 덫</span></div>
+        <div class="kvrow"><span class="k" data-i18n="mx.kTurn">전환점</span><span class="v" data-i18n-html="mx.turn_meta_darttrap">액트 1~2는 Freezing·Dart Trap, 2차 전직 뒤 Impale(관통) 덫으로 넘어갑니다. 맵에서는 Impale로 갈아타는 흐름입니다.</span></div>
+        <div class="kvrow"><span class="k" data-i18n="mx.kUniq">필수 유니크</span><span class="v" data-i18n-html="mx.uniq_meta_darttrap">필수 유니크 없음 — 평범한 단검·덫으로 캠페인부터 맵까지 굴러갑니다.</span></div>
         <p data-i18n-html="sb.p8" class="why">덫을 미리 깔고 한 번에 터뜨리는 구조라 보스 단일 딜이 최상위권이고, 비슷한 장비에서 다른 빌드보다 싸게 굴러갑니다. 다만 1주차 래더에서는 덫으로 캠페인을 민 뒤 맵핑에서 다른 빌드로 갈아탄 사람이 많아 점유율이 빠지고 있습니다.</p>
-        <div class="caution"><b>주의</b> — 액트 1~2에서는 힘이 떨어지고, 넓은 지역에서는 덫을 깔고 터뜨리는 리듬이 번거롭습니다. GGG가 예고한 덫·독 상향이 적용되면 다시 올라갈 수 있어 다음 패치를 지켜볼 빌드입니다.</div>
+        <div class="caution" data-i18n-html="sb.cau2"><b>주의</b> — 액트 1~2에서는 힘이 떨어지고, 넓은 지역에서는 덫을 깔고 터뜨리는 리듬이 번거롭습니다. GGG가 예고한 덫·독 상향이 적용되면 다시 올라갈 수 있어 다음 패치를 지켜볼 빌드입니다.</div>
       </div>
     </details>
 
     <details class="bld" id="meta-chayula">
       <summary data-i18n-html="sb.summary3"><span class="bn"><b>애컬라이트 오브 차율라 → Poisonburst Arrow</b><small>몽크 · 활 또는 단검 카오스</small></span><span class="tb">S</span></summary>
       <div class="body">
-        <div class="kvrow"><span class="k">주력</span><span class="v">Poisonburst Arrow · Gas Arrow · Toxic Growth</span></div>
-        <div class="kvrow"><span class="k">보조</span><span class="v">Herald of Plague · Deadly Poison II · Bursting Plague · Fork</span></div>
-        <div class="kvrow"><span class="k">평가</span><span class="v">리스트 4~5곳 S · 래더 2위(14.2%, 7일간 +3.1%p)</span></div>
-        <div class="gemrow"><span class="gem main">Poisonburst Arrow</span><span class="gem">Gas Arrow</span><span class="gem">Toxic Growth</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv8k">주력</span><span class="v" data-i18n-html="sb.kv8v">Poisonburst Arrow · Gas Arrow · Toxic Growth</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv9k">보조</span><span class="v" data-i18n-html="sb.kv9v">Herald of Plague · Deadly Poison II · Bursting Plague · Fork</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv10k">평가</span><span class="v" data-i18n-html="sb.kv10v">리스트 4~5곳 S · 래더 2위(14.2%, 7일간 +3.1%p)</span></div>
+        <div class="gemrow"><span class="gem main" data-i18n-html="sb.gm8">Poisonburst Arrow</span><span class="gem" data-i18n-html="sb.gm9">Gas Arrow</span><span class="gem" data-i18n-html="sb.gm10">Toxic Growth</span></div>
+        <div class="kvrow"><span class="k" data-i18n="mx.kTurn">전환점</span><span class="v" data-i18n-html="mx.turn_meta_chayula">2차 전직에서 <b>보라 불꽃</b>을 고르는 순간 카오스 피해가 켜집니다. Poisonburst Arrow는 활만 갈아 끼우면 됩니다.</span></div>
+        <div class="kvrow"><span class="k" data-i18n="mx.kUniq">필수 유니크</span><span class="v" data-i18n-html="mx.uniq_meta_chayula">필수 유니크 없음 — 고유 아이템 없이 시작할 수 있습니다.</span></div>
         <p data-i18n-html="sb.p9" class="why">1.0에서 개편된 Decay 노드가 허럴드가 아닌 공격 적중에 카오스 피해를 더해 주고, 독이 처치 후 주변으로 퍼집니다. 고유 아이템 없이 평범한 활로도 캠페인부터 맵까지 이어지고, 1.0.0c에서 Keeper of the Flame 공속 문제가 수정돼 안정됐습니다.</p>
-        <div class="caution"><b>주의</b> — 붉은 어둠(Darkness) 관련 UI에 최대치가 잘못 표시되는 표시 버그가 있습니다(실제 수치는 정상). 순간이동·근접 빌드에 비해 보스 폭딜은 한 박자 느립니다.</div>
+        <div class="caution" data-i18n-html="sb.cau3"><b>주의</b> — 붉은 어둠(Darkness) 관련 UI에 최대치가 잘못 표시되는 표시 버그가 있습니다(실제 수치는 정상). 순간이동·근접 빌드에 비해 보스 폭딜은 한 박자 느립니다.</div>
       </div>
     </details>
 
     <details class="bld" id="meta-cyclone">
       <summary data-i18n-html="sb.summary4"><span class="bn"><b>마스터 앳 암즈 → Cyclone</b><small>듀얼리스트 · 회오리 + Worldcutter / 출혈 Perforate</small></span><span class="tb">S</span></summary>
       <div class="body">
-        <div class="kvrow"><span class="k">주력</span><span class="v">Cyclone (회오리) · Charged Slash (충전 베기) · Worldcutter</span></div>
-        <div class="kvrow"><span class="k">보조</span><span class="v">Perforate 출혈 · Sand Disk · 전투의 전통 선택</span></div>
-        <div class="kvrow"><span class="k">평가</span><span class="v">Mobalytics S · Maxroll A · 래더 1위 전직의 대표 갈래</span></div>
-        <div class="gemrow"><span class="gem main">Cyclone</span><span class="gem">Charged Slash</span><span class="gem">Perforate</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv11k">주력</span><span class="v" data-i18n-html="sb.kv11v">Cyclone (회오리) · Charged Slash (충전 베기) · Worldcutter</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv12k">보조</span><span class="v" data-i18n-html="sb.kv12v">Perforate 출혈 · Sand Disk · 전투의 전통 선택</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv13k">평가</span><span class="v" data-i18n-html="sb.kv13v">Mobalytics S · Maxroll A · 래더 1위 전직의 대표 갈래</span></div>
+        <div class="gemrow"><span class="gem main" data-i18n-html="sb.gm11">Cyclone</span><span class="gem" data-i18n-html="sb.gm12">Charged Slash</span><span class="gem" data-i18n-html="sb.gm13">Perforate</span></div>
+        <div class="kvrow"><span class="k" data-i18n="mx.kTurn">전환점</span><span class="v" data-i18n-html="mx.turn_meta_cyclone">초반 Charged Slash로 레벨업하고 맵핑에서 물리 Cyclone으로 넘어갑니다.</span></div>
+        <div class="kvrow"><span class="k" data-i18n="mx.kUniq">필수 유니크</span><span class="v" data-i18n-html="mx.uniq_meta_cyclone">선택 — 화염 갈래라면 <b>Oro's Sacrifice</b>(12-13 기준 약 <b>1.4 Divine</b>). 없으면 희귀 양손검으로 굴립니다.</span></div>
         <p data-i18n-html="sb.p10" class="why">초반에는 충전 베기로 레벨을 올리고 맵핑에서 물리 Cyclone으로 넘어갑니다. 전직 노드 다재다능한 대가로 무기 세트를 하나 더 얻어 태세와 무기 숙련을 유연하게 씁니다. 1.0.0c에서 Sand Disk 보조와 Lessons in War 근접 판정 버그가 수정됐습니다.</p>
-        <div class="caution"><b>주의</b> — 1.0.0c Hotfix 4는 빙결 지면 무시와 시각 문제만 고쳤고, 예고된 Cyclone 기본 피해 약 28% 상향·채널링 단축은 아직 적용되지 않았습니다. 원소 Cyclone은 T15 이상 지도에서 약해집니다.</div>
+        <div class="caution" data-i18n-html="sb.cau4"><b>주의</b> — 1.0.0c Hotfix 4는 빙결 지면 무시와 시각 문제만 고쳤고, 예고된 Cyclone 기본 피해 약 28% 상향·채널링 단축은 아직 적용되지 않았습니다. 원소 Cyclone은 T15 이상 지도에서 약해집니다.</div>
       </div>
     </details>
 
     <details class="bld" id="meta-deadeye">
       <summary data-i18n-html="sb.summary5"><span class="bn"><b>데드아이 → Ice Shot · Snipe</b><small>레인저 · 활</small></span><span class="tb">S</span></summary>
       <div class="body">
-        <div class="kvrow"><span class="k">주력</span><span class="v">Ice Shot (얼음 화살) · Snipe (저격)</span></div>
-        <div class="kvrow"><span class="k">보조</span><span class="v">Lightning Arrow (번개 화살)로 전환도 쉬움</span></div>
-        <div class="kvrow"><span class="k">평가</span><span class="v">리스트 A~S · 래더 4위(5.8%) · 고유 아이템 없이 시작 가능</span></div>
-        <div class="gemrow"><span class="gem main">Ice Shot</span><span class="gem">Snipe</span><span class="gem">Lightning Arrow</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv14k">주력</span><span class="v" data-i18n-html="sb.kv14v">Ice Shot (얼음 화살) · Snipe (저격)</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv15k">보조</span><span class="v" data-i18n-html="sb.kv15v">Lightning Arrow (번개 화살)로 전환도 쉬움</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv16k">평가</span><span class="v" data-i18n-html="sb.kv16v">리스트 A~S · 래더 4위(5.8%) · 고유 아이템 없이 시작 가능</span></div>
+        <div class="gemrow"><span class="gem main" data-i18n-html="sb.gm14">Ice Shot</span><span class="gem" data-i18n-html="sb.gm15">Snipe</span><span class="gem" data-i18n-html="sb.gm16">Lightning Arrow</span></div>
+        <div class="kvrow"><span class="k" data-i18n="mx.kTurn">전환점</span><span class="v" data-i18n-html="mx.turn_meta_deadeye">Ice Shot으로 잡몹을 정리하고 희귀·보스는 Snipe로 마무리합니다. Lightning Arrow로 전환도 쉽습니다.</span></div>
+        <div class="kvrow"><span class="k" data-i18n="mx.kUniq">필수 유니크</span><span class="v" data-i18n-html="mx.uniq_meta_deadeye">필수 유니크 없음 — 활만 교체하면 됩니다.</span></div>
         <p data-i18n-html="sb.p11" class="why">화면 전체를 얼려 안전하게 정리하고, Snipe로 희귀 몬스터와 맵 보스를 처리합니다. 장비 요구가 낮고 활만 갈아 끼우면 되며, 1.0에서 치명타가 사라진 뒤에도 냉기 피해 중심으로 안정적입니다.</p>
-        <div class="caution"><b>주의</b> — Snipe 타이밍을 익혀야 하고 지속 피해에 약합니다. 액트5 보스에서는 체력이 낮아 먼저 죽기 쉬우니 냉기 저항과 생명력을 챙기세요.</div>
+        <div class="caution" data-i18n-html="sb.cau5"><b>주의</b> — Snipe 타이밍을 익혀야 하고 지속 피해에 약합니다. 액트5 보스에서는 체력이 낮아 먼저 죽기 쉬우니 냉기 저항과 생명력을 챙기세요.</div>
       </div>
     </details>
   </div>
   <div data-i18n-html="sb.div5" class="note"><b>그 외 상위 후보</b> — <b>인퍼널리스트 · 소환수 군단</b>(래더 6위 5.6%), <b>젬링 리저네어 · Oil Grenade</b>(5.7%, ▲), <b>워브링어 · Shield Wall</b>(RankedBoost S), <b>패스파인더 · Poison Bow</b>(RankedBoost S), <b>타이탄 · Boneshatter/Earthshatter</b>(SSF 2위 11.3%)가 꼽힙니다.</div>
 
-  <h3 data-i18n-html="sb.h33" class="sub" id="meta-shift">티어 변동과 아직 오지 않은 패치</h3>
+  <h3 data-i18n-html="sb.h34" class="sub" id="meta-shift">티어 변동과 아직 오지 않은 패치</h3>
   <div class="prose">
     <ul>
       <li data-i18n-html="sb.li1"><b>마스터 앳 암즈</b> — 출시 첫 주 리스트에서는 평가 보류·미평가였지만, 12-22 래더 1위(23.5%)이자 RankedBoost S 티어 1위(12-19)입니다. 새 전직일 뿐 약한 전직이 아니라는 점이 1주차 데이터로 확인됐습니다.</li>
@@ -211,14 +255,16 @@
 
   <div class="toc" aria-label="목차">
     <a data-i18n-html="sb.a1" href="#meta">최신 메타 12-22</a>
-    <a data-i18n-html="sb.a2" href="#patch">패치 1.0.0c</a>
-    <a data-i18n-html="sb.a3" href="#tier">티어 요약</a>
-    <a data-i18n-html="sb.a4" href="#mismatch">난이도 ≠ 성능</a>
-    <a data-i18n-html="sb.a5" href="#cards">스타터 카드 16</a>
-    <a data-i18n-html="sb.a6" href="#split">평가가 갈리는 전직</a>
-    <a data-i18n-html="sb.a7" href="#keystones">키스톤 거리</a>
-    <a data-i18n-html="sb.a8" href="#order">선택 순서</a>
-    <a data-i18n-html="sb.a9" href="#faq">자주 묻는 질문</a>
+    <a data-i18n-html="sb.a2" href="#meta-explorer">메타 탐색기</a>
+    <a data-i18n-html="sb.a3" href="#patch">패치 1.0.0c</a>
+    <a data-i18n-html="sb.a4" href="#tier">티어 요약</a>
+    <a data-i18n-html="sb.a5" href="#mismatch">난이도 ≠ 성능</a>
+    <a data-i18n-html="sb.a6" href="#cards">스타터 카드 16</a>
+    <a data-i18n-html="sb.a7" href="#sb-filter">빌드 필터</a>
+    <a data-i18n-html="sb.a8" href="#split">평가가 갈리는 전직</a>
+    <a data-i18n-html="sb.a9" href="#keystones">키스톤 거리</a>
+    <a data-i18n-html="sb.a10" href="#order">선택 순서</a>
+    <a data-i18n-html="sb.a11" href="#faq">자주 묻는 질문</a>
   </div>
 
   <div class="rule"><span>TIER SUMMARY</span></div>
@@ -246,230 +292,246 @@
     <p data-i18n-html="sb.p15">이유는 간단합니다. <b>클래스 난이도</b>는 그 클래스가 가진 기믹(패리, 태세 전환, 소환수 관리)의 양이고, <b>스타터 성능</b>은 특정 전직 + 특정 주력 스킬 조합이 1.0 캠페인에서 얼마나 세게 시작하는지입니다. 그래서 이 사이트는 두 축을 <b>분리해서</b> 보여줍니다. 직업 도감(홈 탭)에서도 클래스 난이도 점수와 1.0 스타터 배지를 따로 표기합니다.</p>
   </div>
   <div class="linkgrid">
-    <a data-i18n-html="sb.a10" class="linkcard" href="./index.html"><span class="ar">→</span><b>30초 직업·빌드 추천</b><small>질문 4개로 내 취향에 맞는 클래스 → 전직 → 스타터 카드 한 장</small></a>
-    <a data-i18n-html="sb.a11" class="linkcard" href="./spirit-guide.html"><span class="ar">→</span><b>정신력 100 총정리</b><small>전령·오라가 안 켜지는 이유와 액트1·3·5 획득처</small></a>
+    <a data-i18n-html="sb.a12" class="linkcard" href="./index.html"><span class="ar">→</span><b>30초 직업·빌드 추천</b><small>질문 4개로 내 취향에 맞는 클래스 → 전직 → 스타터 카드 한 장</small></a>
+    <a data-i18n-html="sb.a13" class="linkcard" href="./spirit-guide.html"><span class="ar">→</span><b>정신력 100 총정리</b><small>전령·오라가 안 켜지는 이유와 액트1·3·5 획득처</small></a>
   </div>
 
   <div class="rule"><span>STARTER CARDS</span></div>
   <h2 data-i18n-html="sb.h25" class="sec" id="cards">스타터 카드 16 — 전직별 주력 스킬과 주의점</h2>
   <div class="prose"><p data-i18n-html="sb.p16">카드를 누르면 열립니다. <b>주력/보조 스킬, 초반 사용 시점, 왜 평가가 높은지, 주의점</b> 순으로 적었습니다. 스킬 이름은 게임 내 표기를 따르고, 한국어 표기가 굳은 것만 한글로 적었습니다.</p></div>
+  <div class="panel tight" id="sb-filter">
+    <div class="mx-bar" style="margin-bottom:8px">
+      <input class="mx-search" id="bf-search" type="search" data-i18n-ph="bf.ph" data-i18n-aria="bf.searchAria" placeholder="16개 빌드 검색 (예: 덫, 활, 타이탄)" aria-label="빌드 검색">
+    </div>
+    <div class="u-chips" role="group" aria-label="티어 필터" data-i18n-aria="bf.tierAria">
+      <button type="button" class="mx-chip bf-chip" data-tier="all" aria-pressed="true" data-i18n="bf.all">전체</button>
+      <button type="button" class="mx-chip bf-chip" data-tier="S" aria-pressed="false">S</button>
+      <button type="button" class="mx-chip bf-chip" data-tier="A" aria-pressed="false">A</button>
+      <button type="button" class="mx-chip bf-chip" data-tier="B" aria-pressed="false">B</button>
+      <button type="button" class="mx-chip bf-chip" data-tier="C" aria-pressed="false">C</button>
+      <button type="button" class="mx-chip bf-chip" data-tier="?" aria-pressed="false" data-i18n="bf.hold">보류</button>
+    </div>
+    <div class="u-chips" id="bf-classes" role="group" aria-label="클래스 필터" data-i18n-aria="bf.clsAria"></div>
+    <div class="bf-count"><span data-i18n="bf.showing">표시 중</span> <span id="bf-count">16 / 16</span></div>
+  </div>
+  <p class="mx-empty" id="bf-empty" hidden data-i18n="bf.empty">조건에 맞는 빌드가 없습니다. 검색어를 지우거나 필터를 바꿔 보세요.</p>
 
   <div class="tiergroup">
-    <h3 data-i18n-html="sb.h34">S <span>1.0 첫 주 최상위</span></h3>
+    <h3 data-i18n-html="sb.h35">S <span>1.0 첫 주 최상위</span></h3>
 
-    <details class="bld" id="tact">
+    <details class="bld" id="tact" data-tier="S" data-cls="Mercenary">
       <summary data-i18n-html="sb.summary6"><span class="bn"><b>머서너리 → 택티션</b><small>석궁 · 영구 결빙 볼트 + 파편 탄환</small></span><span class="tb">S</span></summary>
       <div class="body">
-        <div class="kvrow"><span class="k">주력</span><span class="v">영구 결빙 볼트 (Permafrost Bolts)</span></div>
-        <div class="kvrow"><span class="k">보조</span><span class="v">파편 탄환 (Fragmentation Rounds) + 전령의 얼음 (Herald of Ice)</span></div>
-        <div class="kvrow"><span class="k">초반</span><span class="v">액트 1부터 바로 사용 가능. 1레벨~엔드게임까지 같은 주력.</span></div>
-        <div class="kvrow"><span class="k">평가</span><span class="v">5개 리스트 공통 S · 래더 주력 스킬 1·2위 계열</span></div>
-        <div class="gemrow"><span class="gem main">영구 결빙 볼트</span><span class="gem">파편 탄환</span><span class="gem">전령의 얼음</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv17k">주력</span><span class="v" data-i18n-html="sb.kv17v">영구 결빙 볼트 (Permafrost Bolts)</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv18k">보조</span><span class="v" data-i18n-html="sb.kv18v">파편 탄환 (Fragmentation Rounds) + 전령의 얼음 (Herald of Ice)</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv19k">초반</span><span class="v" data-i18n-html="sb.kv19v">액트 1부터 바로 사용 가능. 1레벨~엔드게임까지 같은 주력.</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv20k">평가</span><span class="v" data-i18n-html="sb.kv20v">5개 리스트 공통 S · 래더 주력 스킬 1·2위 계열</span></div>
+        <div class="gemrow"><span class="gem main" data-i18n-html="sb.gm17">영구 결빙 볼트</span><span class="gem" data-i18n-html="sb.gm18">파편 탄환</span><span class="gem" data-i18n-html="sb.gm19">전령의 얼음</span></div>
         <p data-i18n-html="sb.p17" class="why">버튼 두 개로 원거리에서 정리하고, 얼린 보스에 파편 탄환을 넣는 단순한 구조입니다. 1.0에서 탄약을 바꿔도 뒤에서 자동 재장전되어 훨씬 편해졌고, 래더에서 주력 스킬 1위·2위를 이 빌드 계열이 차지했습니다.</p>
-        <div class="caution"><b>주의</b> — 직선으로 쏘는 무기라 각도가 중요하고, 화면 밖에서 붙는 적에 약합니다. 얼음 저항·빙결 면역 몹은 파편 탄환으로 상대하세요.</div>
+        <div class="caution" data-i18n-html="sb.cau6"><b>주의</b> — 직선으로 쏘는 무기라 각도가 중요하고, 화면 밖에서 붙는 적에 약합니다. 얼음 저항·빙결 면역 몹은 파편 탄환으로 상대하세요.</div>
       </div>
     </details>
 
-    <details class="bld" id="trap">
+    <details class="bld" id="trap" data-tier="S" data-cls="Shadow">
       <summary data-i18n-html="sb.summary7"><span class="bn"><b>쉐도우 → 인필트레이터</b><small>단검·덫 · 화염 덫 / 독 덫 / 집속 덫</small></span><span class="tb">S</span></summary>
       <div class="body">
-        <div class="kvrow"><span class="k">주력</span><span class="v">덫 (화염 덫 · 독 덫 · 집속 덫)</span></div>
-        <div class="kvrow"><span class="k">보조</span><span class="v">초반 Freezing / Dart Trap → 후반 Impale(관통) 덫</span></div>
-        <div class="kvrow"><span class="k">초반</span><span class="v">액트 1이 가장 힘든 구간. 2차 전직 뒤부터 빌드가 완성됩니다.</span></div>
-        <div class="kvrow"><span class="k">평가</span><span class="v">5개 리스트 공통 S · 래더 6시간 시점 전직 1위(8%)</span></div>
-        <div class="gemrow"><span class="gem main">화염 덫</span><span class="gem">독 덫</span><span class="gem">집속 덫</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv21k">주력</span><span class="v" data-i18n-html="sb.kv21v">덫 (화염 덫 · 독 덫 · 집속 덫)</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv22k">보조</span><span class="v" data-i18n-html="sb.kv22v">초반 Freezing / Dart Trap → 후반 Impale(관통) 덫</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv23k">초반</span><span class="v" data-i18n-html="sb.kv23v">액트 1이 가장 힘든 구간. 2차 전직 뒤부터 빌드가 완성됩니다.</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv24k">평가</span><span class="v" data-i18n-html="sb.kv24v">5개 리스트 공통 S · 래더 6시간 시점 전직 1위(8%)</span></div>
+        <div class="gemrow"><span class="gem main" data-i18n-html="sb.gm20">화염 덫</span><span class="gem" data-i18n-html="sb.gm21">독 덫</span><span class="gem" data-i18n-html="sb.gm22">집속 덫</span></div>
         <p data-i18n-html="sb.p18" class="why">전직 노드에 버릴 것이 거의 없고(전문적인 계획 = 재사용 +1), 덫을 미리 깔고 한 번에 터뜨리는 구조라 보스 단일 딜이 최상위권입니다. 신규 클래스지만 덫만 따라가면 어렵지 않습니다.</p>
-        <div class="caution"><b>주의</b> — 액트 1과 잡몹 정리가 “그저 그렇다”는 평이 많습니다. 맵에서는 Freezing·Concussive 덫 성능이 떨어져 Impale로 갈아타야 합니다.</div>
+        <div class="caution" data-i18n-html="sb.cau7"><b>주의</b> — 액트 1과 잡몹 정리가 “그저 그렇다”는 평이 많습니다. 맵에서는 Freezing·Concussive 덫 성능이 떨어져 Impale로 갈아타야 합니다.</div>
       </div>
     </details>
 
-    <details class="bld" id="chayula">
+    <details class="bld" id="chayula" data-tier="S" data-cls="Monk">
       <summary data-i18n-html="sb.summary8"><span class="bn"><b>몽크 → 애컬라이트 오브 차율라</b><small>단검·덫·활 · 카오스 덫 / Poisonburst Arrow</small></span><span class="tb">S</span></summary>
       <div class="body">
-        <div class="kvrow"><span class="k">주력</span><span class="v">카오스 덫(독 덫·집속 덫·기폭) 또는 Poisonburst Arrow</span></div>
-        <div class="kvrow"><span class="k">보조</span><span class="v">차율라의 선물 + 몽상가의 전령</span></div>
-        <div class="kvrow"><span class="k">초반</span><span class="v">2차 전직에서 ‘보라 불꽃’을 고르는 순간부터 빌드가 살아납니다.</span></div>
-        <div class="kvrow"><span class="k">평가</span><span class="v">5개 리스트 공통 S · 1.0 개편 수혜</span></div>
-        <div class="gemrow"><span class="gem main">독 덫</span><span class="gem">집속 덫</span><span class="gem">기폭</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv25k">주력</span><span class="v" data-i18n-html="sb.kv25v">카오스 덫(독 덫·집속 덫·기폭) 또는 Poisonburst Arrow</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv26k">보조</span><span class="v" data-i18n-html="sb.kv26v">차율라의 선물 + 몽상가의 전령</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv27k">초반</span><span class="v" data-i18n-html="sb.kv27v">2차 전직에서 ‘보라 불꽃’을 고르는 순간부터 빌드가 살아납니다.</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv28k">평가</span><span class="v" data-i18n-html="sb.kv28v">5개 리스트 공통 S · 1.0 개편 수혜</span></div>
+        <div class="gemrow"><span class="gem main" data-i18n-html="sb.gm23">독 덫</span><span class="gem" data-i18n-html="sb.gm24">집속 덫</span><span class="gem" data-i18n-html="sb.gm25">기폭</span></div>
         <p data-i18n-html="sb.p19" class="why">카오스 피해는 치명타를 안 쓰는 쪽이라 1.0의 치명타 삭제 영향에서 비켜갑니다. 화면 전체를 정리하면서 보스도 안전하게 잡는 편안한 스타터입니다.</p>
-        <div class="caution"><b>주의</b> — 전령 연계는 초반엔 강하지만 엔드게임에서 힘이 빠집니다. 2차 전직 선택을 놓치면 빌드가 안 굴러갑니다.</div>
+        <div class="caution" data-i18n-html="sb.cau8"><b>주의</b> — 전령 연계는 초반엔 강하지만 엔드게임에서 힘이 빠집니다. 2차 전직 선택을 놓치면 빌드가 안 굴러갑니다.</div>
       </div>
     </details>
 
-    <details class="bld" id="martial">
+    <details class="bld" id="martial" data-tier="S" data-cls="Monk">
       <summary data-i18n-html="sb.summary9"><span class="bn"><b>몽크 → 마셜 아티스트</b><small>육척봉 · Whirling Assault 계열 근접</small></span><span class="tb">S</span></summary>
       <div class="body">
-        <div class="kvrow"><span class="k">주력</span><span class="v">육척봉 근접 (Whirling Assault 계열)</span></div>
-        <div class="kvrow"><span class="k">보조</span><span class="v">기름·화염 계열 보조로 보스 폭딜</span></div>
-        <div class="kvrow"><span class="k">초반</span><span class="v">1차 전직 전까지는 평범하고, 전직 후 딜·생존이 한 번에 뜁니다.</span></div>
-        <div class="kvrow"><span class="k">평가</span><span class="v">S (1.0에서 하향됐지만 여전히 최상위)</span></div>
-        <div class="gemrow"><span class="gem main">육척봉 근접</span><span class="gem">원소 연계</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv29k">주력</span><span class="v" data-i18n-html="sb.kv29v">육척봉 근접 (Whirling Assault 계열)</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv30k">보조</span><span class="v" data-i18n-html="sb.kv30v">기름·화염 계열 보조로 보스 폭딜</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv31k">초반</span><span class="v" data-i18n-html="sb.kv31v">1차 전직 전까지는 평범하고, 전직 후 딜·생존이 한 번에 뜁니다.</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv32k">평가</span><span class="v" data-i18n-html="sb.kv32v">S (1.0에서 하향됐지만 여전히 최상위)</span></div>
+        <div class="gemrow"><span class="gem main" data-i18n-html="sb.gm26">육척봉 근접</span><span class="gem" data-i18n-html="sb.gm27">원소 연계</span></div>
         <p data-i18n-html="sb.p20" class="why">전직 노드(돌주먹의 도 등)가 게임 전체에서 손꼽히게 강합니다. 보스를 순식간에 녹이는 손맛을 원하면 이쪽입니다.</p>
-        <div class="caution"><b>주의</b> — 1.0에서 너프를 받았고, 맵 잡몹 정리 조작감은 호불호가 갈립니다. 하이브리드로 섞으면 실패하기 쉬우니 검증된 트리를 그대로 따라가세요.</div>
+        <div class="caution" data-i18n-html="sb.cau9"><b>주의</b> — 1.0에서 너프를 받았고, 맵 잡몹 정리 조작감은 호불호가 갈립니다. 하이브리드로 섞으면 실패하기 쉬우니 검증된 트리를 그대로 따라가세요.</div>
       </div>
     </details>
   </div>
 
   <div class="tiergroup">
-    <h3 data-i18n-html="sb.h35">A <span>첫 캐릭터로 무난한 축</span></h3>
+    <h3 data-i18n-html="sb.h36">A <span>첫 캐릭터로 무난한 축</span></h3>
 
-    <details class="bld" id="titan">
+    <details class="bld" id="titan" data-tier="A" data-cls="Warrior">
       <summary data-i18n-html="sb.summary10"><span class="bn"><b>워리어 → 타이탄</b><small>한손 철퇴·타워 실드 · Rolling Slam</small></span><span class="tb">A</span></summary>
       <div class="body">
-        <div class="kvrow"><span class="k">주력</span><span class="v">Rolling Slam + Molten Forge</span></div>
-        <div class="kvrow"><span class="k">보조</span><span class="v">강타 · 방어구 파괴 · 지진 연계</span></div>
-        <div class="kvrow"><span class="k">초반</span><span class="v">Rolling Slam을 1레벨부터 엔드게임까지 그대로 씁니다. 고유 아이템 없이 굴러감.</span></div>
-        <div class="kvrow"><span class="k">평가</span><span class="v">A (워리어 3전직 모두 상향)</span></div>
-        <div class="gemrow"><span class="gem main">Rolling Slam</span><span class="gem">Molten Forge</span><span class="gem">방어구 파괴</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv33k">주력</span><span class="v" data-i18n-html="sb.kv33v">Rolling Slam + Molten Forge</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv34k">보조</span><span class="v" data-i18n-html="sb.kv34v">강타 · 방어구 파괴 · 지진 연계</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv35k">초반</span><span class="v" data-i18n-html="sb.kv35v">Rolling Slam을 1레벨부터 엔드게임까지 그대로 씁니다. 고유 아이템 없이 굴러감.</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv36k">평가</span><span class="v" data-i18n-html="sb.kv36v">A (워리어 3전직 모두 상향)</span></div>
+        <div class="gemrow"><span class="gem main" data-i18n-html="sb.gm28">Rolling Slam</span><span class="gem" data-i18n-html="sb.gm29">Molten Forge</span><span class="gem" data-i18n-html="sb.gm30">방어구 파괴</span></div>
         <p data-i18n-html="sb.p21" class="why">1.0에서 워리어 레벨링 스킬과 근접 전반이 상향됐습니다. 크게 때리고 기절시키는 맛이 있고, 후반 보스를 몇 대에 정리합니다.</p>
-        <div class="caution"><b>주의</b> — 초반 공격 속도가 느려 답답할 수 있고, 미드게임부터 좋아집니다. SSF·하드코어에서도 무난한 선택입니다.</div>
+        <div class="caution" data-i18n-html="sb.cau10"><b>주의</b> — 초반 공격 속도가 느려 답답할 수 있고, 미드게임부터 좋아집니다. SSF·하드코어에서도 무난한 선택입니다.</div>
       </div>
     </details>
 
-    <details class="bld" id="lich">
+    <details class="bld" id="lich" data-tier="A" data-cls="Witch">
       <summary data-i18n-html="sb.summary11"><span class="bn"><b>위치 → 리치</b><small>마법봉·셉터 · 정수 흡수 + 전염</small></span><span class="tb">A</span></summary>
       <div class="body">
-        <div class="kvrow"><span class="k">주력</span><span class="v">정수 흡수 (Essence Drain) + 전염 (Contagion)</span></div>
-        <div class="kvrow"><span class="k">보조</span><span class="v">영혼 추출 (Soul Extraction) — 보스용</span></div>
-        <div class="kvrow"><span class="k">초반</span><span class="v">레벨 6부터 콤보 완성. 캠페인 내내 같은 두 버튼.</span></div>
-        <div class="kvrow"><span class="k">평가</span><span class="v">A (1.0에서 젬 레벨 피해 상향)</span></div>
-        <div class="gemrow"><span class="gem main">정수 흡수</span><span class="gem">전염</span><span class="gem">영혼 추출</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv37k">주력</span><span class="v" data-i18n-html="sb.kv37v">정수 흡수 (Essence Drain) + 전염 (Contagion)</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv38k">보조</span><span class="v" data-i18n-html="sb.kv38v">영혼 추출 (Soul Extraction) — 보스용</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv39k">초반</span><span class="v" data-i18n-html="sb.kv39v">레벨 6부터 콤보 완성. 캠페인 내내 같은 두 버튼.</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv40k">평가</span><span class="v" data-i18n-html="sb.kv40v">A (1.0에서 젬 레벨 피해 상향)</span></div>
+        <div class="gemrow"><span class="gem main" data-i18n-html="sb.gm31">정수 흡수</span><span class="gem" data-i18n-html="sb.gm32">전염</span><span class="gem" data-i18n-html="sb.gm33">영혼 추출</span></div>
         <p data-i18n-html="sb.p22" class="why">치명타를 안 쓰는 카오스 지속 피해라 1.0 치명타 삭제의 영향을 받지 않고 오히려 상향됐습니다. 정수 흡수 → 전염 순서로 누르면 적이 죽으며 화면이 전부 정리됩니다.</p>
-        <div class="caution"><b>주의</b> — 맵핑 초반 마나 소모가 큽니다. 지속 피해라 피해가 늦게 들어가는 감각에 익숙해져야 합니다.</div>
+        <div class="caution" data-i18n-html="sb.cau11"><b>주의</b> — 맵핑 초반 마나 소모가 큽니다. 지속 피해라 피해가 늦게 들어가는 감각에 익숙해져야 합니다.</div>
       </div>
     </details>
 
-    <details class="bld" id="infernal">
+    <details class="bld" id="infernal" data-tier="A" data-cls="Witch">
       <summary data-i18n-html="sb.summary12"><span class="bn"><b>위치 → 인퍼널리스트</b><small>마법봉·셉터 · 소환수 군단</small></span><span class="tb">A</span></summary>
       <div class="body">
-        <div class="kvrow"><span class="k">주력</span><span class="v">소환수 군단 (데몬 계열 소환수)</span></div>
-        <div class="kvrow"><span class="k">보조</span><span class="v">소환수가 탱커, 뒤에서 주문</span></div>
-        <div class="kvrow"><span class="k">초반</span><span class="v">액트 1부터 소환수로 앞을 막고 뒤에서 딜. 후반엔 직접 시전 없이 정리됩니다.</span></div>
-        <div class="kvrow"><span class="k">평가</span><span class="v">A (1.0에서 소환수 중심으로 개편)</span></div>
-        <div class="gemrow"><span class="gem main">소환수 군단</span><span class="gem">데몬 마구스</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv41k">주력</span><span class="v" data-i18n-html="sb.kv41v">소환수 군단 (데몬 계열 소환수)</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv42k">보조</span><span class="v" data-i18n-html="sb.kv42v">소환수가 탱커, 뒤에서 주문</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv43k">초반</span><span class="v" data-i18n-html="sb.kv43v">액트 1부터 소환수로 앞을 막고 뒤에서 딜. 후반엔 직접 시전 없이 정리됩니다.</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv44k">평가</span><span class="v" data-i18n-html="sb.kv44v">A (1.0에서 소환수 중심으로 개편)</span></div>
+        <div class="gemrow"><span class="gem main" data-i18n-html="sb.gm34">소환수 군단</span><span class="gem" data-i18n-html="sb.gm35">데몬 마구스</span></div>
         <p data-i18n-html="sb.p23" class="why">소환수가 피해를 대신 받아 게임 시스템을 익히기 가장 안전한 구조. 1.0 개편으로 소환수 중심이 됐습니다.</p>
-        <div class="caution"><b>주의</b> — 1.0에서 전직 노드가 크게 바뀌었습니다(불꽃 계열 노드 삭제). 0.5 시절 소환수 세팅을 그대로 쓰면 안 됩니다.</div>
+        <div class="caution" data-i18n-html="sb.cau12"><b>주의</b> — 1.0에서 전직 노드가 크게 바뀌었습니다(불꽃 계열 노드 삭제). 0.5 시절 소환수 세팅을 그대로 쓰면 안 됩니다.</div>
       </div>
     </details>
 
-    <details class="bld" id="deadeye">
+    <details class="bld" id="deadeye" data-tier="A" data-cls="Ranger">
       <summary data-i18n-html="sb.summary13"><span class="bn"><b>레인저 → 데드아이</b><small>활·화살통 · Ice Shot + 피뢰침</small></span><span class="tb">A</span></summary>
       <div class="body">
-        <div class="kvrow"><span class="k">주력</span><span class="v">Ice Shot + 피뢰침 (Lightning Rod)</span></div>
-        <div class="kvrow"><span class="k">보조</span><span class="v">Snipe로 보스 단일 딜</span></div>
-        <div class="kvrow"><span class="k">초반</span><span class="v">액트 1부터 활 하나로 진행. 이동·공격 속도로 캠페인이 빠릅니다.</span></div>
-        <div class="kvrow"><span class="k">평가</span><span class="v">A (모든 리스트 A, 배우기 쉬움)</span></div>
-        <div class="gemrow"><span class="gem main">Ice Shot</span><span class="gem">피뢰침</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv45k">주력</span><span class="v" data-i18n-html="sb.kv45v">Ice Shot + 피뢰침 (Lightning Rod)</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv46k">보조</span><span class="v" data-i18n-html="sb.kv46v">Snipe로 보스 단일 딜</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv47k">초반</span><span class="v" data-i18n-html="sb.kv47v">액트 1부터 활 하나로 진행. 이동·공격 속도로 캠페인이 빠릅니다.</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv48k">평가</span><span class="v" data-i18n-html="sb.kv48v">A (모든 리스트 A, 배우기 쉬움)</span></div>
+        <div class="gemrow"><span class="gem main" data-i18n-html="sb.gm36">Ice Shot</span><span class="gem" data-i18n-html="sb.gm37">피뢰침</span></div>
         <p data-i18n-html="sb.p24" class="why">가장 빠르고 직관적인 원거리 스타터. 잡몹은 Ice Shot으로 쓸고, 보스는 피뢰침 콤보로 녹입니다. 쉐도우가 안 맞을 때 대안으로도 자주 추천됩니다.</p>
-        <div class="caution"><b>주의</b> — 치명타 노드가 트리에서 빠진 1.0에서는 활 치명타가 엔드게임에서 약해졌습니다. 초반엔 좋고 후반 세팅을 다시 봐야 합니다.</div>
+        <div class="caution" data-i18n-html="sb.cau13"><b>주의</b> — 치명타 노드가 트리에서 빠진 1.0에서는 활 치명타가 엔드게임에서 약해졌습니다. 초반엔 좋고 후반 세팅을 다시 봐야 합니다.</div>
       </div>
     </details>
 
-    <details class="bld" id="pathfinder">
+    <details class="bld" id="pathfinder" data-tier="A" data-cls="Ranger">
       <summary data-i18n-html="sb.summary14"><span class="bn"><b>레인저 → 패스파인더</b><small>활·화살통 · 독 활(Poisonburst / Gas Arrow)</small></span><span class="tb">A</span></summary>
       <div class="body">
-        <div class="kvrow"><span class="k">주력</span><span class="v">독 활 (Poisonburst Arrow · Gas Arrow)</span></div>
-        <div class="kvrow"><span class="k">보조</span><span class="v">플라스크로 지속 회복·면역 관리</span></div>
-        <div class="kvrow"><span class="k">초반</span><span class="v">액트 1부터 독 화살. 중독이 걸린 뒤 도망다니며 정리하는 리듬.</span></div>
-        <div class="kvrow"><span class="k">평가</span><span class="v">A (1.0에서 중독 대폭 상향)</span></div>
-        <div class="gemrow"><span class="gem main">독 화살</span><span class="gem">Gas Arrow</span><span class="gem">플라스크</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv49k">주력</span><span class="v" data-i18n-html="sb.kv49v">독 활 (Poisonburst Arrow · Gas Arrow)</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv50k">보조</span><span class="v" data-i18n-html="sb.kv50v">플라스크로 지속 회복·면역 관리</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv51k">초반</span><span class="v" data-i18n-html="sb.kv51v">액트 1부터 독 화살. 중독이 걸린 뒤 도망다니며 정리하는 리듬.</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv52k">평가</span><span class="v" data-i18n-html="sb.kv52v">A (1.0에서 중독 대폭 상향)</span></div>
+        <div class="gemrow"><span class="gem main" data-i18n-html="sb.gm38">독 화살</span><span class="gem" data-i18n-html="sb.gm39">Gas Arrow</span><span class="gem" data-i18n-html="sb.gm40">플라스크</span></div>
         <p data-i18n-html="sb.p25" class="why">1.0에서 중독 지속시간이 2초→4초, Gas Arrow 폭발이 307~876%(기존 147~281%)로 상향됐습니다. 플라스크 관리에 강해 생존이 편합니다.</p>
-        <div class="caution"><b>주의</b> — 피해가 즉시 들어가지 않고 중독으로 쌓입니다. 순간 폭딜을 원하면 맞지 않습니다.</div>
+        <div class="caution" data-i18n-html="sb.cau14"><b>주의</b> — 피해가 즉시 들어가지 않고 중독으로 쌓입니다. 순간 폭딜을 원하면 맞지 않습니다.</div>
       </div>
     </details>
 
-    <details class="bld" id="amazon">
+    <details class="bld" id="amazon" data-tier="A" data-cls="Huntress">
       <summary data-i18n-html="sb.summary15"><span class="bn"><b>헌트리스 → 아마존</b><small>창·버클러 · 번개 창</small></span><span class="tb">A</span></summary>
       <div class="body">
-        <div class="kvrow"><span class="k">주력</span><span class="v">번개 창 (Lightning Spear)</span></div>
-        <div class="kvrow"><span class="k">보조</span><span class="v">버클러 패리로 근접 대응</span></div>
-        <div class="kvrow"><span class="k">초반</span><span class="v">액트 1부터 창 투척. 원거리 견제 + 근접 패리를 섞는 리듬.</span></div>
-        <div class="kvrow"><span class="k">평가</span><span class="v">A (모든 리스트 A, 배우기 쉬움)</span></div>
-        <div class="gemrow"><span class="gem main">번개 창</span><span class="gem">버클러 패리</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv53k">주력</span><span class="v" data-i18n-html="sb.kv53v">번개 창 (Lightning Spear)</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv54k">보조</span><span class="v" data-i18n-html="sb.kv54v">버클러 패리로 근접 대응</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv55k">초반</span><span class="v" data-i18n-html="sb.kv55v">액트 1부터 창 투척. 원거리 견제 + 근접 패리를 섞는 리듬.</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv56k">평가</span><span class="v" data-i18n-html="sb.kv56v">A (모든 리스트 A, 배우기 쉬움)</span></div>
+        <div class="gemrow"><span class="gem main" data-i18n-html="sb.gm41">번개 창</span><span class="gem" data-i18n-html="sb.gm42">버클러 패리</span></div>
         <p data-i18n-html="sb.p26" class="why">원거리와 근접을 섞지만 광역이 강해 초보자도 다루기 어렵지 않습니다. 1.0에서 사냥한 야수를 동료로 부르는 재미도 있습니다.</p>
-        <div class="caution"><b>주의</b> — 패리 타이밍이 필요한 순간이 있습니다. 창/버클러 무기 특성을 이해해야 딜이 나옵니다.</div>
+        <div class="caution" data-i18n-html="sb.cau15"><b>주의</b> — 패리 타이밍이 필요한 순간이 있습니다. 창/버클러 무기 특성을 이해해야 딜이 나옵니다.</div>
       </div>
     </details>
 
-    <details class="bld" id="spiritwalker">
+    <details class="bld" id="spiritwalker" data-tier="A" data-cls="Huntress">
       <summary data-i18n-html="sb.summary16"><span class="bn"><b>헌트리스 → 스피릿 워커</b><small>창·버클러 · 동료 + 소환수</small></span><span class="tb">A</span></summary>
       <div class="body">
-        <div class="kvrow"><span class="k">주력</span><span class="v">동료 소환 + 소환수 군단</span></div>
-        <div class="kvrow"><span class="k">보조</span><span class="v">본체는 거리 유지, 소환수가 탱커</span></div>
-        <div class="kvrow"><span class="k">초반</span><span class="v">액트 1부터 동료와 함께 진행. 2차 전직 뒤 소환수 수가 늘어납니다.</span></div>
-        <div class="kvrow"><span class="k">평가</span><span class="v">A (액트1부터 안전)</span></div>
-        <div class="gemrow"><span class="gem main">동료 소환</span><span class="gem">소환수 군단</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv57k">주력</span><span class="v" data-i18n-html="sb.kv57v">동료 소환 + 소환수 군단</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv58k">보조</span><span class="v" data-i18n-html="sb.kv58v">본체는 거리 유지, 소환수가 탱커</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv59k">초반</span><span class="v" data-i18n-html="sb.kv59v">액트 1부터 동료와 함께 진행. 2차 전직 뒤 소환수 수가 늘어납니다.</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv60k">평가</span><span class="v" data-i18n-html="sb.kv60v">A (액트1부터 안전)</span></div>
+        <div class="gemrow"><span class="gem main" data-i18n-html="sb.gm43">동료 소환</span><span class="gem" data-i18n-html="sb.gm44">소환수 군단</span></div>
         <p data-i18n-html="sb.p27" class="why">소환수가 앞에서 맞아주고 본체는 거리를 둡니다. 1.0에서 테이밍 가능한 고유 야수 2종이 추가되어 로스터가 넓어졌습니다.</p>
-        <div class="caution"><b>주의</b> — 동료 AI에 기대는 구조라 소환수 젬 연결이 약하면 딜이 비어 보입니다.</div>
+        <div class="caution" data-i18n-html="sb.cau16"><b>주의</b> — 동료 AI에 기대는 구조라 소환수 젬 연결이 약하면 딜이 비어 보입니다.</div>
       </div>
     </details>
 
-    <details class="bld" id="oracle">
+    <details class="bld" id="oracle" data-tier="A" data-cls="Druid">
       <summary data-i18n-html="sb.summary17"><span class="bn"><b>드루이드 → 오라클</b><small>지팡이·탈리스만 · Entangle + Thunderstorm</small></span><span class="tb">A</span></summary>
       <div class="body">
-        <div class="kvrow"><span class="k">주력</span><span class="v">Entangle(식물) + Thunderstorm</span></div>
-        <div class="kvrow"><span class="k">보조</span><span class="v">Thrashing Vines — 보스용</span></div>
-        <div class="kvrow"><span class="k">초반</span><span class="v">레벨 1 Entangle, 레벨 14 Thunderstorm. 시작부터 끝까지 같은 구조.</span></div>
-        <div class="kvrow"><span class="k">평가</span><span class="v">A (레벨 1부터 굴러감)</span></div>
-        <div class="gemrow"><span class="gem main">Entangle</span><span class="gem">Thunderstorm</span><span class="gem">Thrashing Vines</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv61k">주력</span><span class="v" data-i18n-html="sb.kv61v">Entangle(식물) + Thunderstorm</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv62k">보조</span><span class="v" data-i18n-html="sb.kv62v">Thrashing Vines — 보스용</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv63k">초반</span><span class="v" data-i18n-html="sb.kv63v">레벨 1 Entangle, 레벨 14 Thunderstorm. 시작부터 끝까지 같은 구조.</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv64k">평가</span><span class="v" data-i18n-html="sb.kv64v">A (레벨 1부터 굴러감)</span></div>
+        <div class="gemrow"><span class="gem main" data-i18n-html="sb.gm45">Entangle</span><span class="gem" data-i18n-html="sb.gm46">Thunderstorm</span><span class="gem" data-i18n-html="sb.gm47">Thrashing Vines</span></div>
         <p data-i18n-html="sb.p28" class="why">덩굴로 묶고 천둥으로 물을 주면 식물이 격노해 딜이 뜁니다. 버튼이 적고 화면 정리가 편해 손이 편한 스타터입니다.</p>
-        <div class="caution"><b>주의</b> — 소환수·식물 위치를 관리하는 감각이 필요하고, 순간 폭딜은 약합니다.</div>
+        <div class="caution" data-i18n-html="sb.cau17"><b>주의</b> — 소환수·식물 위치를 관리하는 감각이 필요하고, 순간 폭딜은 약합니다.</div>
       </div>
     </details>
 
-    <details class="bld" id="maa">
+    <details class="bld" id="maa" data-tier="?" data-cls="Duelist">
       <summary data-i18n-html="sb.summary18"><span class="bn"><b>듀얼리스트 → 마스터 앳 암즈</b><small>검 · Perforate 출혈</small></span><span class="tb b">보류</span></summary>
       <div class="body">
-        <div class="kvrow"><span class="k">주력</span><span class="v">Perforate 출혈</span></div>
-        <div class="kvrow"><span class="k">보조</span><span class="v">무기 세트 2개 + 무기 숙련으로 맵핑/보스 분리</span></div>
-        <div class="kvrow"><span class="k">초반</span><span class="v">Perforate로 액트 1~6을 한 번에 밀어붙일 수 있습니다(제작자 후기).</span></div>
-        <div class="kvrow"><span class="k">평가</span><span class="v">퍼브건 평가 보류 · 래더에서 급상승(15.6%)</span></div>
-        <div class="gemrow"><span class="gem main">Perforate</span><span class="gem">출혈</span><span class="gem">무기 숙련</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv65k">주력</span><span class="v" data-i18n-html="sb.kv65v">Perforate 출혈</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv66k">보조</span><span class="v" data-i18n-html="sb.kv66v">무기 세트 2개 + 무기 숙련으로 맵핑/보스 분리</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv67k">초반</span><span class="v" data-i18n-html="sb.kv67v">Perforate로 액트 1~6을 한 번에 밀어붙일 수 있습니다(제작자 후기).</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv68k">평가</span><span class="v" data-i18n-html="sb.kv68v">퍼브건 평가 보류 · 래더에서 급상승(15.6%)</span></div>
+        <div class="gemrow"><span class="gem main" data-i18n-html="sb.gm48">Perforate</span><span class="gem" data-i18n-html="sb.gm49">출혈</span><span class="gem" data-i18n-html="sb.gm50">무기 숙련</span></div>
         <p data-i18n-html="sb.p29" class="why">1.0 신규 클래스라 정보가 가장 적지만, 래더에서 순식간에 2위권으로 올라왔습니다. 검 하나로 출혈을 쌓고 무기 세트를 바꿔가며 싸웁니다.</p>
-        <div class="caution"><b>주의</b> — Cyclone은 장비가 갖춰지기 전엔 비추천 — 액트 2부터 급격히 힘들어졌다는 후기가 있습니다. Perforate로 밀고 후반에 갈아타세요.</div>
+        <div class="caution" data-i18n-html="sb.cau18"><b>주의</b> — Cyclone은 장비가 갖춰지기 전엔 비추천 — 액트 2부터 급격히 힘들어졌다는 후기가 있습니다. Perforate로 밀고 후반에 갈아타세요.</div>
       </div>
     </details>
   </div>
 
   <div class="tiergroup">
-    <h3 data-i18n-html="sb.h36">B <span>조정의 영향을 받은 축</span></h3>
+    <h3 data-i18n-html="sb.h37">B <span>조정의 영향을 받은 축</span></h3>
 
-    <details class="bld" id="shaman">
+    <details class="bld" id="shaman" data-tier="B" data-cls="Druid">
       <summary data-i18n-html="sb.summary19"><span class="bn"><b>드루이드 → 샤먼</b><small>지팡이·탈리스만 · 곰 변신 / 주문 토템</small></span><span class="tb b">B</span></summary>
       <div class="body">
-        <div class="kvrow"><span class="k">주력</span><span class="v">곰 변신(Rampage 계열) 또는 주문 토템</span></div>
-        <div class="kvrow"><span class="k">보조</span><span class="v">토템 2개로 Entangle → 레벨 52부터 Ancestral Warrior Totem</span></div>
-        <div class="kvrow"><span class="k">초반</span><span class="v">곰 변신은 초반 공격 속도가 느립니다. 주문 토템 쪽이 캠페인이 편합니다.</span></div>
-        <div class="kvrow"><span class="k">평가</span><span class="v">B ↔ 리스트에 따라 S (주문 토템)</span></div>
-        <div class="gemrow"><span class="gem main">곰 변신</span><span class="gem">주문 토템</span><span class="gem">Ancestral Warrior Totem</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv69k">주력</span><span class="v" data-i18n-html="sb.kv69v">곰 변신(Rampage 계열) 또는 주문 토템</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv70k">보조</span><span class="v" data-i18n-html="sb.kv70v">토템 2개로 Entangle → 레벨 52부터 Ancestral Warrior Totem</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv71k">초반</span><span class="v" data-i18n-html="sb.kv71v">곰 변신은 초반 공격 속도가 느립니다. 주문 토템 쪽이 캠페인이 편합니다.</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv72k">평가</span><span class="v" data-i18n-html="sb.kv72v">B ↔ 리스트에 따라 S (주문 토템)</span></div>
+        <div class="gemrow"><span class="gem main" data-i18n-html="sb.gm51">곰 변신</span><span class="gem" data-i18n-html="sb.gm52">주문 토템</span><span class="gem" data-i18n-html="sb.gm53">Ancestral Warrior Totem</span></div>
         <p data-i18n-html="sb.p30" class="why">토템은 내가 맞지 않고 딜하는 구조라 버튼이 적고 안전합니다. 곰 변신은 후반에 단단하고 세집니다.</p>
-        <div class="caution"><b>주의</b> — 드루이드 공통으로 초반 피해·공격 속도가 낮아 캠페인이 고될 수 있습니다. 첫 캐릭터로는 신중히.</div>
+        <div class="caution" data-i18n-html="sb.cau19"><b>주의</b> — 드루이드 공통으로 초반 피해·공격 속도가 낮아 캠페인이 고될 수 있습니다. 첫 캐릭터로는 신중히.</div>
       </div>
     </details>
 
-    <details class="bld" id="spark">
+    <details class="bld" id="spark" data-tier="B" data-cls="Sorceress">
       <summary data-i18n-html="sb.summary20"><span class="bn"><b>소서리스 → 스톰위버</b><small>지팡이 · 전기불꽃 + 혜성</small></span><span class="tb b">B</span></summary>
       <div class="body">
-        <div class="kvrow"><span class="k">주력</span><span class="v">전기불꽃 (Spark) + 혜성 (Comet)</span></div>
-        <div class="kvrow"><span class="k">보조</span><span class="v">원소 상태이상 시 시전으로 혜성 자동 발동</span></div>
-        <div class="kvrow"><span class="k">초반</span><span class="v">액트 1부터 전기불꽃 하나로 캠페인 대부분을 밀 수 있습니다.</span></div>
-        <div class="kvrow"><span class="k">평가</span><span class="v">B (1.0에서 전기불꽃·Pinpoint 하향)</span></div>
-        <div class="gemrow"><span class="gem main">전기불꽃</span><span class="gem">혜성</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv73k">주력</span><span class="v" data-i18n-html="sb.kv73v">전기불꽃 (Spark) + 혜성 (Comet)</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv74k">보조</span><span class="v" data-i18n-html="sb.kv74v">원소 상태이상 시 시전으로 혜성 자동 발동</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv75k">초반</span><span class="v" data-i18n-html="sb.kv75v">액트 1부터 전기불꽃 하나로 캠페인 대부분을 밀 수 있습니다.</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv76k">평가</span><span class="v" data-i18n-html="sb.kv76v">B (1.0에서 전기불꽃·Pinpoint 하향)</span></div>
+        <div class="gemrow"><span class="gem main" data-i18n-html="sb.gm54">전기불꽃</span><span class="gem" data-i18n-html="sb.gm55">혜성</span></div>
         <p data-i18n-html="sb.p31" class="why">광역 주문 하나로 화면을 채우는 재미가 있고, 원소 상태이상으로 큰 주문을 자동 발동시키는 구조입니다.</p>
-        <div class="caution"><b>주의</b> — 1.0에서 전기불꽃 투사체 방식이 바뀌고 Pinpoint 보조 젬이 삭제됐습니다. 0.5 가이드를 그대로 따라 하면 딜이 안 나옵니다.</div>
+        <div class="caution" data-i18n-html="sb.cau20"><b>주의</b> — 1.0에서 전기불꽃 투사체 방식이 바뀌고 Pinpoint 보조 젬이 삭제됐습니다. 0.5 가이드를 그대로 따라 하면 딜이 안 나옵니다.</div>
       </div>
     </details>
 
-    <details class="bld" id="kitava">
+    <details class="bld" id="kitava" data-tier="C" data-cls="Warrior">
       <summary data-i18n-html="sb.summary21"><span class="bn"><b>워리어 → 스미스 오브 키타바</b><small>한손 철퇴·방패 · 방패의 벽</small></span><span class="tb b">C</span></summary>
       <div class="body">
-        <div class="kvrow"><span class="k">주력</span><span class="v">방패의 벽 (Shield Wall) + 화염 전환</span></div>
-        <div class="kvrow"><span class="k">보조</span><span class="v">라키아타의 흐름(Rakiata's Flow)으로 적 저항 뒤집기</span></div>
-        <div class="kvrow"><span class="k">초반</span><span class="v">1.0에서 공격 속도 1.25초 → 1.0초로 상향. 액트 초반부터 방패로 버티며 진행.</span></div>
-        <div class="kvrow"><span class="k">평가</span><span class="v">퍼브건 C ↔ 다른 리스트 S·A (평가 갈림)</span></div>
-        <div class="gemrow"><span class="gem main">방패의 벽</span><span class="gem">라키아타의 흐름</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv77k">주력</span><span class="v" data-i18n-html="sb.kv77v">방패의 벽 (Shield Wall) + 화염 전환</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv78k">보조</span><span class="v" data-i18n-html="sb.kv78v">라키아타의 흐름(Rakiata's Flow)으로 적 저항 뒤집기</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv79k">초반</span><span class="v" data-i18n-html="sb.kv79v">1.0에서 공격 속도 1.25초 → 1.0초로 상향. 액트 초반부터 방패로 버티며 진행.</span></div>
+        <div class="kvrow"><span class="k" data-i18n-html="sb.kv80k">평가</span><span class="v" data-i18n-html="sb.kv80v">퍼브건 C ↔ 다른 리스트 S·A (평가 갈림)</span></div>
+        <div class="gemrow"><span class="gem main" data-i18n-html="sb.gm56">방패의 벽</span><span class="gem" data-i18n-html="sb.gm57">라키아타의 흐름</span></div>
         <p data-i18n-html="sb.p32" class="why">화염 저항을 쌓으면 다른 원소 저항까지 해결되는 전직 노드 덕에 장비난이 확 줄어듭니다. “죽지 않는 것”이 먼저라면 가장 편한 축.</p>
-        <div class="caution"><b>주의</b> — 화염 전환 + 저항 반전 세팅을 이해해야 진짜 딜이 나옵니다. 등급이 리스트마다 크게 갈리니 참고만 하세요.</div>
+        <div class="caution" data-i18n-html="sb.cau21"><b>주의</b> — 화염 전환 + 저항 반전 세팅을 이해해야 진짜 딜이 나옵니다. 등급이 리스트마다 크게 갈리니 참고만 하세요.</div>
       </div>
     </details>
   </div>
@@ -533,25 +595,143 @@
     <li data-i18n-html="sb.li13"><span class="node num">5</span><span class="txt"><b>저항 · 정신력</b><small>액트 보스마다 원소 저항이 깎이고, 전령·오라는 정신력을 점유합니다. 이 둘을 모르면 액트 중반에 막힙니다.</small></span></li>
   </ol>
   <div class="linkgrid">
-    <a data-i18n-html="sb.a12" class="linkcard" href="./act-survival.html"><span class="ar">→</span><b>액트에서 막혔을 때</b><small>무기·저항·젬 레벨·영구 보상을 3분 안에 진단</small></a>
-    <a data-i18n-html="sb.a13" class="linkcard" href="./spirit-guide.html"><span class="ar">→</span><b>정신력 100 총정리</b><small>액트1 +30 · 액트3 +30 · 액트5 +40, 그리고 점유 켜는 법</small></a>
+    <a data-i18n-html="sb.a14" class="linkcard" href="./act-survival.html"><span class="ar">→</span><b>액트에서 막혔을 때</b><small>무기·저항·젬 레벨·영구 보상을 3분 안에 진단</small></a>
+    <a data-i18n-html="sb.a15" class="linkcard" href="./spirit-guide.html"><span class="ar">→</span><b>정신력 100 총정리</b><small>액트1 +30 · 액트3 +30 · 액트5 +40, 그리고 점유 켜는 법</small></a>
   </div>
 
   <div class="rule"><span>FAQ</span></div>
   <h2 data-i18n-html="sb.h29" class="sec" id="faq">자주 묻는 질문</h2>
-  <details class="faq"><summary data-i18n-html="sb.summary22">1.0에서 첫 캐릭터는 뭘 고르면 되나요?</summary><div class="a">조작이 편한 쪽이면 위치(리치)나 레인저(데드아이), 세게 시작하는 쪽이면 머서너리(택티션)·몽크(애컬라이트 오브 차율라)를 많이 고릅니다. S를 받은 전직은 택티션·인필트레이터·애컬라이트 오브 차율라·마셜 아티스트·젬링 리저네어입니다. 취향 질문 4개로 좁히려면 <a data-i18n-html="sb.a14" href="./index.html">30초 추천</a>을 쓰세요.</div></details>
-  <details class="faq"><summary data-i18n-html="sb.summary23">클래스가 어렵다는데 스타터 평가는 왜 S인가요?</summary><div class="a">두 지표가 다릅니다. 클래스 난이도는 기믹·조작의 양, 스타터 평가는 1.0에서 그 전직이 캠페인을 얼마나 수월하게 미는지입니다. 쉐도우는 난이도 9위지만 인필트레이터 덫은 여러 리스트에서 S입니다.</div></details>
-  <details class="faq"><summary data-i18n-html="sb.summary24">스타터를 중간에 바꿀 수 있나요?</summary><div class="a">전직은 재전문화로 바꿀 수 있고, 1.0에서는 두건 쓴 자에게 골드로 패시브를 1칸씩 되돌리거나 젬을 다시 고를 수 있습니다. 다만 장비·젬을 새로 맞춰야 하므로 첫 캐릭터는 검증된 빌드 하나를 끝까지 미는 편이 안전합니다.</div></details>
-  <details class="faq"><summary data-i18n-html="sb.summary25">패치가 바뀌면 티어도 바뀌나요?</summary><div class="a">네. 1.0 출시 첫 주에도 핫픽스로 순위가 계속 바뀌었습니다(마스터 앳 암즈 2배 상승 사례). 이 페이지는 패치 1.0.0c (Hotfix 5) · 2026-12-22 기준이며, 기준일과 패치 번호를 항상 함께 표시합니다.</div></details>
+  <details class="faq"><summary data-i18n-html="sb.summary22">1.0에서 첫 캐릭터는 뭘 고르면 되나요?</summary><div class="a"><p data-i18n-html="sb.p34">조작이 편한 쪽이면 위치(리치)나 레인저(데드아이), 세게 시작하는 쪽이면 머서너리(택티션)·몽크(애컬라이트 오브 차율라)를 많이 고릅니다. S를 받은 전직은 택티션·인필트레이터·애컬라이트 오브 차율라·마셜 아티스트·젬링 리저네어입니다. 취향 질문 4개로 좁히려면 <a href="./index.html">30초 추천</a>을 쓰세요.</p></div></details>
+  <details class="faq"><summary data-i18n-html="sb.summary23">클래스가 어렵다는데 스타터 평가는 왜 S인가요?</summary><div class="a"><p data-i18n-html="sb.p35">두 지표가 다릅니다. 클래스 난이도는 기믹·조작의 양, 스타터 평가는 1.0에서 그 전직이 캠페인을 얼마나 수월하게 미는지입니다. 쉐도우는 난이도 9위지만 인필트레이터 덫은 여러 리스트에서 S입니다.</p></div></details>
+  <details class="faq"><summary data-i18n-html="sb.summary24">스타터를 중간에 바꿀 수 있나요?</summary><div class="a"><p data-i18n-html="sb.p36">전직은 재전문화로 바꿀 수 있고, 1.0에서는 두건 쓴 자에게 골드로 패시브를 1칸씩 되돌리거나 젬을 다시 고를 수 있습니다. 다만 장비·젬을 새로 맞춰야 하므로 첫 캐릭터는 검증된 빌드 하나를 끝까지 미는 편이 안전합니다.</p></div></details>
+  <details class="faq"><summary data-i18n-html="sb.summary25">패치가 바뀌면 티어도 바뀌나요?</summary><div class="a"><p data-i18n-html="sb.p37">네. 1.0 출시 첫 주에도 핫픽스로 순위가 계속 바뀌었습니다(마스터 앳 암즈 2배 상승 사례). 이 페이지는 패치 1.0.0c (Hotfix 5) · 2026-12-22 기준이며, 기준일과 패치 번호를 항상 함께 표시합니다.</p></div></details>
 
+  <div hidden id="mx-tpl">
+    <span data-i18n="mx.noteSC">poe.ninja·mgn.gg Day 10 스냅샷(2026-12-21) — SC 트레이드 124,060명, 전직 27종 전체.</span>
+    <span data-i18n="mx.noteHC">같은 스냅샷의 하드코어 래더(6,107명) — 전직 27종.</span>
+    <span data-i18n="mx.noteSSF">같은 스냅샷의 SSF 래더(7,753명) — 전직 27종.</span>
+    <span data-i18n="mx.noteHCSSF">같은 스냅샷의 HC SSF 래더(5,189명) — 전직 27종.</span>
+    <span data-i18n="mx.clsAll">전체 직업</span>
+    <span data-i18n="mx.vsSC">SC에서는</span>
+    <span data-i18n="mx.otherLeagues">SSF #{ssf} · HC #{hc} · HCSSF #{hcssf}</span>
+  </div>
+
+  <script>
+  (function(){
+    var MX = [{"n":"Master at Arms","c":"Duelist","sc":[23.52,1,4.86],"ssf":[22.29,1],"hc":[14.36,1],"hcssf":[15.15,1]},{"n":"Acolyte of Chayula","c":"Monk","sc":[14.13,2,3.82],"ssf":[6.91,4],"hc":[10.81,2],"hcssf":[5.67,4]},{"n":"Infiltrator","c":"Shadow","sc":[8.92,3,-3.45],"ssf":[8.05,3],"hc":[4.57,8],"hcssf":[4.91,8]},{"n":"Deadeye","c":"Ranger","sc":[5.85,4,-1.12],"ssf":[2.67,11],"hc":[3.03,13],"hcssf":[1.72,17]},{"n":"Gemling Legionnaire","c":"Mercenary","sc":[5.77,5,2.47],"ssf":[2.21,13],"hc":[2.78,15],"hcssf":[1.54,19]},{"n":"Infernalist","c":"Witch","sc":[5.64,6,-1.49],"ssf":[5.25,7],"hc":[8.38,4],"hcssf":[6.34,3]},{"n":"Titan","c":"Warrior","sc":[4.55,7,2.05],"ssf":[11.3,2],"hc":[8.63,3],"hcssf":[10.25,2]},{"n":"Assassin","c":"Shadow","sc":[4.32,8,-2.58],"ssf":[6.29,5],"hc":[3.42,10],"hcssf":[5.03,7]},{"n":"Knight","c":"Duelist","sc":[4.11,9,-0.18],"ssf":[5.91,6],"hc":[4.65,7],"hcssf":[5.45,6]},{"n":"Blood Mage","c":"Witch","sc":[3.01,10,0.89],"ssf":[3.24,8],"hc":[2.41,16],"hcssf":[3.12,11]},{"n":"Ritualist","c":"Huntress","sc":[2.39,11,1.83],"ssf":[0.92,24],"hc":[1.46,21],"hcssf":[0.91,24]},{"n":"Spirit Walker","c":"Huntress","sc":[2.3,12,-0.06],"ssf":[2.44,12],"hc":[3.41,12],"hcssf":[2.35,14]},{"n":"Stormweaver","c":"Sorceress","sc":[2.0,13,-0.64],"ssf":[1.91,14],"hc":[1.31,22],"hcssf":[1.1,23]},{"n":"Pathfinder","c":"Ranger","sc":[1.94,14,-0.21],"ssf":[1.82,16],"hc":[1.88,17],"hcssf":[1.77,16]},{"n":"Lich","c":"Witch","sc":[1.82,15,-1.34],"ssf":[3.16,9],"hc":[5.32,5],"hcssf":[4.43,10]},{"n":"Shaman","c":"Druid","sc":[1.63,16,0.26],"ssf":[1.19,22],"hc":[1.87,18],"hcssf":[1.39,20]},{"n":"Tactician","c":"Mercenary","sc":[1.61,17,-0.93],"ssf":[1.5,18],"hc":[1.0,23],"hcssf":[1.68,18]},{"n":"Smith of Kitava","c":"Warrior","sc":[1.23,18,-0.21],"ssf":[2.71,10],"hc":[4.73,6],"hcssf":[5.53,5]},{"n":"Martial Artist","c":"Monk","sc":[1.08,19,-1.13],"ssf":[1.46,19],"hc":[2.91,14],"hcssf":[2.76,13]},{"n":"Chronomancer","c":"Sorceress","sc":[0.92,20,-0.66],"ssf":[1.59,17],"hc":[3.72,9],"hcssf":[2.83,12]},{"n":"Disciple of Varashta","c":"Sorceress","sc":[0.79,21,0.23],"ssf":[1.88,15],"hc":[3.42,11],"hcssf":[4.7,9]},{"n":"Amazon","c":"Huntress","sc":[0.53,22,-0.44],"ssf":[0.86,25],"hc":[0.59,26],"hcssf":[0.87,26]},{"n":"Oracle","c":"Druid","sc":[0.53,23,-0.55],"ssf":[1.1,23],"hc":[0.82,25],"hcssf":[1.12,22]},{"n":"Witchhunter","c":"Mercenary","sc":[0.45,24,-0.66],"ssf":[1.2,21],"hc":[1.67,19],"hcssf":[1.29,21]},{"n":"Warbringer","c":"Warrior","sc":[0.44,25,-0.51],"ssf":[1.34,20],"hc":[1.64,20],"hcssf":[2.1,15]},{"n":"Invoker","c":"Monk","sc":[0.31,26,-0.12],"ssf":[0.64,26],"hc":[0.88,24],"hcssf":[0.89,25]},{"n":"Abyssal Lich","c":"Witch","sc":[0.18,27,0.09],"ssf":[0.1,27],"hc":[0.16,27],"hcssf":[0.04,27]}];
+    var CLASSES = ["Duelist","Monk","Shadow","Witch","Ranger","Mercenary","Warrior","Huntress","Sorceress","Druid"];
+    function T(k, v){ if(!(window.POE2 && POE2.t)) return k; return POE2.t(k, v); }
+    function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+    var LK = {sc:"mx.noteSC", hc:"mx.noteHC", ssf:"mx.noteSSF", hcssf:"mx.noteHCSSF"};
+    var league="sc", cls="all", q="", sort="share";
+    var host=document.getElementById("mx-list");
+    function render(){
+      if(!host) return;
+      var rows = MX.filter(function(r){
+        return (cls==="all" || r.c===cls) && (!q || (r.n+" "+r.c).toLowerCase().indexOf(q)>=0);
+      });
+      rows.sort(function(a,b){ return sort==="name" ? a.n.localeCompare(b.n) : (b[league][0]-a[league][0]); });
+      var max=0; rows.forEach(function(r){ if(r[league][0]>max) max=r[league][0]; });
+      var note=document.getElementById("mx-league-note"); if(note) note.textContent=T(LK[league]);
+      host.innerHTML = rows.map(function(r){
+        var sh=r[league][0], rk=r[league][1], w=max?Math.max(2, sh/max*100):0;
+        var sub=esc(r.c);
+        if(league==="sc"){
+          sub += " · " + T("mx.otherLeagues", {ssf:r.ssf[1], hc:r.hc[1], hcssf:r.hcssf[1]});
+          var d=r.sc[2];
+          sub += '<span class="dl '+(d>0?"up":(d<0?"dn":"flat"))+'">'+((d>0?"▲ +":(d<0?"▼ ":"– "))+Math.abs(d).toFixed(2))+'</span>';
+        } else {
+          sub += " · " + T("mx.vsSC") + " " + r.sc[0].toFixed(2) + "%";
+        }
+        return '<div class="barrow mx-row"><span class="rk">'+String(rk).padStart(2,"0")+'</span><span class="nm">'+esc(r.n)+'<small>'+sub+'</small></span><span class="trk"><i class="fill" style="width:'+w.toFixed(1)+'%"></i></span><span class="pc">'+sh.toFixed(2)+'%</span></div>';
+      }).join("");
+      var cnt=document.getElementById("mx-count"); if(cnt) cnt.textContent=rows.length+" / "+MX.length;
+      var em=document.getElementById("mx-empty"); if(em){ if(rows.length===0) em.removeAttribute("hidden"); else em.setAttribute("hidden",""); }
+    }
+    var chips=document.getElementById("mx-classes");
+    if(chips){
+      chips.innerHTML = '<button type="button" class="mx-chip" data-cls="all" aria-pressed="true">'+esc(T("mx.clsAll"))+'</button>'
+        + CLASSES.map(function(c){ return '<button type="button" class="mx-chip" data-cls="'+c+'" aria-pressed="false">'+c+'</button>'; }).join("");
+      chips.addEventListener("click", function(e){
+        var b=e.target.closest?e.target.closest("button[data-cls]"):null; if(!b) return;
+        cls=b.getAttribute("data-cls");
+        chips.querySelectorAll("button[data-cls]").forEach(function(x){ x.setAttribute("aria-pressed", x===b?"true":"false"); });
+        render();
+      });
+    }
+    document.querySelectorAll(".mx-tab").forEach(function(b){
+      b.addEventListener("click", function(){
+        league=b.getAttribute("data-league");
+        document.querySelectorAll(".mx-tab").forEach(function(x){ x.setAttribute("aria-pressed", x===b?"true":"false"); });
+        render();
+      });
+    });
+    var search=document.getElementById("mx-search");
+    if(search) search.addEventListener("input", function(){ q=(search.value||"").trim().toLowerCase(); render(); });
+    var sel=document.getElementById("mx-sort");
+    if(sel) sel.addEventListener("change", function(){ sort=sel.value; render(); });
+    function boot(){ if(chips){ var cur0=chips.querySelector('button[data-cls="all"]'); if(cur0) cur0.textContent=T("mx.clsAll"); } render(); if(window.POE2 && POE2.onChange) POE2.onChange(function(){ render(); if(chips){ var cur=chips.querySelector('button[data-cls="all"]'); if(cur) cur.textContent=T("mx.clsAll"); } }); }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  })();
+  </script>
+
+  <script>
+  (function(){
+    var ids=["tact","trap","chayula","martial","titan","lich","infernal","deadeye","pathfinder","amazon","spiritwalker","oracle","maa","shaman","spark","kitava"];
+    var cards=ids.map(function(id){ return document.getElementById(id); }).filter(Boolean);
+    var host=document.getElementById("sb-filter");
+    if(!host || !cards.length) return;
+    var CLS=["Mercenary","Shadow","Monk","Warrior","Witch","Ranger","Huntress","Sorceress","Druid","Duelist"];
+    var st={tier:"all", cls:"all", q:""};
+    function apply(){
+      var n=0;
+      cards.forEach(function(c){
+        var okT=(st.tier==="all"||c.getAttribute("data-tier")===st.tier);
+        var okC=(st.cls==="all"||c.getAttribute("data-cls")===st.cls);
+        var okQ=!st.q||c.textContent.toLowerCase().indexOf(st.q)>=0;
+        if(okT&&okC&&okQ){ c.removeAttribute("hidden"); n++; } else c.setAttribute("hidden","");
+      });
+      document.querySelectorAll(".tiergroup").forEach(function(g){
+        if(!g.querySelector("details.bld[data-tier]")) return;
+        if(g.querySelector("details.bld[data-tier]:not([hidden])")) g.removeAttribute("hidden"); else g.setAttribute("hidden","");
+      });
+      var cnt=document.getElementById("bf-count"); if(cnt) cnt.textContent=n+" / "+cards.length;
+      var em=document.getElementById("bf-empty"); if(em){ if(n===0) em.removeAttribute("hidden"); else em.setAttribute("hidden",""); }
+    }
+    var chips=document.getElementById("bf-classes");
+    if(chips){
+      chips.innerHTML='<button type="button" class="mx-chip" data-cls="all" aria-pressed="true">'+'ALL'+'</button>'
+        + CLS.map(function(c){ return '<button type="button" class="mx-chip" data-cls="'+c+'" aria-pressed="false">'+c+'</button>'; }).join("");
+      chips.addEventListener("click", function(e){
+        var b=e.target.closest?e.target.closest("button[data-cls]"):null; if(!b) return;
+        st.cls=b.getAttribute("data-cls");
+        chips.querySelectorAll("button[data-cls]").forEach(function(x){ x.setAttribute("aria-pressed", x===b?"true":"false"); });
+        apply();
+      });
+    }
+    host.querySelectorAll(".bf-chip").forEach(function(b){
+      b.addEventListener("click", function(){
+        st.tier=b.getAttribute("data-tier");
+        host.querySelectorAll(".bf-chip").forEach(function(x){ x.setAttribute("aria-pressed", x===b?"true":"false"); });
+        apply();
+      });
+    });
+    var search=document.getElementById("bf-search");
+    if(search) search.addEventListener("input", function(){ st.q=(search.value||"").trim().toLowerCase(); apply(); });
+    apply();
+    if(window.POE2 && POE2.onChange) POE2.onChange(function(){ apply(); });
+  })();
+  </script>
 <footer>
   <div class="wrap">
     <nav class="pages" aria-label="사이트 페이지" data-i18n-aria="nav.footAria">
       <a href="./index.html" data-i18n="nav.home">홈 · 30초 추천</a>
       <a href="./starter-builds.html" data-i18n="nav.builds">스타터 티어</a>
+      <a href="./campaign-guide.html" data-i18n="nav.campaign">캠페인 공략</a>
+      <a href="./uniques-db.html" data-i18n="nav.uniques">유니크 DB</a>
+      <a href="./ascendancy-trials.html" data-i18n="nav.trials">전직 시험</a>
       <a href="./spirit-guide.html" data-i18n="nav.spirit">정신력 100</a>
       <a href="./act-survival.html" data-i18n="nav.act">액트 막힘</a>
-      <a href="./ascendancy-trials.html" data-i18n="nav.trials">전직 시험</a>
       <a href="./currency-crafting.html" data-i18n="nav.currency">화폐 가이드</a>
       <a href="./defense-calculator.html" data-i18n="nav.defense">저항 계산기</a>
       <a href="./pob-compare.html" data-i18n="nav.pob">빌드 비교</a>

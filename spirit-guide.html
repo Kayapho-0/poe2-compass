@@ -63,12 +63,22 @@
   <div class="inner">
     <a href="./index.html" data-nav="index" data-i18n="nav.home">홈 · 30초 추천</a>
     <a href="./starter-builds.html" data-nav="starter-builds" data-i18n="nav.builds">스타터 티어</a>
-    <a href="./spirit-guide.html" data-nav="spirit-guide" aria-current="page" data-i18n="nav.spirit">정신력 100</a>
-    <a href="./act-survival.html" data-nav="act-survival" data-i18n="nav.act">액트 막힘</a>
+    <a href="./campaign-guide.html" data-nav="campaign-guide" data-i18n="nav.campaign">캠페인 공략</a>
+    <a href="./uniques-db.html" data-nav="uniques-db" data-i18n="nav.uniques">유니크 DB</a>
     <a href="./ascendancy-trials.html" data-nav="ascendancy-trials" data-i18n="nav.trials">전직 시험</a>
-    <a href="./currency-crafting.html" data-nav="currency-crafting" data-i18n="nav.currency">화폐 가이드</a>
-    <a href="./defense-calculator.html" data-nav="defense-calculator" data-i18n="nav.defense">저항 계산기</a>
-    <a href="./pob-compare.html" data-nav="pob-compare" data-i18n="nav.pob">빌드 비교</a>
+    <details class="nav-more"><summary data-i18n="nav.guides">가이드</summary>
+      <div class="pop">
+        <a href="./spirit-guide.html" data-nav="spirit-guide" aria-current="page" data-i18n="nav.spirit">정신력 100</a>
+        <a href="./act-survival.html" data-nav="act-survival" data-i18n="nav.act">액트 막힘</a>
+        <a href="./currency-crafting.html" data-nav="currency-crafting" data-i18n="nav.currency">화폐 가이드</a>
+      </div>
+    </details>
+    <details class="nav-more"><summary data-i18n="nav.tools">도구</summary>
+      <div class="pop">
+        <a href="./defense-calculator.html" data-nav="defense-calculator" data-i18n="nav.defense">저항 계산기</a>
+        <a href="./pob-compare.html" data-nav="pob-compare" data-i18n="nav.pob">빌드 비교</a>
+      </div>
+    </details>
     <a href="./about.html" data-nav="about" data-i18n="nav.about">소개</a>
   </div>
 </nav>
@@ -185,20 +195,22 @@
 
   <div class="rule"><span>FAQ</span></div>
   <h2 data-i18n-html="sg.h26" class="sec" id="faq">자주 묻는 질문</h2>
-  <details class="faq"><summary data-i18n-html="sg.summary1">정신력은 어디서 얻나요?</summary><div class="a">캠페인 세 곳에서 총 100을 받습니다. 액트1 연무 속의 왕 +30, 액트3 이그나그두크 +30, 액트5 블라이트의 심장 +40. 이후에는 장비(셉터 등)와 패시브, 일부 고유 아이템으로 늘립니다.</div></details>
-  <details class="faq"><summary data-i18n-html="sg.summary2">정신력 젬을 넣었는데 왜 안 켜지나요?</summary><div class="a">점유형 스킬은 슬롯에 넣는 것만으로 켜지지 않습니다. 스킬 아이콘을 눌러 활성화해야 정신력이 점유되고 효과가 켜집니다. 남은 정신력이 비용보다 적으면 켜지지 않습니다.</div></details>
-  <details class="faq"><summary data-i18n-html="sg.summary3">1.0에서 획득처가 바뀌었나요?</summary><div class="a">네. 0.5에서는 마지막 +40이 인터루드(산 크리아르)에 있었고, 1.0에서 인터루드가 없어지며 액트5 블라이트의 심장으로 옮겨졌습니다. 예전 목록은 틀린 위치를 알려줍니다.</div></details>
-  <details class="faq"><summary data-i18n-html="sg.summary4">정신력 100이면 전령 몇 개까지 되나요?</summary><div class="a">전령은 30이라 3개가 90입니다. 다만 오라·소환수·메타 젬을 같이 쓰면 배분이 달라집니다. 60짜리 하나는 정신력의 절반, 100짜리 하나는 전부를 씁니다.</div></details>
-  <details class="faq"><summary data-i18n-html="sg.summary5">정신력이 남는데도 스킬이 안 켜집니다.</summary><div class="a">보조 젬이 정신력을 더하는 경우를 확인하세요. Precision·Deadly Herald 같은 보조는 각자 비용을 더합니다. 또 “감소된 예약 효율”이 붙어 있으면 표시된 비용보다 많이 나갑니다.</div></details>
+  <details class="faq"><summary data-i18n-html="sg.summary1">정신력은 어디서 얻나요?</summary><div class="a"><p data-i18n-html="sg.p8">캠페인 세 곳에서 총 100을 받습니다. 액트1 연무 속의 왕 +30, 액트3 이그나그두크 +30, 액트5 블라이트의 심장 +40. 이후에는 장비(셉터 등)와 패시브, 일부 고유 아이템으로 늘립니다.</p></div></details>
+  <details class="faq"><summary data-i18n-html="sg.summary2">정신력 젬을 넣었는데 왜 안 켜지나요?</summary><div class="a"><p data-i18n-html="sg.p9">점유형 스킬은 슬롯에 넣는 것만으로 켜지지 않습니다. 스킬 아이콘을 눌러 활성화해야 정신력이 점유되고 효과가 켜집니다. 남은 정신력이 비용보다 적으면 켜지지 않습니다.</p></div></details>
+  <details class="faq"><summary data-i18n-html="sg.summary3">1.0에서 획득처가 바뀌었나요?</summary><div class="a"><p data-i18n-html="sg.p10">네. 0.5에서는 마지막 +40이 인터루드(산 크리아르)에 있었고, 1.0에서 인터루드가 없어지며 액트5 블라이트의 심장으로 옮겨졌습니다. 예전 목록은 틀린 위치를 알려줍니다.</p></div></details>
+  <details class="faq"><summary data-i18n-html="sg.summary4">정신력 100이면 전령 몇 개까지 되나요?</summary><div class="a"><p data-i18n-html="sg.p11">전령은 30이라 3개가 90입니다. 다만 오라·소환수·메타 젬을 같이 쓰면 배분이 달라집니다. 60짜리 하나는 정신력의 절반, 100짜리 하나는 전부를 씁니다.</p></div></details>
+  <details class="faq"><summary data-i18n-html="sg.summary5">정신력이 남는데도 스킬이 안 켜집니다.</summary><div class="a"><p data-i18n-html="sg.p12">보조 젬이 정신력을 더하는 경우를 확인하세요. Precision·Deadly Herald 같은 보조는 각자 비용을 더합니다. 또 “감소된 예약 효율”이 붙어 있으면 표시된 비용보다 많이 나갑니다.</p></div></details>
 
 <footer>
   <div class="wrap">
     <nav class="pages" aria-label="사이트 페이지" data-i18n-aria="nav.footAria">
       <a href="./index.html" data-i18n="nav.home">홈 · 30초 추천</a>
       <a href="./starter-builds.html" data-i18n="nav.builds">스타터 티어</a>
+      <a href="./campaign-guide.html" data-i18n="nav.campaign">캠페인 공략</a>
+      <a href="./uniques-db.html" data-i18n="nav.uniques">유니크 DB</a>
+      <a href="./ascendancy-trials.html" data-i18n="nav.trials">전직 시험</a>
       <a href="./spirit-guide.html" data-i18n="nav.spirit">정신력 100</a>
       <a href="./act-survival.html" data-i18n="nav.act">액트 막힘</a>
-      <a href="./ascendancy-trials.html" data-i18n="nav.trials">전직 시험</a>
       <a href="./currency-crafting.html" data-i18n="nav.currency">화폐 가이드</a>
       <a href="./defense-calculator.html" data-i18n="nav.defense">저항 계산기</a>
       <a href="./pob-compare.html" data-i18n="nav.pob">빌드 비교</a>

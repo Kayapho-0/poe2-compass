@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title data-i18n="t.title">POE2 입문 나침반 — 직업·스타터 빌드 30초 추천</title>
-<meta name="description" data-i18n-content="t.desc" content="패스 오브 엑자일 2(1.0) 입문자용 직업·스타터 빌드 30초 추천, 10개 클래스 도감, 액트별 생존 체크리스트, 1.0 실제 패시브 트리 지도. 2026-12-22 기준 패치 1.0.0c (Hotfix 5).">
+<title data-i18n="t.title">POE2 입문 나침반 — 1.0 래더 메타·스타터 빌드·캠페인 공략 허브</title>
+<meta name="description" data-i18n-content="t.desc" content="패스 오브 엑자일 2 1.0(패치 1.0.0c Hotfix 5) 허브. 2026-12-22 래더 124,077명 전직 점유율, 스타터 빌드 16종·메타 탐색기, 1.0 유니크 DB, 액트 1~6 캠페인 보상 체크리스트, 30초 직업 진단, 1.0 실제 패시브 트리 지도.">
 <meta name="theme-color" content="#12100d">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="google-site-verification" content="Y326fFnNPCX1C-b8WJOAD9W-u5FisNqVxiM7HN39fFc" />
@@ -18,8 +18,8 @@
 <link rel="alternate" hreflang="x-default" href="https://poe2-compass.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="POE2 입문 나침반">
-<meta property="og:title" content="POE2 입문 나침반 — 직업·스타터 빌드 30초 추천">
-<meta property="og:description" content="직업 고민 30초, 액트에서 막혔을 때 3분. POE2 1.0 입문자용 카드. 한국어·영어·일본어·중국어 지원.">
+<meta property="og:title" content="POE2 입문 나침반 — 1.0 래더 메타·스타터 빌드·캠페인 공략 허브">
+<meta property="og:description" content="2026-12-22 래더 124,077명 전직 점유율과 1.0 유니크 DB, 캠페인 1~6막 공략, 스타터 빌드·PoB2 비교·저항 계산기까지. 한국어·영어·일본어·중국어 지원.">
 <meta property="og:url" content="https://poe2-compass.pages.dev/">
 <meta property="og:image" content="https://poe2-compass.pages.dev/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -29,37 +29,26 @@
 <meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="POE2 입문 나침반 — 직업·스타터 빌드 30초 추천">
-<meta name="twitter:description" content="질문 4개로 직업·스타터 빌드, 결과에서 1.0 패시브 트리 지도까지 이어지는 POE2 1.0 입문 카드.">
+<meta name="twitter:title" content="POE2 입문 나침반 — 1.0 래더 메타·스타터 빌드·캠페인 공략 허브">
+<meta name="twitter:description" content="2026-12-22 래더 점유율, 1.0 유니크 DB, 액트 1~6 캠페인 공략, 스타터 빌드와 1.0 패시브 트리까지 한 허브에서.">
 <meta name="twitter:image" content="https://poe2-compass.pages.dev/og.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"POE2 입문 나침반","alternateName":["POE2 Compass","POE2 入門コンパス","POE2 新手罗盘"],"url":"https://poe2-compass.pages.dev/","inLanguage":["ko","en","ja","zh-Hans"],"about":{"@type":"VideoGame","name":"Path of Exile 2","publisher":{"@type":"Organization","name":"Grinding Gear Games"},"genre":"ARPG","gamePlatform":["PC","PlayStation 5","Xbox Series X"]}}]}</script>
 
 <style>
 /* ── tokens ───────────────────────────────────────────── */
 :root{
-  color-scheme: light dark;
-  --bg:#f2e9d6; --bg2:#e7dbc0;
-  --panel:#fffdf6; --panel2:#f8f0dd; --panel3:#f1e6cd;
-  --ink:#231c12; --ink2:#584c3b; --muted:#77684e;
-  --gold:#8a6a18; --gold2:#b28c2a; --gold-soft:rgba(138,106,24,.14);
-  --crimson:#8d2523; --crimson-soft:rgba(141,37,35,.09);
-  --teal:#2b7d75; --teal-soft:rgba(43,125,117,.13);
-  --line:#d8c6a0; --line2:#e8dcc0;
-  --shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 8px 22px -14px rgba(60,42,10,.55);
-  --scrim:rgba(35,28,18,.55);
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#100e0b; --bg2:#16120d;
-    --panel:#1a1610; --panel2:#211b13; --panel3:#272016;
-    --ink:#f1e7d3; --ink2:#c8bba3; --muted:#94856c;
-    --gold:#d9b158; --gold2:#eed08a; --gold-soft:rgba(217,177,88,.13);
-    --crimson:#d05045; --crimson-soft:rgba(208,80,69,.12);
-    --teal:#5fcdbe; --teal-soft:rgba(95,205,190,.14);
-    --line:#3a2f21; --line2:#2a2218;
-    --shadow:0 1px 0 rgba(255,255,255,.035) inset, 0 10px 26px -18px #000;
-    --scrim:rgba(0,0,0,.6);
-  }
+  color-scheme: dark;
+  --bg:#0b0907; --bg2:#130f0a;
+  --panel:#17120c; --panel2:#1f1811; --panel3:#271e14;
+  --ink:#f4ead4; --ink2:#cec0a5; --muted:#97876d;
+  --gold:#e0b558; --gold2:#f7dc96; --gold-soft:rgba(224,181,88,.13);
+  --crimson:#e2604f; --crimson-soft:rgba(226,96,79,.13);
+  --teal:#63d0c0; --teal-soft:rgba(99,208,192,.13);
+  --line:#3b2e1e; --line2:#2a2116; --line3:#54422b;
+  --shadow:0 1px 0 rgba(255,225,160,.05) inset, 0 18px 42px -24px #000;
+  --glow:0 0 0 1px rgba(224,181,88,.16), 0 0 30px -14px rgba(224,181,88,.4);
+  --scrim:rgba(0,0,0,.72);
+  --serif:"Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -83,6 +72,7 @@ b,strong{font-weight:700}
 
 /* ── shell ────────────────────────────────────────────── */
 .wrap{max-width:720px; margin:0 auto; padding:0 16px}
+@media (min-width:860px){.wrap,nav.tabs .inner{max-width:920px}}
 header.mast{position:relative; overflow:hidden; padding:26px 0 14px}
 .mast .rose{
   position:absolute; right:-46px; top:-30px; width:190px; height:190px;
@@ -563,6 +553,79 @@ footer p{line-height:1.65}
 .langsw button:hover{color:var(--ink); border-color:var(--gold2)}
 .langsw button[aria-pressed="true"]{background:var(--gold-soft); border-color:var(--gold); color:var(--gold)}
 html[data-lang="ja"] body,html[data-lang="zh"] body{word-break:normal}
+
+/* ══════════ v2 hub (2026-12-22) ══════════ */
+header.mast::after{content:""; position:absolute; left:0; right:0; bottom:0; height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--gold2) 50%,var(--gold) 80%,transparent); opacity:.42}
+.kpigrid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:0 0 14px}
+@media (min-width:720px){.kpigrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{border:1px solid var(--line); border-radius:12px; padding:11px 12px 10px; background:linear-gradient(180deg,var(--panel2),var(--panel)); box-shadow:var(--shadow); min-width:0}
+.kpi .kl{font-family:"JetBrains Mono",monospace; font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.kpi .kv{font-family:var(--serif); font-size:clamp(20px,4.6vw,26px); line-height:1.1; color:var(--gold2); font-variant-numeric:tabular-nums; letter-spacing:-.01em; display:block}
+.kpi .kv small{font-family:"JetBrains Mono",monospace; font-size:10.5px; color:var(--muted); letter-spacing:.02em; margin-left:2px}
+.kpi .ks{display:block; font-size:11px; color:var(--ink2); margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.kpi.up .kv{color:var(--teal)} .kpi.hot .kv{color:var(--crimson)}
+.barlist{display:flex; flex-direction:column; gap:7px; margin:0 0 12px}
+.barrow{display:grid; grid-template-columns:18px minmax(96px,1.15fr) minmax(0,1.9fr) 48px; align-items:center; gap:8px; font-size:12.5px}
+.barrow .rk{font-family:"JetBrains Mono",monospace; font-size:10px; color:var(--muted)}
+.barrow .nm{color:var(--ink); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.barrow .nm small{display:block; font-weight:400; font-size:10px; color:var(--muted); line-height:1.35; overflow:hidden; text-overflow:ellipsis}
+.barrow .trk{position:relative; height:9px; border-radius:999px; background:rgba(255,255,255,.05); overflow:hidden; border:1px solid var(--line2)}
+.barrow .fill{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#8a6420,var(--gold) 60%,var(--gold2)); box-shadow:0 0 12px -3px rgba(224,181,88,.55)}
+.barrow .pc{font-family:"JetBrains Mono",monospace; font-size:11px; text-align:right; color:var(--gold2); font-variant-numeric:tabular-nums}
+.dl{font-family:"JetBrains Mono",monospace; font-size:10px; margin-left:3px}
+.dl.up{color:var(--teal)} .dl.dn{color:var(--crimson)} .dl.flat{color:var(--muted)}
+.donutwrap{display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin:2px 0 8px}
+.donut{flex:0 0 146px; width:146px; height:146px; border-radius:50%; position:relative;
+  background:conic-gradient(var(--gold) 0 0, #222 0 0); box-shadow:0 0 0 1px var(--line3) inset, 0 12px 26px -14px #000}
+.donut::after{content:""; position:absolute; inset:22px; border-radius:50%; background:radial-gradient(circle at 50% 35%, #1d160f, #0d0a07); border:1px solid var(--line); box-shadow:0 0 0 5px rgba(11,9,7,.85)}
+.donut .dc{position:absolute; inset:0; display:grid; place-items:center; text-align:center; z-index:1}
+.donut .dc b{display:block; font-family:var(--serif); font-size:21px; color:var(--gold2); line-height:1}
+.donut .dc small{display:block; font-family:"JetBrains Mono",monospace; font-size:8.5px; letter-spacing:.08em; color:var(--muted); text-transform:uppercase; margin-top:3px}
+.legend2{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px; min-width:0; flex:1}
+.legend2 li{list-style:none; display:flex; gap:7px; align-items:center; font-size:12px; color:var(--ink2)}
+.legend2 i{flex:0 0 9px; width:9px; height:9px; border-radius:2px; display:inline-block}
+.legend2 b{margin-left:auto; font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--gold2); padding-left:8px}
+.toolgrid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin:0 0 14px}
+@media (min-width:680px){.toolgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+a.tool{display:flex; flex-direction:column; gap:4px; border:1px solid var(--line); border-radius:13px; padding:12px 13px 11px; background:linear-gradient(180deg,var(--panel),var(--panel2)); box-shadow:var(--shadow); color:var(--ink); transition:border-color .16s, transform .16s, box-shadow .16s; min-width:0}
+a.tool:hover{border-color:var(--gold2); transform:translateY(-1px); box-shadow:var(--shadow), var(--glow)}
+a.tool .ti{display:flex; align-items:center; gap:7px}
+a.tool .ti svg{width:17px; height:17px; color:var(--gold); flex:0 0 auto}
+a.tool .tn{font-family:"Do Hyeon",sans-serif; font-size:14.5px; line-height:1.25}
+a.tool small{font-size:11px; color:var(--muted); line-height:1.5}
+a.tool .tag{font-family:"JetBrains Mono",monospace; font-size:8.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); opacity:.85}
+a.tool.new{border-color:var(--line3)}
+a.tool.new .tag{color:var(--crimson)}
+.metacards{display:grid; gap:9px; margin:0 0 14px}
+@media (min-width:640px){.metacards{grid-template-columns:1fr 1fr}}
+a.mcard{display:block; border:1px solid var(--line); border-left:2px solid var(--gold); border-radius:12px; background:linear-gradient(135deg,rgba(224,181,88,.08),var(--panel) 45%); padding:11px 13px; color:var(--ink); box-shadow:var(--shadow); transition:border-color .16s, transform .16s}
+a.mcard:hover{border-color:var(--gold2); border-left-color:var(--gold2); transform:translateY(-1px)}
+a.mcard .mh{display:flex; align-items:baseline; gap:8px; margin-bottom:3px}
+a.mcard .tb2{font-family:var(--serif); font-size:15px; color:#1a1306; background:linear-gradient(180deg,var(--gold2),var(--gold)); border-radius:6px; padding:0 6px; line-height:1.5; flex:0 0 auto}
+a.mcard b{font-size:13.5px; line-height:1.35}
+a.mcard small{display:block; font-size:11.5px; color:var(--ink2); line-height:1.55}
+a.mcard .meta{display:flex; gap:6px; flex-wrap:wrap; margin-top:6px}
+a.mcard .meta span{font-family:"JetBrains Mono",monospace; font-size:9.5px; border:1px solid var(--line); border-radius:5px; padding:1px 5px; color:var(--muted)}
+.loglist{list-style:none; margin:0; padding:0; position:relative}
+.loglist li{display:grid; grid-template-columns:46px 1fr; gap:10px; padding:0 0 10px; font-size:12.5px; color:var(--ink2); line-height:1.6}
+.loglist li:last-child{padding-bottom:0}
+.loglist .dt{font-family:"JetBrains Mono",monospace; font-size:10px; color:var(--gold); letter-spacing:.04em; padding-top:2px}
+.loglist b{color:var(--ink)}
+.loglist .new{font-family:"JetBrains Mono",monospace; font-size:8.5px; letter-spacing:.08em; color:#1a1306; background:var(--gold); border-radius:4px; padding:0 4px; margin-left:5px; vertical-align:1.5px}
+.patchnote{font-size:12.5px; color:var(--ink2); margin:0 0 10px; padding:9px 12px; border:1px solid var(--line); border-radius:10px; background:var(--panel2)}
+.patchnote b{color:var(--ink)}
+.patchnote.gold{border-color:var(--gold); background:var(--gold-soft)}
+.panel.glow{border-color:var(--line3); box-shadow:var(--shadow), var(--glow)}
+.mx-note{font-size:11.5px; color:var(--muted); margin:0 0 10px; line-height:1.55}
+a.cta{display:flex; align-items:center; justify-content:center; gap:8px; border:0; border-radius:11px; padding:12px 14px; font-size:13.5px; font-weight:700; color:#1a1306; background:linear-gradient(180deg,var(--gold2),var(--gold)); box-shadow:var(--shadow); margin:4px 0 2px}
+
+@media (max-width:560px){
+  .barrow{grid-template-columns:16px minmax(0,1.25fr) minmax(0,1fr) 44px; gap:6px}
+  .barrow .nm{white-space:normal; line-height:1.3}
+  .barrow .nm small{white-space:normal}
+}
+
 </style>
 </head>
 <body data-page="index">
@@ -619,16 +682,79 @@ html[data-lang="ja"] body,html[data-lang="zh"] body{word-break:normal}
 <main class="wrap">
   <!-- ══════════ 1. QUIZ ══════════ -->
   <section class="view on" id="view-quiz">
-    <p class="patchnote" data-i18n-html="patch.note" style="font-size:12.5px; color:var(--ink2); margin:0 0 12px; padding:9px 12px; border:1px solid var(--line); border-radius:9px; background:var(--panel2)">
+  <!-- ══════════ 0. LIVE DASHBOARD HUB ══════════ -->
+  <div id="hub">
+    <div class="rule"><span>1.0 LIVE DASHBOARD · 2026-12-22</span></div>
+    <div class="kpigrid">
+      <div class="kpi"><span class="kl" data-i18n="hub.k1l">SC 래더 캐릭터</span><span class="kv num">124,077</span><span class="ks">poe.ninja · 12-22</span></div>
+      <div class="kpi up"><span class="kl" data-i18n="hub.k2l">1위 전직 점유율</span><span class="kv num">23.5<small>%</small></span><span class="ks">Master at Arms · +4.8%p<span data-i18n="hub.k2s"> (7일)</span></span></div>
+      <div class="kpi"><span class="kl" data-i18n="hub.k3l">최신 패치</span><span class="kv num">1.0.0c</span><span class="ks">Hotfix 5 · 2026-12-18</span></div>
+      <div class="kpi hot"><span class="kl" data-i18n="hub.k4l">비치명타 빌드 비중</span><span class="kv num">91<small>%</small></span><span class="ks">Giant's Blood 30% · Engage 24%</span></div>
+    </div>
+
+    <div class="panel glow">
+      <div class="rule" style="margin-top:0"><span>LADDER META</span></div>
+      <h2 class="sec-title" data-i18n="hub.metaH">1.0 래더 메타 — 전직 점유율</h2>
+      <p class="sec-sub" data-i18n-html="hub.metaSub">poe.ninja 공개 래더 <b>124,077명</b>(2026-12-22) 상위 10개 전직과 MetaBot(12-21) 기준 7일 추이.</p>
+      <div class="barlist" id="hub-bars"></div>
+      <div class="donutwrap">
+        <div class="donut" id="hub-donut"><span class="dc"><b>79.8%</b><small data-i18n="hub.donutC">상위 10 합산</small></span></div>
+        <ul class="legend2" id="hub-legend"></ul>
+      </div>
+      <p class="mx-note" data-i18n="hub.metaNote">전직 27종 전체 점유율, HC·SSF 비교, 검색·직업 필터는 메타 탐색기에 있습니다.</p>
+      <a class="cta" href="./starter-builds.html#meta-explorer" data-i18n="hub.metaCta">전직 27종 메타 탐색기 열기 →</a>
+    </div>
+
+    <div class="rule"><span>TOOLS · GUIDES · DATABASE</span></div>
+    <h2 class="sec-title" data-i18n="hub.toolsH">빠른 도구 — 지금 필요한 것만</h2>
+    <div class="toolgrid">
+      <a class="tool" href="#quiz-app"><span class="tag">TOOL</span><span class="ti"><svg><use href="#i-compass"/></svg><span class="tn" data-i18n="hub.t1n">30초 직업 진단</span></span><small data-i18n="hub.t1d">질문 4개로 클래스·전직·스타터 카드를 고릅니다.</small></a>
+      <a class="tool" href="./starter-builds.html"><span class="tag">TIER</span><span class="ti"><svg><use href="#i-sword"/></svg><span class="tn" data-i18n="nav.builds">스타터 티어 16종</span></span><small data-i18n="hub.t2d">1.0 첫 주 평가와 전직 26종을 한눈에.</small></a>
+      <a class="tool new" href="./starter-builds.html#meta-explorer"><span class="tag">NEW</span><span class="ti"><svg><use href="#i-scale"/></svg><span class="tn" data-i18n="hub.t3n">래더 메타 탐색기</span></span><small data-i18n="hub.t3d">전직 27종 점유율, SC·HC·SSF 비교, 검색과 직업 필터.</small></a>
+      <a class="tool new" href="./uniques-db.html"><span class="tag">NEW · DB</span><span class="ti"><svg><use href="#i-gem"/></svg><span class="tn" data-i18n="hub.t4n">유니크 DB</span></span><small data-i18n="hub.t4d">1.0 신규·개편 유니크 18종의 효과와 패치 변경 이력.</small></a>
+      <a class="tool new" href="./campaign-guide.html"><span class="tag">NEW · GUIDE</span><span class="ti"><svg><use href="#i-compass"/></svg><span class="tn" data-i18n="hub.t5n">캠페인 공략 1~6막</span></span><small data-i18n="hub.t5d">액트별 영구 보상 체크리스트, 진행률 저장, 보스 팁.</small></a>
+      <a class="tool" href="./ascendancy-trials.html"><span class="tag">GUIDE</span><span class="ti"><svg><use href="#i-skull"/></svg><span class="tn" data-i18n="nav.trials">전직(어센던시) 시험</span></span><small data-i18n="hub.t6d">세케마 명예·유물과 혼돈 시련 페널티 8점 로드맵.</small></a>
+      <a class="tool" href="./spirit-guide.html"><span class="tag">GUIDE</span><span class="ti"><svg><use href="#i-spark"/></svg><span class="tn" data-i18n="nav.spirit">정신력 100</span></span><small data-i18n="hub.t7d">액트1 +30 · 액트3 +30 · 액트5 +40 획득 순서.</small></a>
+      <a class="tool" href="./defense-calculator.html"><span class="tag">TOOL</span><span class="ti"><svg><use href="#i-shield"/></svg><span class="tn" data-i18n="nav.defense">저항 계산기</span></span><small data-i18n="hub.t8d">액트 페널티를 반영한 유효 저항과 75%까지 부족분.</small></a>
+      <a class="tool" href="./pob-compare.html"><span class="tag">TOOL</span><span class="ti"><svg><use href="#i-scale"/></svg><span class="tn" data-i18n="nav.pob">빌드 비교</span></span><small data-i18n="hub.t9d">PoB2 공유 코드 두 개의 패시브 트리·스킬·장비 차이.</small></a>
+      <a class="tool" href="./currency-crafting.html"><span class="tag">GUIDE</span><span class="ti"><svg><use href="#i-bolt"/></svg><span class="tn" data-i18n="nav.currency">화폐 가이드</span></span><small data-i18n="hub.t10d">1.0 오브 14종 사용 순서와 캠페인에서 아낄 것.</small></a>
+      <a class="tool" href="./act-survival.html"><span class="tag">GUIDE</span><span class="ti"><svg><use href="#i-feather"/></svg><span class="tn" data-i18n="nav.act">액트 막힘 해결</span></span><small data-i18n="hub.t11d">무기·저항·젬·영구 보상을 3분 만에 진단.</small></a>
+      <a class="tool" href="./about.html"><span class="tag">ABOUT</span><span class="ti"><svg><use href="#i-staff"/></svg><span class="tn" data-i18n="nav.about">사이트 소개</span></span><small data-i18n="hub.t12d">데이터 기준과 업데이트 정책, 오류 제보 방법.</small></a>
+    </div>
+
+    <div class="rule"><span>S-TIER BUILDS · 2026-12-22</span></div>
+    <h2 class="sec-title" data-i18n="hub.sH">지금 세는 빌드 — S·메타 상위</h2>
+    <p class="sec-sub" data-i18n="hub.sSub">래더 점유율과 커뮤니티 티어리스트를 함께 본 상위 빌드입니다. 카드를 누르면 상세 카드로 이동합니다.</p>
+    <div class="metacards">
+      <a class="mcard" href="./starter-builds.html#meta-eviscerate"><span class="mh"><span class="tb2">S</span><b data-i18n="hub.b1t">마스터 앳 암즈 → 내장 적출 (Eviscerate)</b></span><small data-i18n="hub.b1d">Greentusk 쌍수로 교전 → 격분 충전 → 내장 적출. 래더 1위 전직.</small><span class="meta"><span>DUELIST</span><span>23.5%</span><span>+4.8%p</span></span></a>
+      <a class="mcard" href="./starter-builds.html#meta-chayula"><span class="mh"><span class="tb2">S</span><b data-i18n="hub.b2t">애컬라이트 오브 차율라 → Poisonburst Arrow</b></span><small data-i18n="hub.b2d">활·독 카오스. 비치명타 메타와 맞아 고유 아이템 없이도 굴러갑니다.</small><span class="meta"><span>MONK</span><span>14.2%</span><span>+3.1%p</span></span></a>
+      <a class="mcard" href="./starter-builds.html#meta-darttrap"><span class="mh"><span class="tb2">S</span><b data-i18n="hub.b3t">인필트레이터 → Dart Trap</b></span><small data-i18n="hub.b3d">화살침·파편 덫. 보스 단일 딜 최상위권이지만 맵핑에서 갈아타는 흐름.</small><span class="meta"><span>SHADOW</span><span>8.9%</span><span>-3.4%p</span></span></a>
+      <a class="mcard" href="./starter-builds.html#meta-deadeye"><span class="mh"><span class="tb2">S</span><b data-i18n="hub.b4t">데드아이 → Ice Shot · Snipe</b></span><small data-i18n="hub.b4d">얼려서 정리하고 저격으로 보스를 마무리. 장비 요구가 낮습니다.</small><span class="meta"><span>RANGER</span><span>5.8%</span><span>-1.5%p</span></span></a>
+      <a class="mcard" href="./starter-builds.html#meta-cyclone"><span class="mh"><span class="tb2">S</span><b data-i18n="hub.b5t">마스터 앳 암즈 → Cyclone</b></span><small data-i18n="hub.b5d">회오리와 Worldcutter. 예고된 Cyclone 상향은 아직 미적용입니다.</small><span class="meta"><span>DUELIST</span><span>S</span><span>META</span></span></a>
+    </div>
+
+    <div class="rule"><span>UPDATE LOG</span></div>
+    <h2 class="sec-title" data-i18n="hub.logH">오늘의 업데이트</h2>
+    <div class="panel tight">
+      <ul class="loglist">
+        <li><span class="dt">12-22</span><span><b data-i18n="hub.l1t">전면 대개편</b><span class="new">NEW</span> — <span data-i18n="hub.l1d">옵시디언·골드 대시보드 허브, 래더 메타 탐색기(전직 27종·4리그), 유니크 DB, 캠페인 공략 페이지를 추가하고 전 페이지를 다크 판타지 톤으로 다시 디자인했습니다.</span></span></li>
+        <li><span class="dt">12-22</span><span><b data-i18n="hub.l2t">래더 점유율 갱신</b> — <span data-i18n="hub.l2d">poe.ninja 12-22 스냅샷(124,077명). 상위 10개 전직과 7일 추이를 반영했습니다.</span></span></li>
+        <li><span class="dt">12-21</span><span><b data-i18n="hub.l3t">PoB2 빌드 비교기</b> — <span data-i18n="hub.l3d">Path of Building 2 공유 코드 두 개를 브라우저에서 바로 비교합니다.</span></span></li>
+        <li><span class="dt">12-20</span><span><b data-i18n="hub.l4t">화폐 가이드 · 저항 계산기</b> — <span data-i18n="hub.l4d">1.0 오브 사용 순서와 액트별 저항 페널티 계산기를 추가했습니다.</span></span></li>
+        <li><span class="dt">12-18</span><span><b data-i18n="hub.l5t">패치 1.0.0c Hotfix 4·5</b> — <span data-i18n="hub.l5d">Cyclone 수정, Cradle of Blood 초당 1회 제한, Army Power 하한 1800을 반영했습니다.</span></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rule"><span>30-SECOND PICKER</span></div>
+    <p class="patchnote" data-i18n-html="patch.note">
       <b style="color:var(--ink)">패치 1.0.0c (Hotfix 5, 2026-12-18) 반영</b> — <b>Hotfix 4</b>: Cyclone 빙결 지면 무시·시각 요소 누락 수정, The Vermin Lord 출현 끼임 수정, 액트6 최종 보스 페이즈 간 플라스크 충전·3페이즈 잔류 피해 수정, 고유 플라스크 <b>Cradle of Blood</b> 초당 1회 제한, 클라이언트 크래시 3건·인스턴스 크래시 1건 수정. <b>Hotfix 5</b>: 지도 보스전 사망 시 침공 성채 보스(Civil Contentment) 재소환 제거, 엔드게임 적 군대 전투력(<b>Army Power</b>) 하한 1800 고정. 1.0.0c 본패치 변경(정복자 부대·새 엔드게임 맵 10종·패스파인더 <b>Path Seeker</b> 수정)은 그대로 유효합니다.
       스타터에 미치는 영향은 <a href="./starter-builds.html#patch" style="color:var(--gold)">스타터 티어 페이지의 패치 요약</a>에, 전직 시험은 <a href="./ascendancy-trials.html" style="color:var(--gold)">전직 시험 가이드</a>에 정리했습니다.
     </p>
-    <p class="patchnote" data-i18n-html="meta.note" style="font-size:12.5px; color:var(--ink2); margin:0 0 12px; padding:9px 12px; border:1px solid var(--gold); border-radius:9px; background:var(--gold-soft)">
+    <p class="patchnote gold" data-i18n-html="meta.note">
       <b style="color:var(--ink)">최신 메타 (2026-12-22 기준)</b> — 래더 1위는 <b>마스터 앳 암즈 23.5%</b>(내장 적출+교전이 주력 스킬 1·2위), 2위 <b>애컬라이트 오브 차율라 14.2%</b>, 3위 <b>인필트레이터 8.9%</b>, 4위 <b>데드아이 5.8%</b>입니다. 다음 패치 예고(그림자 덫·독, Cyclone)는 아직 미적용 — 자세한 표와 빌드 카드는 <a href="./starter-builds.html#meta" style="color:var(--gold)">최신 메타 정리</a>, 내 빌드와 비교할 때는 <a href="./pob-compare.html" style="color:var(--gold)">PoB2 빌드 비교기</a>를 보세요.
     </p>
-    <p class="patchnote" data-i18n-html="upd.note" style="font-size:12.5px; color:var(--ink2); margin:0 0 12px; padding:9px 12px; border:1px solid var(--line); border-radius:9px; background:var(--panel2)">
-      <b style="color:var(--ink)">2026-12-22 업데이트</b> — 패치 <b>1.0.0c (Hotfix 5)</b> 유지 확인(신규 패치·핫픽스 없음) · 래더 점유율 12/22 갱신(상위 8위까지) · 30초 진단 기준일 <b>2026-12-22</b>로 정비 · 사이트맵(lastmod <b>2026-12-22</b>)·SEO 정합성 점검 완료.
-    </p>
+    <p class="patchnote" data-i18n-html="upd.note"><b style="color:var(--ink)">2026-12-22 업데이트</b> — 전 페이지 <b>옵시디언·골드</b> 대개편 · 래더 메타 탐색기(전직 27종·SC/HC/SSF/HCSSF) · <b>유니크 DB</b> · <b>캠페인 공략</b> 신규 · 패치 <b>1.0.0c (Hotfix 5)</b> 유지 확인 · 래더 12-22 스냅샷(124,077명) 반영.</p>
     <div class="quiz-shell" id="quiz-app"></div>
     <!-- [AD SLOT] 애드센스 반응형 광고 자리 — 배포 시 여기에 광고 코드를 넣으세요 -->
   </section>
@@ -679,6 +805,8 @@ html[data-lang="ja"] body,html[data-lang="zh"] body{word-break:normal}
       <a href="./currency-crafting.html" data-i18n="nav.currency">화폐 가이드</a>
       <a href="./defense-calculator.html" data-i18n="nav.defense">저항 계산기</a>
       <a href="./pob-compare.html" data-i18n="nav.pob">빌드 비교</a>
+      <a href="./uniques-db.html" data-i18n="nav.uniques">유니크 DB</a>
+      <a href="./campaign-guide.html" data-i18n="nav.campaign">캠페인 공략</a>
       <a href="./about.html" data-i18n="nav.about">사이트 소개</a>
     </nav>
     <h4>SOURCES</h4>
@@ -688,7 +816,12 @@ html[data-lang="ja"] body,html[data-lang="zh"] body{word-break:normal}
       <a href="https://maxroll.gg/poe2" target="_blank" rel="noopener">Maxroll</a>
       <a href="https://poe2db.tw/" target="_blank" rel="noopener">PoE2DB</a>
       <a href="https://poe2gg.com/" target="_blank" rel="noopener" data-i18n="foot.db">POE2GG (한국어 DB)</a>
-      <a href="https://poe.ninja/poe2" target="_blank" rel="noopener">poe.ninja</a>
+      <a href="https://poe.ninja/poe2/builds" target="_blank" rel="noopener">poe.ninja</a>
+      <a href="https://metabot.gg/en/path-of-exile-2/meta" target="_blank" rel="noopener">MetaBot</a>
+      <a href="https://mgn.gg/poe2/meta-movers" target="_blank" rel="noopener">mgn.gg</a>
+      <a href="https://conquestcapped.com/guides/path-of-exile-2/new-uniques-1-0/" target="_blank" rel="noopener">ConquestCapped</a>
+      <a href="https://vaal.tools/" target="_blank" rel="noopener">vaal.tools</a>
+      <a href="https://exile-watch.com/" target="_blank" rel="noopener">ExileWatch</a>
     </div>
     <p data-i18n="foot.data">데이터 기준: 패치 1.0.0c (Hotfix 5) · 2026-12-22. 수치는 GGG 1.0 패치노트와 공개 빌드 가이드(퍼브건 티어리스트, Mobalytics, poe2.mgn.gg, POE2GG, 인벤·디시 정리글)를 교차 확인해 정리했습니다. 출시 첫 주에는 핫픽스로 평가가 자주 바뀝니다.</p>
     <p class="sig" data-i18n="foot.sig">엑자일의 정복자들 리그 · 첫 캐릭터를 위한 카드</p>
@@ -866,10 +999,10 @@ html[data-lang="ja"] body,html[data-lang="zh"] body{word-break:normal}
 <script id="poe2-i18n-page">
 /* index — ko/en/ja/zh strings (generated by i18n/build_i18n.py) */
 window.POE2_I18N = window.POE2_I18N || {};
-POE2_I18N.ko = {"t.title": "POE2 입문 나침반 — 직업·스타터 빌드 30초 추천", "mast.kicker": "PATH OF EXILE 2 · 패치 1.0.0c (Hotfix 5)", "mast.h1": "POE2 <em>입문 나침반</em>", "mast.lede": "직업 고민은 30초, 막혔을 때는 3분. 1.0 정식 출시(한국 시간 2026-12-12 04:00) 기준으로 정리한 입문자용 카드.", "mast.chip1": "클래스 <b class=\"num\">10</b> · 전직 <b class=\"num\">26</b>", "mast.chip2": "캠페인 <b class=\"num\">6</b>막", "mast.chip3": "2026-12-22 기준", "nav.menu": "메뉴", "tab.quiz": "30초 추천", "tab.cls": "직업 도감", "tab.chk": "생존 체크", "patch.note": "\n      <b style=\"color:var(--ink)\">패치 1.0.0c (Hotfix 5, 2026-12-18) 반영</b> — <b>Hotfix 4</b>: Cyclone 빙결 지면 무시·시각 요소 누락 수정, The Vermin Lord 출현 끼임 수정, 액트6 최종 보스 페이즈 간 플라스크 충전·3페이즈 잔류 피해 수정, 고유 플라스크 <b>Cradle of Blood</b> 초당 1회 제한, 클라이언트 크래시 3건·인스턴스 크래시 1건 수정. <b>Hotfix 5</b>: 지도 보스전 사망 시 침공 성채 보스(Civil Contentment) 재소환 제거, 엔드게임 적 군대 전투력(<b>Army Power</b>) 하한 1800 고정. 1.0.0c 본패치 변경(정복자 부대·새 엔드게임 맵 10종·패스파인더 <b>Path Seeker</b> 수정)은 그대로 유효합니다.\n      스타터에 미치는 영향은 <a href=\"./starter-builds.html#patch\" style=\"color:var(--gold)\">스타터 티어 페이지의 패치 요약</a>에, 전직 시험은 <a href=\"./ascendancy-trials.html\" style=\"color:var(--gold)\">전직 시험 가이드</a>에 정리했습니다.\n    ", "meta.note": "\n      <b style=\"color:var(--ink)\">최신 메타 (2026-12-22 기준)</b> — 래더 1위는 <b>마스터 앳 암즈 23.5%</b>(내장 적출+교전이 주력 스킬 1·2위), 2위 <b>애컬라이트 오브 차율라 14.2%</b>, 3위 <b>인필트레이터 8.9%</b>, 4위 <b>데드아이 5.8%</b>입니다. 다음 패치 예고(그림자 덫·독, Cyclone)는 아직 미적용 — 자세한 표와 빌드 카드는 <a href=\"./starter-builds.html#meta\" style=\"color:var(--gold)\">최신 메타 정리</a>, 내 빌드와 비교할 때는 <a href=\"./pob-compare.html\" style=\"color:var(--gold)\">PoB2 빌드 비교기</a>를 보세요.\n    ", "upd.note": "\n      <b style=\"color:var(--ink)\">2026-12-22 업데이트</b> — 패치 <b>1.0.0c (Hotfix 5)</b> 유지 확인(신규 패치·핫픽스 없음) · 래더 점유율 12/22 갱신(상위 8위까지) · 30초 진단 기준일 <b>2026-12-22</b>로 정비 · 사이트맵(lastmod <b>2026-12-22</b>)·SEO 정합성 점검 완료.\n    ", "cls.h2": "직업별 입문 난이도 &amp; 스타터 도감", "cls.sub": "클래스를 누르면 전직·추천 스타터·주의점이 열립니다. 앞의 점은 <b>입문자가 체감하는 클래스 난이도</b>(한국 커뮤니티 순위), 배지는 <b>1.0 첫 주 스타터 평가</b>(퍼브건 티어리스트 기준)입니다. 이 둘은 다를 수 있습니다.", "cls.leg1": "난이도 점 3개 = 어려움", "cls.leg2": "점 2~3개는 두 번째 캐릭터 권장", "chk.h2": "액트에서 막혔을 때 — 3분 진단", "chk.sub": "액트에서 막히는 원인은 거의 이 넷 중 하나입니다. 순서대로 확인하세요.", "tri1.t": "무기가 낡았나", "tri1.d": "무기 베이스가 <b>지역 레벨보다 10레벨 이상</b> 뒤처지면 딜이 안 박힙니다. 레벨 6~10마다 교체. 마을 상점은 <b>레벨업할 때마다</b> 품목이 새로고침됩니다.", "tri2.t": "저항이 0%인가", "tri2.d": "액트 보스를 잡을 때마다 원소 저항이 <b>-10%</b>씩 깎입니다. 보스 속성(1막 냉기·2막 번개)에 맞춰 챙기고, <b>음수는 절대 금지</b>. 목표 75%.", "tri3.t": "젬이 안 컸나", "tri3.d": "젬은 쓰면 크지 않습니다. <b>더 높은 레벨 미가공 젬</b>을 먹여야 큽니다. \"액트 2인데 5레벨 젬\"이 가장 흔한 실수.", "tri4.t": "영구 보상 놓쳤나", "tri4.d": "지도에 <b>+ 아이콘</b>이 남아 있으면 아직 안 받은 보상입니다. 정신력·저항·생명력·패시브 포인트는 <b>캐릭터마다 다시</b> 챙겨야 합니다.", "chk.h2b": "입문자 필수 생존 체크리스트", "chk.subb": "누르면 저장됩니다. 다음에 열어도 체크 상태가 남아 있어요.", "chk.reset": "체크 전체 초기화", "chk.spiritNote": "<b style=\"color:var(--ink)\">정신력 총 100</b> — 액트1 연무 속의 왕 <span class=\"num\">+30</span> · 액트3 이그나그두크 <span class=\"num\">+30</span> · <b style=\"color:var(--ink)\">액트5 블라이트의 심장 <span class=\"num\">+40</span></b>. 마지막 40은 1.0에서 인터루드(산 크리아르)에서 액트5로 옮겨졌습니다. 예전 목록은 틀린 곳을 알려줍니다.", "nav.pages": "사이트 페이지", "nav.builds": "스타터 티어 16종", "nav.spirit": "정신력 100", "nav.act": "액트 막힘 해결", "nav.trials": "전직(어센던시) 시험", "nav.currency": "화폐 가이드", "nav.defense": "저항 계산기", "nav.pob": "빌드 비교", "nav.about": "사이트 소개", "foot.patch": "1.0 패치노트", "foot.db": "POE2GG (한국어 DB)", "foot.data": "데이터 기준: 패치 1.0.0c (Hotfix 5) · 2026-12-22. 수치는 GGG 1.0 패치노트와 공개 빌드 가이드(퍼브건 티어리스트, Mobalytics, poe2.mgn.gg, POE2GG, 인벤·디시 정리글)를 교차 확인해 정리했습니다. 출시 첫 주에는 핫픽스로 평가가 자주 바뀝니다.", "foot.sig": "엑자일의 정복자들 리그 · 첫 캐릭터를 위한 카드", "t.desc": "패스 오브 엑자일 2(1.0) 입문자용 직업·스타터 빌드 30초 추천, 10개 클래스 도감, 액트별 생존 체크리스트, 1.0 실제 패시브 트리 지도. 2026-12-22 기준 패치 1.0.0c (Hotfix 5)."};
-POE2_I18N.en = {"t.title": "POE2 Compass — class and starter build picker in 30 seconds", "mast.kicker": "PATH OF EXILE 2 · PATCH 1.0.0c (HOTFIX 3)", "mast.h1": "POE2 <em>Starter Compass</em>", "mast.lede": "30 seconds to settle your class, three minutes when you are stuck. Entry-level cards built on the 1.0 launch (2026-12-12 04:00 KST).", "mast.chip1": "Classes <b class=\"num\">10</b> · Ascendancies <b class=\"num\">26</b>", "mast.chip2": "Campaign <b class=\"num\">6</b> acts", "mast.chip3": "As of 2026-12-22", "nav.menu": "Menu", "tab.quiz": "Quick pick", "tab.cls": "Class codex", "tab.chk": "Survival check", "patch.note": "\n      <b style=\"color:var(--ink)\">Patch 1.0.0c (Hotfix 5, 2026-12-18) applied</b> — <b>Hotfix 4</b>: Cyclone no longer ignores chilled ground and no longer loses some visual elements, The Vermin Lord no longer gets stuck while emerging, the final Act 6 boss now grants flask charges between phases and no longer leaves lingering damage in phase 3, the unique flask <b>Cradle of Blood</b> is limited to once per second, and 3 client crashes and 1 instance crash were fixed. <b>Hotfix 5</b>: invading Citadel bosses from Civil Contentment are no longer respawned if you die in a map boss fight, and endgame enemy <b>Army Power</b> is fixed at a minimum of 1800. The 1.0.0c base changes (Conqueror troops, 10 new endgame maps, Pathfinder <b>Path Seeker</b> fix) still stand.\n      The effect on starters is summed up in <a href=\"./starter-builds.html#patch\" style=\"color:var(--gold)\">the patch table on the starter tier page</a>, and trials in <a href=\"./ascendancy-trials.html\" style=\"color:var(--gold)\">the ascendancy trials guide</a>.\n    ", "meta.note": "<b style=\"color:var(--ink)\">Latest meta (as of 2026-12-22)</b> — #1 on the ladder is <b>Master at Arms 23.5%</b> (Eviscerate + Engage take 1st and 2nd among main skills), #2 <b>Acolyte of Chayula 14.2%</b>, #3 <b>Infiltrator 8.9%</b>, #4 <b>Deadeye 5.8%</b>. The next patch preview (Shadow traps/poison, Cyclone) is not live yet — see the <a href=\"./starter-builds.html#meta\" style=\"color:var(--gold)\">latest meta breakdown</a>, and compare your own build with the <a href=\"./pob-compare.html\" style=\"color:var(--gold)\">PoB2 build comparator</a>.", "upd.note": "\n      <b style=\"color:var(--ink)\">2026-12-22 update</b> — Patch <b>1.0.0c (Hotfix 5)</b> confirmed current (no new patch or hotfix) · ladder shares refreshed for 12/22 (top 8) · quiz base date set to <b>2026-12-22</b> · sitemap (lastmod <b>2026-12-22</b>) and SEO consistency checked.\n    ", "cls.h2": "Class difficulty & starter codex", "cls.sub": "Tap a class to open its ascendancies, recommended starters and cautions. The dots are <b>how hard the class feels to a newcomer</b> (Korean community ranking); the tier badge is the <b>1.0 first-week starter grade</b> (Proven's tier list). The two can disagree.", "cls.leg1": "Three difficulty dots = hard", "cls.leg2": "Two or three dots: make it your second character", "chk.h2": "Stuck in the campaign — a 3-minute diagnosis", "chk.sub": "Almost every campaign wall is one of these four. Check them in order.", "tri1.t": "Is your weapon outdated?", "tri1.d": "If the weapon base trails <b>the area level by 10 or more</b>, your damage falls off a cliff. Swap every 6–10 levels. Town vendors restock <b>every time you level up</b>.", "tri2.t": "Are your resistances at 0%?", "tri2.d": "Every act boss you kill cuts elemental resistance by <b>-10%</b>. Match the boss element (Act 1 cold, Act 2 lightning) and <b>never sit in the negatives</b>. Aim for 75%.", "tri3.t": "Are your gems not levelling?", "tri3.d": "Gems do not level by use. You have to feed them <b>uncut gems of a higher level</b>. \"Act 2 with a level 5 gem\" is the classic mistake.", "tri4.t": "Did you miss a permanent reward?", "tri4.d": "A <b>+ icon</b> left on the map is a reward you have not taken. Spirit, resistance, life and passive points must be collected <b>again on every character</b>.", "chk.h2b": "Starter survival checklist", "chk.subb": "Tap to save. Your ticks stay the next time you open this.", "chk.reset": "Clear all checks", "chk.spiritNote": "<b style=\"color:var(--ink)\">Spirit, 100 in total</b> — Act 1 The King in the Mists <span class=\"num\">+30</span> · Act 3 Ignagduk <span class=\"num\">+30</span> · <b style=\"color:var(--ink)\">Act 5 Heart of the Blight <span class=\"num\">+40</span></b>. That last 40 moved from the Interlude (Sanz Kriar) to Act 5 in 1.0, so older lists point you to the wrong place.", "nav.pages": "Site pages", "nav.builds": "16 starter tiers", "nav.spirit": "Spirit 100", "nav.act": "Act blockers", "nav.trials": "Ascendancy trials", "nav.currency": "Currency guide", "nav.defense": "Resistance calculator", "nav.pob": "Build compare", "nav.about": "About this site", "foot.patch": "1.0 patch notes", "foot.db": "POE2GG (Korean DB)", "foot.data": "Data basis: patch 1.0.0c (Hotfix 5) · 2026-12-22. Figures cross-checked against the GGG 1.0 patch notes and public build guides (Proven's tier list, Mobalytics, poe2.mgn.gg, POE2GG, Inven and DCInside summaries). In the first week after launch, hotfixes keep moving the grades.", "foot.sig": "Conquerors of Wraeclast league · cards for your first character", "t.desc": "Path of Exile 2 (1.0) beginner class & starter build picker in 30 seconds, a codex of 10 classes, an act-by-act survival checklist and the real 1.0 passive tree map. Patch 1.0.0c (Hotfix 5) as of 2026-12-22."};
-POE2_I18N.ja = {"t.title": "POE2 入門コンパス — 職業とスタータービルドを30秒で", "mast.kicker": "PATH OF EXILE 2 · パッチ 1.0.0c (Hotfix 5)", "mast.h1": "POE2 <em>入門コンパス</em>", "mast.lede": "職業選びは30秒、詰まったときは3分。1.0正式リリース（韓国時間 2026-12-12 04:00）基準でまとめた入門者向けカードです。", "mast.chip1": "クラス <b class=\"num\">10</b> · 昇華 <b class=\"num\">26</b>", "mast.chip2": "キャンペーン <b class=\"num\">6</b>章", "mast.chip3": "2026-12-22 基準", "nav.menu": "メニュー", "tab.quiz": "30秒おすすめ", "tab.cls": "クラス図鑑", "tab.chk": "生存チェック", "patch.note": "\n      <b style=\"color:var(--ink)\">パッチ 1.0.0c（Hotfix 5, 2026-12-18）反映</b> — <b>Hotfix 4</b>: Cyclone が冷気の地面を無視する問題と一部の視覚要素が欠ける問題を修正、The Vermin Lord が出現中に引っかかる問題を修正、Act 6 最終ボスのフェーズ間のフラスコチャージと第3フェーズの残留ダメージを修正、ユニークフラスコ <b>Cradle of Blood</b> を1秒に1回までに制限、クライアントクラッシュ3件・インスタンスクラッシュ1件を修正。<b>Hotfix 5</b>: マップボス戦で死んだ際に侵攻したシタデルボス（Civil Contentment）が再召喚される問題を解消、エンドゲームの敵軍<b>戦力（Army Power）</b>を下限1800に固定。1.0.0c 本体の変更（コンカラー部隊・新エンドゲームマップ10種・パスファインダー <b>Path Seeker</b> 修正）はそのまま有効です。\n      スターターへの影響は<a href=\"./starter-builds.html#patch\" style=\"color:var(--gold)\">スターターティアページのパッチ表</a>に、試練は<a href=\"./ascendancy-trials.html\" style=\"color:var(--gold)\">昇華試練ガイド</a>にまとめました。\n    ", "meta.note": "<b style=\"color:var(--ink)\">最新メタ（2026-12-22 基準）</b> — ラダー1位は <b>マスター・アット・アームズ 23.5%</b>（内臓摘出+交戦が主スキル1・2位）、2位 <b>チャユラの信奉者 14.2%</b>、3位 <b>インフィルトレイター 8.9%</b>、4位 <b>デッドアイ 5.8%</b>。次回パッチ予告（シャドウの罠・毒、Cyclone）は未実装 — 詳細な表とビルドカードは<a href=\"./starter-builds.html#meta\" style=\"color:var(--gold)\">最新メタまとめ</a>、自分のビルドとの比較は<a href=\"./pob-compare.html\" style=\"color:var(--gold)\">PoB2 ビルド比較機</a>へ。", "upd.note": "\n      <b style=\"color:var(--ink)\">2026-12-22 更新</b> — パッチ <b>1.0.0c (Hotfix 5)</b> 継続を確認（新規パッチ・ホットフィックスなし）· ラダー占有率を 12/22 に更新（上位8位まで）· 30秒診断の基準日を <b>2026-12-22</b> に整備 · サイトマップ（lastmod <b>2026-12-22</b>）· SEO 整合性点検完了。\n    ", "cls.h2": "クラス別の入門難度 & スターター図鑑", "cls.sub": "クラスを押すと昇華・おすすめスターター・注意点が開きます。前の点は<b>入門者が感じるクラス難度</b>（韓国コミュニティ順位）、バッジは<b>1.0 初週のスターター評価</b>（Proven のティアリスト）です。この二つは一致しないことがあります。", "cls.leg1": "難度ドット3つ = 難しい", "cls.leg2": "ドット2〜3つは2人目のキャラクターに", "chk.h2": "キャンペーンで詰まったとき — 3分診断", "chk.sub": "キャンペーンで詰まる原因はほぼこの4つのどれかです。順番に確認してください。", "tri1.t": "武器が古くないか", "tri1.d": "武器ベースが<b>エリアレベルより10以上</b>遅れるとダメージが入りません。6〜10レベルごとに交換を。街の店は<b>レベルアップのたびに</b>品揃えが更新されます。", "tri2.t": "耐性が0%になっていないか", "tri2.d": "アクトボスを倒すたびに元素耐性が<b>-10%</b>ずつ下がります。ボスの属性（Act 1 は冷気、Act 2 は雷）に合わせて確保し、<b>マイナスは絶対に避ける</b>。目標は75%。", "tri3.t": "ジェムが育っていないのでは", "tri3.d": "ジェムは使っても育ちません。<b>より高レベルの未加工ジェム</b>を与える必要があります。「Act 2 なのにレベル5ジェム」が最もよくあるミスです。", "tri4.t": "永続報酬を取り逃していないか", "tri4.d": "マップに<b>＋アイコン</b>が残っていれば未取得の報酬です。スピリット・耐性・ライフ・パッシブポイントは<b>キャラクターごとに</b>取り直す必要があります。", "chk.h2b": "入門者の必須生存チェックリスト", "chk.subb": "押すと保存されます。次に開いてもチェックは残ります。", "chk.reset": "チェックを全て解除", "chk.spiritNote": "<b style=\"color:var(--ink)\">スピリット合計100</b> — Act 1 霧の王 <span class=\"num\">+30</span> · Act 3 イグナグドゥク <span class=\"num\">+30</span> · <b style=\"color:var(--ink)\">Act 5 ブライトの心臓 <span class=\"num\">+40</span></b>。最後の40は1.0でインタールード（サン・クリアール）からAct 5へ移りました。古いリストは間違った場所を指します。", "nav.pages": "サイトページ", "nav.builds": "スターターティア16種", "nav.spirit": "スピリット100", "nav.act": "アクトの詰まり", "nav.trials": "昇華試練", "nav.currency": "通貨ガイド", "nav.defense": "耐性計算機", "nav.pob": "ビルド比較", "nav.about": "サイトについて", "foot.patch": "1.0 パッチノート", "foot.db": "POE2GG（韓国語DB）", "foot.data": "データ基準: パッチ 1.0.0c (Hotfix 5) · 2026-12-22。数値は GGG 1.0 パッチノートと公開ビルドガイド（Proven のティアリスト、Mobalytics、poe2.mgn.gg、POE2GG、Inven・DCInside のまとめ）を突き合わせて整理しました。ローンチ初週は Hotfix で評価がよく変わります。", "foot.sig": "レイクラストの征服者リーグ · 最初のキャラクターのためのカード", "t.desc": "Path of Exile 2（1.0）初心者向けの職業・スタータービルド30秒診断、10クラス図鑑、アクト別サバイバルチェックリスト、1.0 実際のパッシブツリーマップ。2026-12-22 基準パッチ 1.0.0c (Hotfix 5)。"};
-POE2_I18N.zh = {"t.title": "POE2 新手罗盘 — 30秒选职业与开荒流派", "mast.kicker": "PATH OF EXILE 2 · 补丁 1.0.0c（Hotfix 5）", "mast.h1": "POE2 <em>新手罗盘</em>", "mast.lede": "选职业30秒，卡关时3分钟。以1.0正式上线（韩国时间 2026-12-12 04:00）为基准整理的新手卡片。", "mast.chip1": "职业 <b class=\"num\">10</b> · 升华 <b class=\"num\">26</b>", "mast.chip2": "战役 <b class=\"num\">6</b>章", "mast.chip3": "2026-12-22 基准", "nav.menu": "菜单", "tab.quiz": "30秒推荐", "tab.cls": "职业图鉴", "tab.chk": "生存检查", "patch.note": "\n      <b style=\"color:var(--ink)\">已反映补丁 1.0.0c（Hotfix 5，2026-12-18）</b> — <b>Hotfix 4</b>：修正 Cyclone 无视冰冷地面与部分视觉元素缺失的问题，修正 The Vermin Lord 出现时卡住的问题，修正第六章最终Boss阶段之间药剂充能与第3阶段残留伤害的问题，独特药剂 <b>Cradle of Blood</b> 限制为每秒1次，修正3个客户端崩溃与1个实例崩溃。<b>Hotfix 5</b>：修正地图Boss战中死亡时入侵的城堡Boss（Civil Contentment）再次召唤的问题，终局敌方军队<b>战力（Army Power）</b>固定为最低1800。1.0.0c 本体改动（征服者部队、10张新终局地图、游侠 <b>Path Seeker</b> 修正）依然有效。\n      对开荒的影响见<a href=\"./starter-builds.html#patch\" style=\"color:var(--gold)\">开荒梯度页的补丁表</a>，试炼内容见<a href=\"./ascendancy-trials.html\" style=\"color:var(--gold)\">升华试炼指南</a>。\n    ", "meta.note": "<b style=\"color:var(--ink)\">最新环境（2026-12-22 基准）</b> — 天梯第一是 <b>武器大师 23.5%</b>（内臟摘除+交战占据主技能前二），第二 <b>查尤拉侍僧 14.2%</b>，第三 <b>渗透者 8.9%</b>，第四 <b>神射手 5.8%</b>。下次补丁预告（暗影陷阱与毒、Cyclone）尚未实装 — 详细表格与流派卡片见<a href=\"./starter-builds.html#meta\" style=\"color:var(--gold)\">最新环境整理</a>，想对比自己的流派请用<a href=\"./pob-compare.html\" style=\"color:var(--gold)\">PoB2 流派对比器</a>。", "upd.note": "\n      <b style=\"color:var(--ink)\">2026-12-22 更新</b> — 确认补丁 <b>1.0.0c (Hotfix 5)</b> 保持最新（无新补丁或热修）· 天梯占比更新至 12/22（前八名）· 30 秒诊断基准日调整为 <b>2026-12-22</b> · 站点地图（lastmod <b>2026-12-22</b>）与 SEO 一致性检查完成。\n    ", "cls.h2": "各职业上手难度 & 开荒图鉴", "cls.sub": "点击职业可展开升华、推荐开荒与注意点。前面的圆点是<b>新手体感的职业难度</b>（韩国社区排名），徽章是<b>1.0 首周开荒评级</b>（Proven 梯度表）。两者可能不一致。", "cls.leg1": "难度三点 = 困难", "cls.leg2": "两三点建议留作第二个角色", "chk.h2": "战役卡关时 — 3分钟诊断", "chk.sub": "战役卡关的原因几乎都是这四种之一。按顺序排查。", "tri1.t": "武器是否过时", "tri1.d": "武器基底若<b>落后区域等级10级以上</b>，伤害就上不去。每6~10级换一把。城镇商店会<b>在你每次升级时</b>刷新货品。", "tri2.t": "抗性是否为0%", "tri2.d": "每击败一个章节Boss，元素抗性就<b>-10%</b>。按Boss属性（一章冰、二章雷）补齐，<b>绝不能是负数</b>。目标75%。", "tri3.t": "宝石是否没升级", "tri3.d": "宝石不会因为使用而升级，必须喂给它<b>更高等级的未切割宝石</b>。“打到第二章还用5级宝石”是最常见的错误。", "tri4.t": "是否漏掉了永久奖励", "tri4.d": "地图上还留着<b>＋图标</b>说明奖励未领取。精魂、抗性、生命和天赋点<b>每个角色都要重新拿</b>。", "chk.h2b": "新手必备生存清单", "chk.subb": "点击即保存，下次打开勾选仍在。", "chk.reset": "清空全部勾选", "chk.spiritNote": "<b style=\"color:var(--ink)\">精魂合计100</b> — 一章迷雾之王 <span class=\"num\">+30</span> · 三章伊格纳格杜克 <span class=\"num\">+30</span> · <b style=\"color:var(--ink)\">五章枯萎之心 <span class=\"num\">+40</span></b>。最后40点在1.0从幕间（圣克里亚尔）移到了五章，旧清单会指错地方。", "nav.pages": "站点页面", "nav.builds": "开荒梯度16种", "nav.spirit": "精魂100", "nav.act": "战役卡关", "nav.trials": "升华试炼", "nav.currency": "通货指南", "nav.defense": "抗性计算器", "nav.pob": "流派对比", "nav.about": "关于本站", "foot.patch": "1.0 补丁说明", "foot.db": "POE2GG（韩文数据库）", "foot.data": "数据基准：补丁 1.0.0c（Hotfix 5）· 2026-12-22。数值对照 GGG 1.0 补丁说明与公开流派指南（Proven 梯度表、Mobalytics、poe2.mgn.gg、POE2GG、Inven·DC 整理帖）交叉核对。上线首周常因热修补丁而变动。", "foot.sig": "雷克拉斯特征服者赛季 · 为第一个角色准备的卡片", "t.desc": "Path of Exile 2（1.0）新手职业与开荒流派 30 秒推荐、10 个职业图鉴、分章节生存检查清单、1.0 真实天赋树地图。2026-12-22 基准补丁 1.0.0c（Hotfix 5）。"};
+POE2_I18N.ko = {"t.title": "POE2 입문 나침반 — 1.0 래더 메타·스타터 빌드·캠페인 공략 허브", "mast.kicker": "PATH OF EXILE 2 · 패치 1.0.0c (Hotfix 5)", "mast.h1": "POE2 <em>입문 나침반</em>", "mast.lede": "직업 고민은 30초, 막혔을 때는 3분. 1.0 정식 출시(한국 시간 2026-12-12 04:00) 기준으로 정리한 입문자용 카드.", "mast.chip1": "클래스 <b class=\"num\">10</b> · 전직 <b class=\"num\">26</b>", "mast.chip2": "캠페인 <b class=\"num\">6</b>막", "mast.chip3": "2026-12-22 기준", "nav.menu": "메뉴", "tab.quiz": "30초 추천", "tab.cls": "직업 도감", "tab.chk": "생존 체크", "hub.k1l": "SC 래더 캐릭터", "hub.k2l": "1위 전직 점유율", "hub.k2s": " (7일)", "hub.k3l": "최신 패치", "hub.k4l": "비치명타 빌드 비중", "hub.metaH": "1.0 래더 메타 — 전직 점유율", "hub.metaSub": "poe.ninja 공개 래더 <b>124,077명</b>(2026-12-22) 상위 10개 전직과 MetaBot(12-21) 기준 7일 추이.", "hub.donutC": "상위 10 합산", "hub.metaNote": "전직 27종 전체 점유율, HC·SSF 비교, 검색·직업 필터는 메타 탐색기에 있습니다.", "hub.metaCta": "전직 27종 메타 탐색기 열기 →", "hub.toolsH": "빠른 도구 — 지금 필요한 것만", "hub.t1n": "30초 직업 진단", "hub.t1d": "질문 4개로 클래스·전직·스타터 카드를 고릅니다.", "nav.builds": "스타터 티어 16종", "hub.t2d": "1.0 첫 주 평가와 전직 26종을 한눈에.", "hub.t3n": "래더 메타 탐색기", "hub.t3d": "전직 27종 점유율, SC·HC·SSF 비교, 검색과 직업 필터.", "hub.t4n": "유니크 DB", "hub.t4d": "1.0 신규·개편 유니크 18종의 효과와 패치 변경 이력.", "hub.t5n": "캠페인 공략 1~6막", "hub.t5d": "액트별 영구 보상 체크리스트, 진행률 저장, 보스 팁.", "nav.trials": "전직(어센던시) 시험", "hub.t6d": "세케마 명예·유물과 혼돈 시련 페널티 8점 로드맵.", "nav.spirit": "정신력 100", "hub.t7d": "액트1 +30 · 액트3 +30 · 액트5 +40 획득 순서.", "nav.defense": "저항 계산기", "hub.t8d": "액트 페널티를 반영한 유효 저항과 75%까지 부족분.", "nav.pob": "빌드 비교", "hub.t9d": "PoB2 공유 코드 두 개의 패시브 트리·스킬·장비 차이.", "nav.currency": "화폐 가이드", "hub.t10d": "1.0 오브 14종 사용 순서와 캠페인에서 아낄 것.", "nav.act": "액트 막힘 해결", "hub.t11d": "무기·저항·젬·영구 보상을 3분 만에 진단.", "nav.about": "사이트 소개", "hub.t12d": "데이터 기준과 업데이트 정책, 오류 제보 방법.", "hub.sH": "지금 세는 빌드 — S·메타 상위", "hub.sSub": "래더 점유율과 커뮤니티 티어리스트를 함께 본 상위 빌드입니다. 카드를 누르면 상세 카드로 이동합니다.", "hub.b1t": "마스터 앳 암즈 → 내장 적출 (Eviscerate)", "hub.b1d": "Greentusk 쌍수로 교전 → 격분 충전 → 내장 적출. 래더 1위 전직.", "hub.b2t": "애컬라이트 오브 차율라 → Poisonburst Arrow", "hub.b2d": "활·독 카오스. 비치명타 메타와 맞아 고유 아이템 없이도 굴러갑니다.", "hub.b3t": "인필트레이터 → Dart Trap", "hub.b3d": "화살침·파편 덫. 보스 단일 딜 최상위권이지만 맵핑에서 갈아타는 흐름.", "hub.b4t": "데드아이 → Ice Shot · Snipe", "hub.b4d": "얼려서 정리하고 저격으로 보스를 마무리. 장비 요구가 낮습니다.", "hub.b5t": "마스터 앳 암즈 → Cyclone", "hub.b5d": "회오리와 Worldcutter. 예고된 Cyclone 상향은 아직 미적용입니다.", "hub.logH": "오늘의 업데이트", "hub.l1t": "전면 대개편", "hub.l1d": "옵시디언·골드 대시보드 허브, 래더 메타 탐색기(전직 27종·4리그), 유니크 DB, 캠페인 공략 페이지를 추가하고 전 페이지를 다크 판타지 톤으로 다시 디자인했습니다.", "hub.l2t": "래더 점유율 갱신", "hub.l2d": "poe.ninja 12-22 스냅샷(124,077명). 상위 10개 전직과 7일 추이를 반영했습니다.", "hub.l3t": "PoB2 빌드 비교기", "hub.l3d": "Path of Building 2 공유 코드 두 개를 브라우저에서 바로 비교합니다.", "hub.l4t": "화폐 가이드 · 저항 계산기", "hub.l4d": "1.0 오브 사용 순서와 액트별 저항 페널티 계산기를 추가했습니다.", "hub.l5t": "패치 1.0.0c Hotfix 4·5", "hub.l5d": "Cyclone 수정, Cradle of Blood 초당 1회 제한, Army Power 하한 1800을 반영했습니다.", "patch.note": "\n      <b style=\"color:var(--ink)\">패치 1.0.0c (Hotfix 5, 2026-12-18) 반영</b> — <b>Hotfix 4</b>: Cyclone 빙결 지면 무시·시각 요소 누락 수정, The Vermin Lord 출현 끼임 수정, 액트6 최종 보스 페이즈 간 플라스크 충전·3페이즈 잔류 피해 수정, 고유 플라스크 <b>Cradle of Blood</b> 초당 1회 제한, 클라이언트 크래시 3건·인스턴스 크래시 1건 수정. <b>Hotfix 5</b>: 지도 보스전 사망 시 침공 성채 보스(Civil Contentment) 재소환 제거, 엔드게임 적 군대 전투력(<b>Army Power</b>) 하한 1800 고정. 1.0.0c 본패치 변경(정복자 부대·새 엔드게임 맵 10종·패스파인더 <b>Path Seeker</b> 수정)은 그대로 유효합니다.\n      스타터에 미치는 영향은 <a href=\"./starter-builds.html#patch\" style=\"color:var(--gold)\">스타터 티어 페이지의 패치 요약</a>에, 전직 시험은 <a href=\"./ascendancy-trials.html\" style=\"color:var(--gold)\">전직 시험 가이드</a>에 정리했습니다.\n    ", "meta.note": "\n      <b style=\"color:var(--ink)\">최신 메타 (2026-12-22 기준)</b> — 래더 1위는 <b>마스터 앳 암즈 23.5%</b>(내장 적출+교전이 주력 스킬 1·2위), 2위 <b>애컬라이트 오브 차율라 14.2%</b>, 3위 <b>인필트레이터 8.9%</b>, 4위 <b>데드아이 5.8%</b>입니다. 다음 패치 예고(그림자 덫·독, Cyclone)는 아직 미적용 — 자세한 표와 빌드 카드는 <a href=\"./starter-builds.html#meta\" style=\"color:var(--gold)\">최신 메타 정리</a>, 내 빌드와 비교할 때는 <a href=\"./pob-compare.html\" style=\"color:var(--gold)\">PoB2 빌드 비교기</a>를 보세요.\n    ", "upd.note": "<b style=\"color:var(--ink)\">2026-12-22 업데이트</b> — 전 페이지 <b>옵시디언·골드</b> 대개편 · 래더 메타 탐색기(전직 27종·SC/HC/SSF/HCSSF) · <b>유니크 DB</b> · <b>캠페인 공략</b> 신규 · 패치 <b>1.0.0c (Hotfix 5)</b> 유지 확인 · 래더 12-22 스냅샷(124,077명) 반영.", "cls.h2": "직업별 입문 난이도 &amp; 스타터 도감", "cls.sub": "클래스를 누르면 전직·추천 스타터·주의점이 열립니다. 앞의 점은 <b>입문자가 체감하는 클래스 난이도</b>(한국 커뮤니티 순위), 배지는 <b>1.0 첫 주 스타터 평가</b>(퍼브건 티어리스트 기준)입니다. 이 둘은 다를 수 있습니다.", "cls.leg1": "난이도 점 3개 = 어려움", "cls.leg2": "점 2~3개는 두 번째 캐릭터 권장", "chk.h2": "액트에서 막혔을 때 — 3분 진단", "chk.sub": "액트에서 막히는 원인은 거의 이 넷 중 하나입니다. 순서대로 확인하세요.", "tri1.t": "무기가 낡았나", "tri1.d": "무기 베이스가 <b>지역 레벨보다 10레벨 이상</b> 뒤처지면 딜이 안 박힙니다. 레벨 6~10마다 교체. 마을 상점은 <b>레벨업할 때마다</b> 품목이 새로고침됩니다.", "tri2.t": "저항이 0%인가", "tri2.d": "액트 보스를 잡을 때마다 원소 저항이 <b>-10%</b>씩 깎입니다. 보스 속성(1막 냉기·2막 번개)에 맞춰 챙기고, <b>음수는 절대 금지</b>. 목표 75%.", "tri3.t": "젬이 안 컸나", "tri3.d": "젬은 쓰면 크지 않습니다. <b>더 높은 레벨 미가공 젬</b>을 먹여야 큽니다. \"액트 2인데 5레벨 젬\"이 가장 흔한 실수.", "tri4.t": "영구 보상 놓쳤나", "tri4.d": "지도에 <b>+ 아이콘</b>이 남아 있으면 아직 안 받은 보상입니다. 정신력·저항·생명력·패시브 포인트는 <b>캐릭터마다 다시</b> 챙겨야 합니다.", "chk.h2b": "입문자 필수 생존 체크리스트", "chk.subb": "누르면 저장됩니다. 다음에 열어도 체크 상태가 남아 있어요.", "chk.reset": "체크 전체 초기화", "chk.spiritNote": "<b style=\"color:var(--ink)\">정신력 총 100</b> — 액트1 연무 속의 왕 <span class=\"num\">+30</span> · 액트3 이그나그두크 <span class=\"num\">+30</span> · <b style=\"color:var(--ink)\">액트5 블라이트의 심장 <span class=\"num\">+40</span></b>. 마지막 40은 1.0에서 인터루드(산 크리아르)에서 액트5로 옮겨졌습니다. 예전 목록은 틀린 곳을 알려줍니다.", "nav.pages": "사이트 페이지", "nav.uniques": "유니크 DB", "nav.campaign": "캠페인 공략", "foot.patch": "1.0 패치노트", "foot.db": "POE2GG (한국어 DB)", "foot.data": "데이터 기준: 패치 1.0.0c (Hotfix 5) · 2026-12-22. 수치는 GGG 1.0 패치노트와 공개 빌드 가이드(퍼브건 티어리스트, Mobalytics, poe2.mgn.gg, POE2GG, 인벤·디시 정리글)를 교차 확인해 정리했습니다. 출시 첫 주에는 핫픽스로 평가가 자주 바뀝니다.", "foot.sig": "엑자일의 정복자들 리그 · 첫 캐릭터를 위한 카드", "t.desc": "패스 오브 엑자일 2 1.0(패치 1.0.0c Hotfix 5) 허브. 2026-12-22 래더 124,077명 전직 점유율, 스타터 빌드 16종·메타 탐색기, 1.0 유니크 DB, 액트 1~6 캠페인 보상 체크리스트, 30초 직업 진단, 1.0 실제 패시브 트리 지도."};
+POE2_I18N.en = {"t.title": "POE2 Compass — 1.0 ladder meta, starter builds and campaign hub", "mast.kicker": "PATH OF EXILE 2 · PATCH 1.0.0c (HOTFIX 3)", "mast.h1": "POE2 <em>Starter Compass</em>", "mast.lede": "30 seconds to settle your class, three minutes when you are stuck. Entry-level cards built on the 1.0 launch (2026-12-12 04:00 KST).", "mast.chip1": "Classes <b class=\"num\">10</b> · Ascendancies <b class=\"num\">26</b>", "mast.chip2": "Campaign <b class=\"num\">6</b> acts", "mast.chip3": "As of 2026-12-22", "nav.menu": "Menu", "tab.quiz": "Quick pick", "tab.cls": "Class codex", "tab.chk": "Survival check", "hub.k1l": "SC ladder characters", "hub.k2l": "#1 ascendancy share", "hub.k2s": " (7d)", "hub.k3l": "Latest patch", "hub.k4l": "Non-crit build share", "hub.metaH": "1.0 ladder meta — ascendancy share", "hub.metaSub": "Top 10 ascendancies on the public poe.ninja ladder (<b>124,077 characters</b>, 2026-12-22) with 7-day trends from MetaBot (12-21).", "hub.donutC": "Top 10 total", "hub.metaNote": "All 27 ascendancies, HC and SSF comparison, search and class filters are in the meta explorer.", "hub.metaCta": "Open the 27-ascendancy meta explorer →", "hub.toolsH": "Quick tools — only what you need now", "hub.t1n": "30-second class check", "hub.t1d": "Four questions pick your class, ascendancy and starter card.", "nav.builds": "16 starter tiers", "hub.t2d": "Week-one 1.0 ratings and all 26 ascendancies at a glance.", "hub.t3n": "Ladder meta explorer", "hub.t3d": "27 ascendancy shares, SC/HC/SSF comparison, search and class filters.", "hub.t4n": "Unique DB", "hub.t4d": "Effects and patch history for 18 new and reworked 1.0 uniques.", "hub.t5n": "Campaign guide, Acts 1–6", "hub.t5d": "Per-act permanent reward checklist with saved progress and boss tips.", "nav.trials": "Ascendancy trials", "hub.t6d": "Sekhemas honour and relics, Trial of Chaos penalties, 8-point roadmap.", "nav.spirit": "Spirit 100", "hub.t7d": "Where to get +30 in Act 1, +30 in Act 3 and +40 in Act 5.", "nav.defense": "Resistance calculator", "hub.t8d": "Effective resistances with act penalties, and how far you are from 75%.", "nav.pob": "Build compare", "hub.t9d": "Passive tree, skill and gear differences between two PoB2 share codes.", "nav.currency": "Currency guide", "hub.t10d": "When to use the 14 currency orbs in 1.0 and what to save in the campaign.", "nav.act": "Act blockers", "hub.t11d": "Diagnose weapon, resistance, gems and permanent rewards in three minutes.", "nav.about": "About this site", "hub.t12d": "Data basis, update policy and how to report errors.", "hub.sH": "Builds winning right now — S tier and top of the meta", "hub.sSub": "Top builds judged by ladder share and community tier lists together. Tap a card to jump to its detail card.", "hub.b1t": "Master at Arms → Eviscerate", "hub.b1d": "Dual Greentusk: Engage → Rage charges → Eviscerate. The #1 ladder ascendancy.", "hub.b2t": "Acolyte of Chayula → Poisonburst Arrow", "hub.b2d": "Bow poison chaos. Fits the non-crit meta and runs with no uniques.", "hub.b3t": "Infiltrator → Dart Trap", "hub.b3d": "Dart and shrapnel traps. Top-tier single-target boss damage, though players switch for mapping.", "hub.b4t": "Deadeye → Ice Shot · Snipe", "hub.b4d": "Freeze to clear and Snipe to finish bosses. Low gear requirements.", "hub.b5t": "Master at Arms → Cyclone", "hub.b5d": "Whirlwind and Worldcutter. The previewed Cyclone buff is not live yet.", "hub.logH": "Today's updates", "hub.l1t": "Full overhaul", "hub.l1d": "Added an obsidian-and-gold dashboard hub, the ladder meta explorer (27 ascendancies, 4 leagues), the unique DB and the campaign guide, and redesigned every page in a dark fantasy tone.", "hub.l2t": "Ladder shares refreshed", "hub.l2d": "poe.ninja 12-22 snapshot (124,077 characters). Top 10 ascendancies and 7-day trends applied.", "hub.l3t": "PoB2 build comparator", "hub.l3d": "Compare two Path of Building 2 share codes straight in the browser.", "hub.l4t": "Currency guide · resistance calculator", "hub.l4d": "Added the 1.0 orb usage order and an act-by-act resistance penalty calculator.", "hub.l5t": "Patch 1.0.0c Hotfix 4·5", "hub.l5d": "Applied the Cyclone fixes, the once-per-second limit on Cradle of Blood and the 1,800 Army Power floor.", "patch.note": "\n      <b style=\"color:var(--ink)\">Patch 1.0.0c (Hotfix 5, 2026-12-18) applied</b> — <b>Hotfix 4</b>: Cyclone no longer ignores chilled ground and no longer loses some visual elements, The Vermin Lord no longer gets stuck while emerging, the final Act 6 boss now grants flask charges between phases and no longer leaves lingering damage in phase 3, the unique flask <b>Cradle of Blood</b> is limited to once per second, and 3 client crashes and 1 instance crash were fixed. <b>Hotfix 5</b>: invading Citadel bosses from Civil Contentment are no longer respawned if you die in a map boss fight, and endgame enemy <b>Army Power</b> is fixed at a minimum of 1800. The 1.0.0c base changes (Conqueror troops, 10 new endgame maps, Pathfinder <b>Path Seeker</b> fix) still stand.\n      The effect on starters is summed up in <a href=\"./starter-builds.html#patch\" style=\"color:var(--gold)\">the patch table on the starter tier page</a>, and trials in <a href=\"./ascendancy-trials.html\" style=\"color:var(--gold)\">the ascendancy trials guide</a>.\n    ", "meta.note": "<b style=\"color:var(--ink)\">Latest meta (as of 2026-12-22)</b> — #1 on the ladder is <b>Master at Arms 23.5%</b> (Eviscerate + Engage take 1st and 2nd among main skills), #2 <b>Acolyte of Chayula 14.2%</b>, #3 <b>Infiltrator 8.9%</b>, #4 <b>Deadeye 5.8%</b>. The next patch preview (Shadow traps/poison, Cyclone) is not live yet — see the <a href=\"./starter-builds.html#meta\" style=\"color:var(--gold)\">latest meta breakdown</a>, and compare your own build with the <a href=\"./pob-compare.html\" style=\"color:var(--gold)\">PoB2 build comparator</a>.", "upd.note": "<b style=\"color:var(--ink)\">2026-12-22 update</b> — obsidian-and-gold overhaul across all pages · ladder meta explorer (27 ascendancies, SC/HC/SSF/HCSSF) · new <b>Unique DB</b> and <b>Campaign guide</b> · patch <b>1.0.0c (Hotfix 5)</b> confirmed current · 12-22 ladder snapshot (124,077 characters) applied.", "cls.h2": "Class difficulty & starter codex", "cls.sub": "Tap a class to open its ascendancies, recommended starters and cautions. The dots are <b>how hard the class feels to a newcomer</b> (Korean community ranking); the tier badge is the <b>1.0 first-week starter grade</b> (Proven's tier list). The two can disagree.", "cls.leg1": "Three difficulty dots = hard", "cls.leg2": "Two or three dots: make it your second character", "chk.h2": "Stuck in the campaign — a 3-minute diagnosis", "chk.sub": "Almost every campaign wall is one of these four. Check them in order.", "tri1.t": "Is your weapon outdated?", "tri1.d": "If the weapon base trails <b>the area level by 10 or more</b>, your damage falls off a cliff. Swap every 6–10 levels. Town vendors restock <b>every time you level up</b>.", "tri2.t": "Are your resistances at 0%?", "tri2.d": "Every act boss you kill cuts elemental resistance by <b>-10%</b>. Match the boss element (Act 1 cold, Act 2 lightning) and <b>never sit in the negatives</b>. Aim for 75%.", "tri3.t": "Are your gems not levelling?", "tri3.d": "Gems do not level by use. You have to feed them <b>uncut gems of a higher level</b>. \"Act 2 with a level 5 gem\" is the classic mistake.", "tri4.t": "Did you miss a permanent reward?", "tri4.d": "A <b>+ icon</b> left on the map is a reward you have not taken. Spirit, resistance, life and passive points must be collected <b>again on every character</b>.", "chk.h2b": "Starter survival checklist", "chk.subb": "Tap to save. Your ticks stay the next time you open this.", "chk.reset": "Clear all checks", "chk.spiritNote": "<b style=\"color:var(--ink)\">Spirit, 100 in total</b> — Act 1 The King in the Mists <span class=\"num\">+30</span> · Act 3 Ignagduk <span class=\"num\">+30</span> · <b style=\"color:var(--ink)\">Act 5 Heart of the Blight <span class=\"num\">+40</span></b>. That last 40 moved from the Interlude (Sanz Kriar) to Act 5 in 1.0, so older lists point you to the wrong place.", "nav.pages": "Site pages", "nav.uniques": "Unique DB", "nav.campaign": "Campaign guide", "foot.patch": "1.0 patch notes", "foot.db": "POE2GG (Korean DB)", "foot.data": "Data basis: patch 1.0.0c (Hotfix 5) · 2026-12-22. Figures cross-checked against the GGG 1.0 patch notes and public build guides (Proven's tier list, Mobalytics, poe2.mgn.gg, POE2GG, Inven and DCInside summaries). In the first week after launch, hotfixes keep moving the grades.", "foot.sig": "Conquerors of Wraeclast league · cards for your first character", "t.desc": "Path of Exile 2 1.0 hub (patch 1.0.0c Hotfix 5): 2026-12-22 ladder ascendancy shares from 124,077 characters, 16 starter builds and the meta explorer, the 1.0 unique DB, an Acts 1–6 campaign reward checklist, the 30-second class check and the real 1.0 passive tree map."};
+POE2_I18N.ja = {"t.title": "POE2 入門コンパス — 1.0 ラダーメタ・スタータービルド・キャンペーン攻略ハブ", "mast.kicker": "PATH OF EXILE 2 · パッチ 1.0.0c (Hotfix 5)", "mast.h1": "POE2 <em>入門コンパス</em>", "mast.lede": "職業選びは30秒、詰まったときは3分。1.0正式リリース（韓国時間 2026-12-12 04:00）基準でまとめた入門者向けカードです。", "mast.chip1": "クラス <b class=\"num\">10</b> · 昇華 <b class=\"num\">26</b>", "mast.chip2": "キャンペーン <b class=\"num\">6</b>章", "mast.chip3": "2026-12-22 基準", "nav.menu": "メニュー", "tab.quiz": "30秒おすすめ", "tab.cls": "クラス図鑑", "tab.chk": "生存チェック", "hub.k1l": "SC ラダーキャラクター", "hub.k2l": "1位昇華の占有率", "hub.k2s": "（7日）", "hub.k3l": "最新パッチ", "hub.k4l": "非クリティカルビルドの割合", "hub.metaH": "1.0 ラダーメタ — 昇華占有率", "hub.metaSub": "poe.ninja 公開ラダー<b>124,077人</b>（2026-12-22）の上位10昇華と、MetaBot（12-21）基準の7日間の推移。", "hub.donutC": "上位10合計", "hub.metaNote": "昇華27種の全体占有率、HC・SSFとの比較、検索・クラスフィルターはメタ探索機にあります。", "hub.metaCta": "昇華27種のメタ探索機を開く →", "hub.toolsH": "クイックツール — 今必要なものだけ", "hub.t1n": "30秒クラス診断", "hub.t1d": "質問4つでクラス・昇華・スターターカードを選びます。", "nav.builds": "スターターティア16種", "hub.t2d": "1.0 初週の評価と昇華26種を一覧で。", "hub.t3n": "ラダーメタ探索機", "hub.t3d": "昇華27種の占有率、SC・HC・SSF比較、検索とクラスフィルター。", "hub.t4n": "ユニークDB", "hub.t4d": "1.0 新規・改編ユニーク18種の効果とパッチ変更履歴。", "hub.t5n": "キャンペーン攻略 1〜6幕", "hub.t5d": "アクト別の永久報酬チェックリスト、進行度保存、ボスのコツ。", "nav.trials": "昇華試練", "hub.t6d": "セケマスのオナー・レリックと混沌の試練ペナルティ、8ポイントのロードマップ。", "nav.spirit": "スピリット100", "hub.t7d": "Act 1 +30・Act 3 +30・Act 5 +40 の入手順。", "nav.defense": "耐性計算機", "hub.t8d": "アクトペナルティを反映した実効耐性と75%までの不足分。", "nav.pob": "ビルド比較", "hub.t9d": "PoB2共有コード2つのパッシブツリー・スキル・装備の違い。", "nav.currency": "通貨ガイド", "hub.t10d": "1.0 オーブ14種の使用順とキャンペーンで取っておくもの。", "nav.act": "アクトの詰まり", "hub.t11d": "武器・耐性・ジェム・永久報酬を3分で診断。", "nav.about": "サイトについて", "hub.t12d": "データ基準と更新方針、誤りの報告方法。", "hub.sH": "今強いビルド — S・メタ上位", "hub.sSub": "ラダー占有率とコミュニティのティアリストを併せて見た上位ビルドです。カードを押すと詳細カードへ移動します。", "hub.b1t": "マスター・アット・アームズ → 内臓摘出（Eviscerate）", "hub.b1d": "Greentusk 二刀で交戦 → 激怒チャージ → 内臓摘出。ラダー1位の昇華。", "hub.b2t": "チャユラの信奉者 → Poisonburst Arrow", "hub.b2d": "弓・毒カオス。非クリティカルメタに合い、ユニークなしでも回ります。", "hub.b3t": "インフィルトレイター → Dart Trap", "hub.b3d": "ダーツ・破片罠。ボス単体火力は最上位だが、マップでは乗り換える流れ。", "hub.b4t": "デッドアイ → Ice Shot · Snipe", "hub.b4d": "凍らせて処理し、スナイプでボスを仕留める。装備要求が低い。", "hub.b5t": "マスター・アット・アームズ → Cyclone", "hub.b5d": "旋風と Worldcutter。予告された Cyclone 強化はまだ未実装。", "hub.logH": "今日のアップデート", "hub.l1t": "全面リニューアル", "hub.l1d": "オブシディアン・ゴールドのダッシュボードハブ、ラダーメタ探索機（昇華27種・4リーグ）、ユニークDB、キャンペーン攻略ページを追加し、全ページをダークファンタジー調に再デザインしました。", "hub.l2t": "ラダー占有率を更新", "hub.l2d": "poe.ninja 12-22 スナップショット（124,077人）。上位10昇華と7日間の推移を反映。", "hub.l3t": "PoB2 ビルド比較機", "hub.l3d": "Path of Building 2 の共有コード2つをブラウザでそのまま比較します。", "hub.l4t": "通貨ガイド・耐性計算機", "hub.l4d": "1.0 オーブの使用順とアクト別耐性ペナルティ計算機を追加しました。", "hub.l5t": "パッチ 1.0.0c Hotfix 4・5", "hub.l5d": "Cyclone 修正、Cradle of Blood の1秒1回制限、Army Power 下限1800を反映しました。", "patch.note": "\n      <b style=\"color:var(--ink)\">パッチ 1.0.0c（Hotfix 5, 2026-12-18）反映</b> — <b>Hotfix 4</b>: Cyclone が冷気の地面を無視する問題と一部の視覚要素が欠ける問題を修正、The Vermin Lord が出現中に引っかかる問題を修正、Act 6 最終ボスのフェーズ間のフラスコチャージと第3フェーズの残留ダメージを修正、ユニークフラスコ <b>Cradle of Blood</b> を1秒に1回までに制限、クライアントクラッシュ3件・インスタンスクラッシュ1件を修正。<b>Hotfix 5</b>: マップボス戦で死んだ際に侵攻したシタデルボス（Civil Contentment）が再召喚される問題を解消、エンドゲームの敵軍<b>戦力（Army Power）</b>を下限1800に固定。1.0.0c 本体の変更（コンカラー部隊・新エンドゲームマップ10種・パスファインダー <b>Path Seeker</b> 修正）はそのまま有効です。\n      スターターへの影響は<a href=\"./starter-builds.html#patch\" style=\"color:var(--gold)\">スターターティアページのパッチ表</a>に、試練は<a href=\"./ascendancy-trials.html\" style=\"color:var(--gold)\">昇華試練ガイド</a>にまとめました。\n    ", "meta.note": "<b style=\"color:var(--ink)\">最新メタ（2026-12-22 基準）</b> — ラダー1位は <b>マスター・アット・アームズ 23.5%</b>（内臓摘出+交戦が主スキル1・2位）、2位 <b>チャユラの信奉者 14.2%</b>、3位 <b>インフィルトレイター 8.9%</b>、4位 <b>デッドアイ 5.8%</b>。次回パッチ予告（シャドウの罠・毒、Cyclone）は未実装 — 詳細な表とビルドカードは<a href=\"./starter-builds.html#meta\" style=\"color:var(--gold)\">最新メタまとめ</a>、自分のビルドとの比較は<a href=\"./pob-compare.html\" style=\"color:var(--gold)\">PoB2 ビルド比較機</a>へ。", "upd.note": "<b style=\"color:var(--ink)\">2026-12-22 アップデート</b> — 全ページを<b>オブシディアン・ゴールド</b>に全面リニューアル · ラダーメタ探索機（昇華27種・SC/HC/SSF/HCSSF） · <b>ユニークDB</b>・<b>キャンペーン攻略</b>を新設 · パッチ <b>1.0.0c (Hotfix 5)</b> 継続確認 · ラダー 12-22 スナップショット（124,077人）反映。", "cls.h2": "クラス別の入門難度 & スターター図鑑", "cls.sub": "クラスを押すと昇華・おすすめスターター・注意点が開きます。前の点は<b>入門者が感じるクラス難度</b>（韓国コミュニティ順位）、バッジは<b>1.0 初週のスターター評価</b>（Proven のティアリスト）です。この二つは一致しないことがあります。", "cls.leg1": "難度ドット3つ = 難しい", "cls.leg2": "ドット2〜3つは2人目のキャラクターに", "chk.h2": "キャンペーンで詰まったとき — 3分診断", "chk.sub": "キャンペーンで詰まる原因はほぼこの4つのどれかです。順番に確認してください。", "tri1.t": "武器が古くないか", "tri1.d": "武器ベースが<b>エリアレベルより10以上</b>遅れるとダメージが入りません。6〜10レベルごとに交換を。街の店は<b>レベルアップのたびに</b>品揃えが更新されます。", "tri2.t": "耐性が0%になっていないか", "tri2.d": "アクトボスを倒すたびに元素耐性が<b>-10%</b>ずつ下がります。ボスの属性（Act 1 は冷気、Act 2 は雷）に合わせて確保し、<b>マイナスは絶対に避ける</b>。目標は75%。", "tri3.t": "ジェムが育っていないのでは", "tri3.d": "ジェムは使っても育ちません。<b>より高レベルの未加工ジェム</b>を与える必要があります。「Act 2 なのにレベル5ジェム」が最もよくあるミスです。", "tri4.t": "永続報酬を取り逃していないか", "tri4.d": "マップに<b>＋アイコン</b>が残っていれば未取得の報酬です。スピリット・耐性・ライフ・パッシブポイントは<b>キャラクターごとに</b>取り直す必要があります。", "chk.h2b": "入門者の必須生存チェックリスト", "chk.subb": "押すと保存されます。次に開いてもチェックは残ります。", "chk.reset": "チェックを全て解除", "chk.spiritNote": "<b style=\"color:var(--ink)\">スピリット合計100</b> — Act 1 霧の王 <span class=\"num\">+30</span> · Act 3 イグナグドゥク <span class=\"num\">+30</span> · <b style=\"color:var(--ink)\">Act 5 ブライトの心臓 <span class=\"num\">+40</span></b>。最後の40は1.0でインタールード（サン・クリアール）からAct 5へ移りました。古いリストは間違った場所を指します。", "nav.pages": "サイトページ", "nav.uniques": "ユニークDB", "nav.campaign": "キャンペーン攻略", "foot.patch": "1.0 パッチノート", "foot.db": "POE2GG（韓国語DB）", "foot.data": "データ基準: パッチ 1.0.0c (Hotfix 5) · 2026-12-22。数値は GGG 1.0 パッチノートと公開ビルドガイド（Proven のティアリスト、Mobalytics、poe2.mgn.gg、POE2GG、Inven・DCInside のまとめ）を突き合わせて整理しました。ローンチ初週は Hotfix で評価がよく変わります。", "foot.sig": "レイクラストの征服者リーグ · 最初のキャラクターのためのカード", "t.desc": "Path of Exile 2 1.0（パッチ 1.0.0c Hotfix 5）ハブ。2026-12-22 ラダー124,077人の昇華占有率、スタータービルド16種・メタ探索機、1.0 ユニークDB、Act 1〜6 キャンペーン報酬チェックリスト、30秒クラス診断、1.0 実際のパッシブツリーマップ。"};
+POE2_I18N.zh = {"t.title": "POE2 新手罗盘 — 1.0 天梯环境、开荒流派与战役攻略中心", "mast.kicker": "PATH OF EXILE 2 · 补丁 1.0.0c（Hotfix 5）", "mast.h1": "POE2 <em>新手罗盘</em>", "mast.lede": "选职业30秒，卡关时3分钟。以1.0正式上线（韩国时间 2026-12-12 04:00）为基准整理的新手卡片。", "mast.chip1": "职业 <b class=\"num\">10</b> · 升华 <b class=\"num\">26</b>", "mast.chip2": "战役 <b class=\"num\">6</b>章", "mast.chip3": "2026-12-22 基准", "nav.menu": "菜单", "tab.quiz": "30秒推荐", "tab.cls": "职业图鉴", "tab.chk": "生存检查", "hub.k1l": "SC 天梯角色", "hub.k2l": "第一升华占比", "hub.k2s": "（7天）", "hub.k3l": "最新补丁", "hub.k4l": "非暴击流派占比", "hub.metaH": "1.0 天梯环境 — 升华占比", "hub.metaSub": "poe.ninja 公开天梯 <b>124,077 名</b>（2026-12-22）前 10 升华，以及 MetaBot（12-21）的 7 天走势。", "hub.donutC": "前10合计", "hub.metaNote": "27 种升华的完整占比、HC 与 SSF 对比、搜索与职业筛选都在环境探索器里。", "hub.metaCta": "打开 27 升华环境探索器 →", "hub.toolsH": "快捷工具 — 只给你现在需要的", "hub.t1n": "30 秒职业诊断", "hub.t1d": "四个问题选出职业、升华与开荒流派卡。", "nav.builds": "开荒梯度16种", "hub.t2d": "1.0 首周评价与 26 种升华一览。", "hub.t3n": "天梯环境探索器", "hub.t3d": "27 种升华占比、SC/HC/SSF 对比、搜索与职业筛选。", "hub.t4n": "传奇装备 DB", "hub.t4d": "18 种 1.0 新增与重做传奇的效果及补丁改动记录。", "hub.t5n": "战役攻略 1~6 章", "hub.t5d": "分章节永久奖励清单、进度保存与 Boss 要点。", "nav.trials": "升华试炼", "hub.t6d": "塞克玛斯荣誉与遗物、混沌试炼惩罚、8 点路线图。", "nav.spirit": "精魂100", "hub.t7d": "第一章 +30、第三章 +30、第五章 +40 的获取顺序。", "nav.defense": "抗性计算器", "hub.t8d": "计入章节惩罚的有效抗性，以及离 75% 还差多少。", "nav.pob": "流派对比", "hub.t9d": "两段 PoB2 分享码的天赋树、技能与装备差异。", "nav.currency": "通货指南", "hub.t10d": "1.0 十四种通货的使用顺序与战役中该省下的东西。", "nav.act": "战役卡关", "hub.t11d": "三分钟诊断武器、抗性、宝石与永久奖励。", "nav.about": "关于本站", "hub.t12d": "数据基准、更新政策与错误反馈方式。", "hub.sH": "当下强势流派 — S 级与环境前列", "hub.sSub": "综合天梯占比与社区梯度表选出的前列流派。点击卡片前往详细卡片。", "hub.b1t": "武器大师 → 内臟摘除（Eviscerate）", "hub.b1d": "双持 Greentusk：交战 → 狂怒充能 → 内臟摘除。天梯第一升华。", "hub.b2t": "查尤拉侍僧 → Poisonburst Arrow", "hub.b2d": "弓与毒混沌。契合非暴击环境，没有传奇也能运转。", "hub.b3t": "渗透者 → Dart Trap", "hub.b3d": "飞镖与碎片陷阱。单体 Boss 伤害顶尖，但刷图时会转型。", "hub.b4t": "神射手 → Ice Shot · Snipe", "hub.b4d": "冻结清怪，狙击收掉 Boss。装备要求低。", "hub.b5t": "武器大师 → Cyclone", "hub.b5d": "旋风与 Worldcutter。预告的 Cyclone 加强尚未实装。", "hub.logH": "今日更新", "hub.l1t": "全面改版", "hub.l1d": "新增黑曜石与金色仪表盘中心、天梯环境探索器（27 升华 · 4 联赛）、传奇 DB、战役攻略页，并将全站重新设计为暗黑奇幻风格。", "hub.l2t": "天梯占比已更新", "hub.l2d": "poe.ninja 12-22 快照（124,077 名）。已反映前 10 升华与 7 天走势。", "hub.l3t": "PoB2 流派对比器", "hub.l3d": "在浏览器里直接对比两段 Path of Building 2 分享码。", "hub.l4t": "通货指南 · 抗性计算器", "hub.l4d": "新增 1.0 宝珠使用顺序与分章节抗性惩罚计算器。", "hub.l5t": "补丁 1.0.0c Hotfix 4·5", "hub.l5d": "已反映 Cyclone 修复、Cradle of Blood 每秒一次限制与 Army Power 下限 1800。", "patch.note": "\n      <b style=\"color:var(--ink)\">已反映补丁 1.0.0c（Hotfix 5，2026-12-18）</b> — <b>Hotfix 4</b>：修正 Cyclone 无视冰冷地面与部分视觉元素缺失的问题，修正 The Vermin Lord 出现时卡住的问题，修正第六章最终Boss阶段之间药剂充能与第3阶段残留伤害的问题，独特药剂 <b>Cradle of Blood</b> 限制为每秒1次，修正3个客户端崩溃与1个实例崩溃。<b>Hotfix 5</b>：修正地图Boss战中死亡时入侵的城堡Boss（Civil Contentment）再次召唤的问题，终局敌方军队<b>战力（Army Power）</b>固定为最低1800。1.0.0c 本体改动（征服者部队、10张新终局地图、游侠 <b>Path Seeker</b> 修正）依然有效。\n      对开荒的影响见<a href=\"./starter-builds.html#patch\" style=\"color:var(--gold)\">开荒梯度页的补丁表</a>，试炼内容见<a href=\"./ascendancy-trials.html\" style=\"color:var(--gold)\">升华试炼指南</a>。\n    ", "meta.note": "<b style=\"color:var(--ink)\">最新环境（2026-12-22 基准）</b> — 天梯第一是 <b>武器大师 23.5%</b>（内臟摘除+交战占据主技能前二），第二 <b>查尤拉侍僧 14.2%</b>，第三 <b>渗透者 8.9%</b>，第四 <b>神射手 5.8%</b>。下次补丁预告（暗影陷阱与毒、Cyclone）尚未实装 — 详细表格与流派卡片见<a href=\"./starter-builds.html#meta\" style=\"color:var(--gold)\">最新环境整理</a>，想对比自己的流派请用<a href=\"./pob-compare.html\" style=\"color:var(--gold)\">PoB2 流派对比器</a>。", "upd.note": "<b style=\"color:var(--ink)\">2026-12-22 更新</b> — 全站<b>黑曜石与金色</b>改版 · 天梯环境探索器（27 升华 · SC/HC/SSF/HCSSF） · 新增<b>传奇 DB</b>与<b>战役攻略</b> · 确认补丁 <b>1.0.0c (Hotfix 5)</b> 仍为最新 · 已应用 12-22 天梯快照（124,077 名）。", "cls.h2": "各职业上手难度 & 开荒图鉴", "cls.sub": "点击职业可展开升华、推荐开荒与注意点。前面的圆点是<b>新手体感的职业难度</b>（韩国社区排名），徽章是<b>1.0 首周开荒评级</b>（Proven 梯度表）。两者可能不一致。", "cls.leg1": "难度三点 = 困难", "cls.leg2": "两三点建议留作第二个角色", "chk.h2": "战役卡关时 — 3分钟诊断", "chk.sub": "战役卡关的原因几乎都是这四种之一。按顺序排查。", "tri1.t": "武器是否过时", "tri1.d": "武器基底若<b>落后区域等级10级以上</b>，伤害就上不去。每6~10级换一把。城镇商店会<b>在你每次升级时</b>刷新货品。", "tri2.t": "抗性是否为0%", "tri2.d": "每击败一个章节Boss，元素抗性就<b>-10%</b>。按Boss属性（一章冰、二章雷）补齐，<b>绝不能是负数</b>。目标75%。", "tri3.t": "宝石是否没升级", "tri3.d": "宝石不会因为使用而升级，必须喂给它<b>更高等级的未切割宝石</b>。“打到第二章还用5级宝石”是最常见的错误。", "tri4.t": "是否漏掉了永久奖励", "tri4.d": "地图上还留着<b>＋图标</b>说明奖励未领取。精魂、抗性、生命和天赋点<b>每个角色都要重新拿</b>。", "chk.h2b": "新手必备生存清单", "chk.subb": "点击即保存，下次打开勾选仍在。", "chk.reset": "清空全部勾选", "chk.spiritNote": "<b style=\"color:var(--ink)\">精魂合计100</b> — 一章迷雾之王 <span class=\"num\">+30</span> · 三章伊格纳格杜克 <span class=\"num\">+30</span> · <b style=\"color:var(--ink)\">五章枯萎之心 <span class=\"num\">+40</span></b>。最后40点在1.0从幕间（圣克里亚尔）移到了五章，旧清单会指错地方。", "nav.pages": "站点页面", "nav.uniques": "传奇装备 DB", "nav.campaign": "战役攻略", "foot.patch": "1.0 补丁说明", "foot.db": "POE2GG（韩文数据库）", "foot.data": "数据基准：补丁 1.0.0c（Hotfix 5）· 2026-12-22。数值对照 GGG 1.0 补丁说明与公开流派指南（Proven 梯度表、Mobalytics、poe2.mgn.gg、POE2GG、Inven·DC 整理帖）交叉核对。上线首周常因热修补丁而变动。", "foot.sig": "雷克拉斯特征服者赛季 · 为第一个角色准备的卡片", "t.desc": "Path of Exile 2 1.0（补丁 1.0.0c Hotfix 5）中心站。2026-12-22 天梯 124,077 名角色的升华占比、16 种开荒流派与环境探索器、1.0 传奇 DB、第一至六章战役奖励清单、30 秒职业诊断、1.0 真实天赋树地图。"};
 
 </script>
 <script id="poe2-i18n-data">
@@ -2825,16 +2958,68 @@ function refreshChecks(){
   });
 })();
 
+
+/* ══════════════ 1.0 hub charts (poe.ninja 2026-12-22 · MetaBot 12-21 7d) ══════════════ */
+const LADDER = [
+  {n:"Master at Arms", c:"Duelist", v:23.5, d:4.8},
+  {n:"Acolyte of Chayula", c:"Monk", v:14.2, d:3.1},
+  {n:"Infiltrator", c:"Shadow", v:8.9, d:-3.4},
+  {n:"Deadeye", c:"Ranger", v:5.8, d:-1.5},
+  {n:"Gemling Legionnaire", c:"Mercenary", v:5.7, d:1.9},
+  {n:"Infernalist", c:"Witch", v:5.6, d:-1.4},
+  {n:"Titan", c:"Warrior", v:4.6, d:1.8},
+  {n:"Assassin", c:"Shadow", v:4.3, d:-1.7},
+  {n:"Knight", c:"Duelist", v:4.2, d:0.6},
+  {n:"Blood Mage", c:"Witch", v:3.0, d:0.3}
+];
+const CLASSAGG = [
+  {n:"Duelist", v:27.7, col:"#e0b558"},
+  {n:"Monk", v:14.2, col:"#63d0c0"},
+  {n:"Shadow", v:13.2, col:"#b07de0"},
+  {n:"Witch", v:8.6, col:"#e2604f"},
+  {n:"Ranger", v:5.8, col:"#7fbf5a"},
+  {n:"Mercenary", v:5.7, col:"#c98a4b"},
+  {n:"Warrior", v:4.6, col:"#8f9bb0"},
+  {n:"Others", v:20.2, col:"#3a3024"}
+];
+function renderHub(){
+  const host=document.getElementById("hub-bars");
+  if(!host) return;
+  const max=25;
+  host.innerHTML=LADDER.map((r,i)=>{
+    const w=Math.max(2, Math.min(100, r.v/max*100));
+    const cls=r.d>0?"up":(r.d<0?"dn":"flat");
+    const dtxt=(r.d>0?"▲ +":(r.d<0?"▼ ":"– "))+Math.abs(r.d).toFixed(1);
+    return '<div class="barrow"><span class="rk">'+String(i+1).padStart(2,"0")+'</span>'
+      +'<span class="nm">'+esc(r.n)+'<small>'+esc(r.c)+'<span class="dl '+cls+'">'+dtxt+'</span></small></span>'
+      +'<span class="trk"><i class="fill" style="width:'+w.toFixed(1)+'%"></i></span>'
+      +'<span class="pc">'+r.v.toFixed(1)+'%</span></div>';
+  }).join("");
+  const top=CLASSAGG.slice(0,7), total=79.8;
+  const dn=document.getElementById("hub-donut");
+  if(dn){
+    let acc=0;
+    const segs=top.map(c=>{ const a=acc/total*100; acc+=c.v; return c.col+" "+a.toFixed(2)+"% "+(acc/total*100).toFixed(2)+"%"; });
+    dn.style.background="conic-gradient("+segs.join(", ")+")";
+  }
+  const lg=document.getElementById("hub-legend");
+  if(lg){
+    lg.innerHTML=CLASSAGG.map(c=>'<li><i style="background:'+c.col+'"></i>'+esc(c.n)+'<b>'+(c.n==="Others"?"+":"")+c.v.toFixed(1)+'%</b></li>').join("");
+  }
+}
+
 /* ══════════════ language switching ══════════════ */
 if(window.POE2 && POE2.onChange){
   POE2.onChange(function(){
     renderQuiz();
     renderClasses();
     renderChecks();
+    renderHub();
   });
 }
 
 /* boot */
+renderHub();
 renderQuiz();
 renderClasses();
 renderChecks();

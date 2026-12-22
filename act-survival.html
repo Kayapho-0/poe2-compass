@@ -63,12 +63,22 @@
   <div class="inner">
     <a href="./index.html" data-nav="index" data-i18n="nav.home">홈 · 30초 추천</a>
     <a href="./starter-builds.html" data-nav="starter-builds" data-i18n="nav.builds">스타터 티어</a>
-    <a href="./spirit-guide.html" data-nav="spirit-guide" data-i18n="nav.spirit">정신력 100</a>
-    <a href="./act-survival.html" data-nav="act-survival" aria-current="page" data-i18n="nav.act">액트 막힘</a>
+    <a href="./campaign-guide.html" data-nav="campaign-guide" data-i18n="nav.campaign">캠페인 공략</a>
+    <a href="./uniques-db.html" data-nav="uniques-db" data-i18n="nav.uniques">유니크 DB</a>
     <a href="./ascendancy-trials.html" data-nav="ascendancy-trials" data-i18n="nav.trials">전직 시험</a>
-    <a href="./currency-crafting.html" data-nav="currency-crafting" data-i18n="nav.currency">화폐 가이드</a>
-    <a href="./defense-calculator.html" data-nav="defense-calculator" data-i18n="nav.defense">저항 계산기</a>
-    <a href="./pob-compare.html" data-nav="pob-compare" data-i18n="nav.pob">빌드 비교</a>
+    <details class="nav-more"><summary data-i18n="nav.guides">가이드</summary>
+      <div class="pop">
+        <a href="./spirit-guide.html" data-nav="spirit-guide" data-i18n="nav.spirit">정신력 100</a>
+        <a href="./act-survival.html" data-nav="act-survival" aria-current="page" data-i18n="nav.act">액트 막힘</a>
+        <a href="./currency-crafting.html" data-nav="currency-crafting" data-i18n="nav.currency">화폐 가이드</a>
+      </div>
+    </details>
+    <details class="nav-more"><summary data-i18n="nav.tools">도구</summary>
+      <div class="pop">
+        <a href="./defense-calculator.html" data-nav="defense-calculator" data-i18n="nav.defense">저항 계산기</a>
+        <a href="./pob-compare.html" data-nav="pob-compare" data-i18n="nav.pob">빌드 비교</a>
+      </div>
+    </details>
     <a href="./about.html" data-nav="about" data-i18n="nav.about">소개</a>
   </div>
 </nav>
@@ -208,20 +218,22 @@
 
   <div class="rule"><span>FAQ</span></div>
   <h2 data-i18n-html="as.h26" class="sec" id="faq">자주 묻는 질문</h2>
-  <details class="faq"><summary data-i18n-html="as.summary1">갑자기 아픈 이유가 뭔가요?</summary><div class="a">액트 보스를 잡을 때마다 원소 저항이 10%씩 깎입니다. 알림이 없어서 저항이 0%대인 채로 진행하기 쉽습니다. 캐릭터 시트에서 세 원소를 확인하고 75%를 목표로 채우세요.</div></details>
-  <details class="faq"><summary data-i18n-html="as.summary2">딜이 안 박힙니다. 뭘 먼저 바꾸나요?</summary><div class="a">공격 빌드는 무기 베이스입니다. 지역 레벨보다 10레벨 이상 낮은 무기는 딜이 나오지 않습니다. 그다음이 젬 레벨입니다. 주문 빌드는 무기 공격력이 아니라 ‘모든 주문 스킬 레벨 +’를 찾으세요.</div></details>
-  <details class="faq"><summary data-i18n-html="as.summary3">영구 보상은 캐릭터마다 다시 받아야 하나요?</summary><div class="a">네. 정신력·저항·생명력·패시브 포인트는 캐릭터마다 다시 받아야 합니다. 지도에 + 아이콘이 남아 있으면 아직 안 받은 것입니다.</div></details>
-  <details class="faq"><summary data-i18n-html="as.summary4">액트5·6 저항 페널티는 얼마인가요?</summary><div class="a">1.0 패치노트에 정확한 수치가 없습니다. 누적된다는 점은 확실하므로, 엔드게임 전에 캐릭터 시트에서 실제 저항을 확인해 75%로 맞추는 것이 안전합니다.</div></details>
-  <details class="faq"><summary data-i18n-html="as.summary5">패시브를 잘못 찍었습니다. 캐릭터를 새로 키워야 하나요?</summary><div class="a">아니요. 1.0에서는 두건 쓴 자에게 골드로 패시브를 1칸씩 되돌릴 수 있습니다. 젬도 골드로 다시 고를 수 있습니다.</div></details>
+  <details class="faq"><summary data-i18n-html="as.summary1">갑자기 아픈 이유가 뭔가요?</summary><div class="a"><p data-i18n-html="as.p6">액트 보스를 잡을 때마다 원소 저항이 10%씩 깎입니다. 알림이 없어서 저항이 0%대인 채로 진행하기 쉽습니다. 캐릭터 시트에서 세 원소를 확인하고 75%를 목표로 채우세요.</p></div></details>
+  <details class="faq"><summary data-i18n-html="as.summary2">딜이 안 박힙니다. 뭘 먼저 바꾸나요?</summary><div class="a"><p data-i18n-html="as.p7">공격 빌드는 무기 베이스입니다. 지역 레벨보다 10레벨 이상 낮은 무기는 딜이 나오지 않습니다. 그다음이 젬 레벨입니다. 주문 빌드는 무기 공격력이 아니라 ‘모든 주문 스킬 레벨 +’를 찾으세요.</p></div></details>
+  <details class="faq"><summary data-i18n-html="as.summary3">영구 보상은 캐릭터마다 다시 받아야 하나요?</summary><div class="a"><p data-i18n-html="as.p8">네. 정신력·저항·생명력·패시브 포인트는 캐릭터마다 다시 받아야 합니다. 지도에 + 아이콘이 남아 있으면 아직 안 받은 것입니다.</p></div></details>
+  <details class="faq"><summary data-i18n-html="as.summary4">액트5·6 저항 페널티는 얼마인가요?</summary><div class="a"><p data-i18n-html="as.p9">1.0 패치노트에 정확한 수치가 없습니다. 누적된다는 점은 확실하므로, 엔드게임 전에 캐릭터 시트에서 실제 저항을 확인해 75%로 맞추는 것이 안전합니다.</p></div></details>
+  <details class="faq"><summary data-i18n-html="as.summary5">패시브를 잘못 찍었습니다. 캐릭터를 새로 키워야 하나요?</summary><div class="a"><p data-i18n-html="as.p10">아니요. 1.0에서는 두건 쓴 자에게 골드로 패시브를 1칸씩 되돌릴 수 있습니다. 젬도 골드로 다시 고를 수 있습니다.</p></div></details>
 
 <footer>
   <div class="wrap">
     <nav class="pages" aria-label="사이트 페이지" data-i18n-aria="nav.footAria">
       <a href="./index.html" data-i18n="nav.home">홈 · 30초 추천</a>
       <a href="./starter-builds.html" data-i18n="nav.builds">스타터 티어</a>
+      <a href="./campaign-guide.html" data-i18n="nav.campaign">캠페인 공략</a>
+      <a href="./uniques-db.html" data-i18n="nav.uniques">유니크 DB</a>
+      <a href="./ascendancy-trials.html" data-i18n="nav.trials">전직 시험</a>
       <a href="./spirit-guide.html" data-i18n="nav.spirit">정신력 100</a>
       <a href="./act-survival.html" data-i18n="nav.act">액트 막힘</a>
-      <a href="./ascendancy-trials.html" data-i18n="nav.trials">전직 시험</a>
       <a href="./currency-crafting.html" data-i18n="nav.currency">화폐 가이드</a>
       <a href="./defense-calculator.html" data-i18n="nav.defense">저항 계산기</a>
       <a href="./pob-compare.html" data-i18n="nav.pob">빌드 비교</a>

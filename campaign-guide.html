@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="campaign-guide.title">POE2 캠페인 공략 1~6막 — 영구 보상 체크리스트와 보스 팁 | POE2 입문 나침반</title>
+<meta name="description" data-i18n-content="campaign-guide.desc" content="패스 오브 엑자일 2 1.0 캠페인 1~6막 공략. 액트별 영구 보상(정신력·저항·생명력·패시브) 체크리스트와 진행률 저장, 보스 공략 팁, 레벨링 루틴, 지역 레벨 경험치 구간을 정리했습니다.">
+<meta name="theme-color" content="#12100d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="Y326fFnNPCX1C-b8WJOAD9W-u5FisNqVxiM7HN39fFc" />
+<meta name="google-adsense-account" content="ca-pub-8540178118395444">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8540178118395444" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://poe2-compass.pages.dev/campaign-guide.html">
+<link rel="alternate" hreflang="ko" href="https://poe2-compass.pages.dev/campaign-guide.html?lang=ko">
+<link rel="alternate" hreflang="en" href="https://poe2-compass.pages.dev/campaign-guide.html?lang=en">
+<link rel="alternate" hreflang="ja" href="https://poe2-compass.pages.dev/campaign-guide.html?lang=ja">
+<link rel="alternate" hreflang="zh-Hans" href="https://poe2-compass.pages.dev/campaign-guide.html?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://poe2-compass.pages.dev/campaign-guide.html">
+<link rel="stylesheet" href="./assets/site.css">
+<meta property="og:image" content="https://poe2-compass.pages.dev/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="POE2 캠페인 공략 1~6막 — 영구 보상 체크리스트와 보스 팁 | POE2 입문 나침반">
+<meta name="twitter:description" content="패스 오브 엑자일 2 1.0 캠페인 1~6막 공략. 액트별 영구 보상(정신력·저항·생명력·패시브) 체크리스트와 진행률 저장, 보스 공략 팁, 레벨링 루틴, 지역 레벨 경험치 구간을 정리했습니다.">
+<meta name="twitter:image" content="https://poe2-compass.pages.dev/og.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="POE2 입문 나침반">
+<meta property="og:title" content="POE2 캠페인 공략 1~6막 — 영구 보상 체크리스트와 보스 팁 | POE2 입문 나침반">
+<meta property="og:description" content="패스 오브 엑자일 2 1.0 캠페인 1~6막 공략. 액트별 영구 보상(정신력·저항·생명력·패시브) 체크리스트와 진행률 저장, 보스 공략 팁, 레벨링 루틴, 지역 레벨 경험치 구간을 정리했습니다.">
+<meta property="og:url" content="https://poe2-compass.pages.dev/campaign-guide.html">
+<script src="./assets/i18n/campaign-guide.js" defer></script>
+<script src="./assets/lang.js" defer></script>
+</head>
+<body data-page="campaign-guide">
+<a class="skip" href="#main" data-i18n="skip">본문으로</a>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="kicker"><span class="dot"></span><span data-i18n="kicker">PATH OF EXILE 2 · 패치 1.0.0c (Hotfix 5)</span>
+      <div class="langsw" role="group" aria-label="Language">
+        <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="ja" aria-pressed="false">JA</button>
+        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+    <a class="brand" href="./index.html" data-i18n-html="brand">POE2 <em>입문 나침반</em></a>
+    <p class="lede" data-i18n="campaign-guide.lede">액트를 지날 때마다 반드시 챙겨야 하는 영구 보상 28항목을 체크리스트로. 보스 팁과 레벨링 루틴까지.</p>
+    <div class="chips">
+      <span class="chip" data-i18n-html="campaign-guide.chip1">영구 보상 <b class="num">28</b>항목</span>
+      <span class="chip" data-i18n-html="campaign-guide.chip2">캠페인 <b class="num">6</b>막</span>
+      <span class="chip hot" data-i18n-html="campaign-guide.chip3">2026-12-22 기준</span>
+    </div>
+  </div>
+</header>
+
+<nav class="site" aria-label="사이트 메뉴" data-i18n-aria="nav.aria">
+  <div class="inner">
+    <a href="./index.html" data-nav="index" data-i18n="nav.home">홈 · 30초 추천</a>
+    <a href="./starter-builds.html" data-nav="starter-builds" data-i18n="nav.builds">스타터 티어</a>
+    <a href="./campaign-guide.html" data-nav="campaign-guide" aria-current="page" data-i18n="nav.campaign">캠페인 공략</a>
+    <a href="./uniques-db.html" data-nav="uniques-db" data-i18n="nav.uniques">유니크 DB</a>
+    <a href="./ascendancy-trials.html" data-nav="ascendancy-trials" data-i18n="nav.trials">전직 시험</a>
+    <details class="nav-more"><summary data-i18n="nav.guides">가이드</summary>
+      <div class="pop">
+        <a href="./spirit-guide.html" data-nav="spirit-guide" data-i18n="nav.spirit">정신력 100</a>
+        <a href="./act-survival.html" data-nav="act-survival" data-i18n="nav.act">액트 막힘</a>
+        <a href="./currency-crafting.html" data-nav="currency-crafting" data-i18n="nav.currency">화폐 가이드</a>
+      </div>
+    </details>
+    <details class="nav-more"><summary data-i18n="nav.tools">도구</summary>
+      <div class="pop">
+        <a href="./defense-calculator.html" data-nav="defense-calculator" data-i18n="nav.defense">저항 계산기</a>
+        <a href="./pob-compare.html" data-nav="pob-compare" data-i18n="nav.pob">빌드 비교</a>
+      </div>
+    </details>
+    <a href="./about.html" data-nav="about" data-i18n="nav.about">소개</a>
+  </div>
+</nav>
+
+
+<main class="wrap" id="main">
+
+  <h1 data-i18n-html="cg.h11" class="page">캠페인 공략 1~6막 — <em>영구 보상 체크리스트</em></h1>
+  <p data-i18n-html="cg.p1" class="pmeta">기준 패치 1.0.0c (Hotfix 5) · 2026-12-22 · 캠페인 6막 기준</p>
+
+  <div class="prose">
+    <p data-i18n-html="cg.p2" class="lead">POE2 캠페인은 6막이고, 액트 보스를 잡을 때마다 원소 저항이 누적해서 깎입니다. 막히는 원인은 대부분 <b>무기 교체·원소 저항·젬 레벨·영구 보상 누락</b> 넷 중 하나입니다.</p>
+    <p data-i18n-html="cg.p3">이 페이지는 액트를 지날 때마다 반드시 챙겨야 하는 <b>영구 보상 28항목</b>을 체크리스트로 두고, 액트별 <b>보스 공략 팁</b>과 <b>레벨링 루틴</b>을 붙였습니다. 체크하면 브라우저에 저장되고, 홈의 생존 체크 탭과 같은 저장값을 씁니다.</p>
+    <div data-i18n-html="cg.div1" class="note"><b>홈과 진행률 공유</b> — 여기서 체크한 항목은 홈의 생존 체크 탭에도 그대로 남습니다. 서버로 보내지 않고 브라우저 localStorage에만 저장합니다.</div>
+  </div>
+
+  <div class="panel tight">
+    <div class="cg-prog">
+      <div class="cg-track"><i id="cg-fill"></i></div>
+      <div class="cg-num" id="cg-num">0 / 0</div>
+      <button type="button" class="cg-reset" id="cg-reset" data-i18n="cg.reset">전체 초기화</button>
+    </div>
+    <div class="toc" style="margin:0">
+      <a data-i18n-html="cg.a1" href="#pre">시작 전</a><a data-i18n-html="cg.a2" href="#act1">1막</a><a data-i18n-html="cg.a3" href="#act2">2막</a><a data-i18n-html="cg.a4" href="#act3">3막</a><a data-i18n-html="cg.a5" href="#act4">4막</a><a data-i18n-html="cg.a6" href="#act5">5막</a><a data-i18n-html="cg.a7" href="#act6">6막</a><a data-i18n-html="cg.a8" href="#always">내내</a><a data-i18n-html="cg.a9" href="#routine">레벨링 루틴</a><a href="#faq">FAQ</a>
+    </div>
+  </div>
+  <section class="cg-act" id="pre">
+    <div class="agh"><span class="n">0</span><h2 data-i18n-html="cg.h21">시작 전 — 캐릭터 만들기</h2><span class="cnt">0/3</span></div>
+    <p data-i18n-html="cg.p4" class="alv">리그 선택 · 아이템 필터 · 주력 스킬</p>
+    <p data-i18n-html="cg.p5" class="prose" style="margin-bottom:6px">캐릭터를 만들기 전에 정하는 세 가지입니다. 리그와 필터, 주력 스킬을 먼저 정하면 캠페인이 훨씬 매끄럽습니다.</p>
+    <div class="cg-tips">
+      <p data-i18n-html="cg.p6" class="cg-tip"><b>리그 · 정복자들</b><small>스탠다드는 리그 콘텐츠와 경제가 비어 있습니다. 캐릭터는 '레이클라스트의 정복자들' 리그에 만드세요.</small></p>
+      <p data-i18n-html="cg.p7" class="cg-tip"><b>주력 스킬 · 미가공 젬</b><small>스킬은 드롭되지 않습니다. 미가공 스킬 젬을 우클릭해 원하는 스킬로 깎아 시작합니다.</small></p>
+    </div>
+    <ul class="cg-chk" data-ids="c1 c2 c3"></ul>
+  </section>
+  <section class="cg-act" id="act1">
+    <div class="agh"><span class="n">I</span><h2 data-i18n-html="cg.h22">액트 1 — 오검과 클리어펠</h2><span class="cnt">0/5</span></div>
+    <p data-i18n-html="cg.p8" class="alv">핵심 보상: 정신력 +30 · 냉기 저항 +10% · 최대 생명력 +20 · 패시브 +2 · 분해 작업대</p>
+    <p data-i18n-html="cg.p9" class="prose" style="margin-bottom:6px">1막은 캠페인에서 가장 길고 영구 보상이 다섯 개나 됩니다. 하나라도 놓치면 후반 저항·정신력이 그만큼 비어 보입니다.</p>
+    <div class="cg-tips">
+      <p data-i18n-html="cg.p10" class="cg-tip"><b>보스 · 연무 속의 왕</b><small>프레이쏜 의식 제단 4곳을 먼저 밝히고 도전하세요. 처치 보상으로 정신력 +30과 미가공 정신력 젬을 줍니다.</small></p>
+      <p data-i18n-html="cg.p11" class="cg-tip"><b>보스 · 지오너 백도 백작</b><small>1막 마지막 보스는 냉기 피해입니다. 클리어펠 베이라의 냉기 저항 +10%를 먼저 받고, 사파이어 호신부로 대비하세요.</small></p>
+    </div>
+    <ul class="cg-chk" data-ids="c4 c5 c6 c7 c8"></ul>
+  </section>
+  <section class="cg-act" id="act2">
+    <div class="agh"><span class="n">II</span><h2 data-i18n-html="cg.h23">액트 2 — 데샤르의 첨탑 · 세케마의 시련</h2><span class="cnt">0/4</span></div>
+    <p data-i18n-html="cg.p12" class="alv">핵심 보상: 첫 전직 포인트 · 번개 저항 +10% · 누적 저항 페널티 시작</p>
+    <p data-i18n-html="cg.p13" class="prose" style="margin-bottom:6px">2막은 첫 전직과 첫 저항 페널티가 같이 오는 구간입니다. 무기 베이스도 이때부터 슬슬 바꿔야 합니다.</p>
+    <div class="cg-tips">
+      <p data-i18n-html="cg.p14" class="cg-tip"><b>보스 · 자만라</b><small>2막 마지막 보스는 번개 피해입니다. 데샤르의 첨탑에서 가루칸의 자매들이 주는 번개 저항 +10%를 먼저 챙기세요.</small></p>
+      <p data-i18n-html="cg.p15" class="cg-tip"><b>전직 · 세케마의 시련</b><small>배반자의 통로에서 발바라를 잡고 진 바리야를 거쳐 지역 22의 시련으로 갑니다. 액트3의 카오스의 시련으로도 1·2차 전직이 열립니다.</small></p>
+    </div>
+    <ul class="cg-chk" data-ids="c9 c10 c11 c12"></ul>
+  </section>
+  <section class="cg-act" id="act3">
+    <div class="agh"><span class="n">III</span><h2 data-i18n-html="cg.h24">액트 3 — 아자크 습지대 · 지과니</h2><span class="cnt">0/4</span></div>
+    <p data-i18n-html="cg.p16" class="alv">핵심 보상: 정신력 +30 · 화염 저항 +10% · 2차 전직</p>
+    <p data-i18n-html="cg.p17" class="prose" style="margin-bottom:6px">3막에서 정신력 +30(이그나그두크)과 마지막 원소 저항 보상(검은턱)을 모두 챙기면 정신력 70과 원소 3종 +10%가 완성됩니다.</p>
+    <div class="cg-tips">
+      <p data-i18n-html="cg.p18" class="cg-tip"><b>보스 · 이그나그두크</b><small>아자크 습지대의 의식 지역에 있습니다. 지도에 + 아이콘이 뜨면 반드시 들어가세요. 가장 많이 놓치는 보상입니다.</small></p>
+      <p data-i18n-html="cg.p19" class="cg-tip"><b>보스 · 검은턱(Blackjaw)</b><small>지과니의 기계실에서 만납니다. 화염 저항 +10%를 받으면 4막 이후 구간이 훨씬 편해집니다.</small></p>
+    </div>
+    <ul class="cg-chk" data-ids="c13 c14 c15 c16"></ul>
+  </section>
+  <section class="cg-act" id="act4">
+    <div class="agh"><span class="n">IV</span><h2 data-i18n-html="cg.h25">액트 4 — 킹스마치</h2><span class="cnt">0/2</span></div>
+    <p data-i18n-html="cg.p20" class="alv">핵심 점검: 누적 저항 페널티 -30% · 주얼러 홈 세팅</p>
+    <p data-i18n-html="cg.p21" class="prose" style="margin-bottom:6px">4막은 새 영구 보상보다 누적된 저항 페널티를 정리하는 구간입니다. 패시브는 피해로, 방어는 장비로 나누어 봅니다.</p>
+    <div class="cg-tips">
+      <p data-i18n-html="cg.p22" class="cg-tip"><b>저항 · 누적 -30%</b><small>액트 보스를 잡을 때마다 원소 저항이 -10%씩 깎여 4막을 지나면 누적 -30%가 됩니다. 보스전마다 캐릭터 시트에서 음수 저항이 없는지 보세요.</small></p>
+      <p data-i18n-html="cg.p23" class="cg-tip"><b>성장 · 레벨 40~50</b><small>초반 방어 노드는 효율이 낮습니다. 피해 노드를 찍고 생명력·저항은 장비와 룬으로 채우세요.</small></p>
+    </div>
+    <ul class="cg-chk" data-ids="c17 c18"></ul>
+  </section>
+  <section class="cg-act" id="act5">
+    <div class="agh"><span class="n">V</span><h2 data-i18n-html="cg.h26">액트 5 — 할로우 툼</h2><span class="cnt">0/2</span></div>
+    <p data-i18n-html="cg.p24" class="alv">핵심 보상: 정신력 +40(총 100 완성) · 최대 생명력 +5%</p>
+    <p data-i18n-html="cg.p25" class="prose" style="margin-bottom:6px">1.0에서 인터루드가 사라지고 5·6막이 정식 캠페인으로 들어왔습니다. 정신력 마지막 +40이 이곳으로 옮겨졌습니다.</p>
+    <div class="cg-tips">
+      <p data-i18n-html="cg.p26" class="cg-tip"><b>보상 · 블라이트의 심장</b><small>할로우 툼에서 들어가는 선택 지역(지역 58)입니다. 1.0에서 인터루드(산 크리아르)의 +40이 여기로 옮겨졌으니 예전 목록을 따르지 마세요.</small></p>
+      <p data-i18n-html="cg.p27" class="cg-tip"><b>보상 · 보급 재개</b><small>시스턴에서 물레방아의 바퀴벌레 둥지를 부수고 엘위니안의 약병을 사용하면 최대 생명력 +5%를 받습니다.</small></p>
+    </div>
+    <ul class="cg-chk" data-ids="c19 c20"></ul>
+  </section>
+  <section class="cg-act" id="act6">
+    <div class="agh"><span class="n">VI</span><h2 data-i18n-html="cg.h27">액트 6 — 최종장</h2><span class="cnt">0/2</span></div>
+    <p data-i18n-html="cg.p28" class="alv">핵심 점검: 무기 세트 패시브 +2 · 엔드게임 진입 전 저항 점검</p>
+    <p data-i18n-html="cg.p29" class="prose" style="margin-bottom:6px">6막은 캠페인의 마지막 구간이자 엔드게임 전 최종 점검 구간입니다. 1.0.0c에서 최종 보스전 페이즈 간 플라스크 충전 문제가 수정됐습니다.</p>
+    <div class="cg-tips">
+      <p data-i18n-html="cg.p30" class="cg-tip"><b>보스 · 최종 보스 2·3페이즈</b><small>1.0.0c에서 3페이즈의 허상 피해와 페이즈 간 플라스크 충전 문제가 수정됐습니다. 3연타 슬램은 추적이 완화됐으니 옆으로 돌아 피하세요.</small></p>
+      <p data-i18n-html="cg.p31" class="cg-tip"><b>점검 · 엔드게임 직전</b><small>저항 75%, 주얼러 5홈, 놓친 영구 보상이 없는지 확인하고 맵으로 넘어가세요.</small></p>
+    </div>
+    <ul class="cg-chk" data-ids="c21 c22"></ul>
+  </section>
+  <section class="cg-act" id="always">
+    <div class="agh"><span class="n">∞</span><h2 data-i18n-html="cg.h28">캠페인 내내 — 규칙 여섯</h2><span class="cnt">0/6</span></div>
+    <p data-i18n-html="cg.p32" class="alv">레벨링 · 정신력 · 패시브 되돌리기 · 경험치 구간</p>
+    <p data-i18n-html="cg.p33" class="prose" style="margin-bottom:6px">액트와 상관없이 캠페인 내내 지켜야 하는 규칙입니다.</p>
+    <div class="cg-tips">
+      <p data-i18n-html="cg.p34" class="cg-tip"><b>경험치 · 지역 레벨 -3~-5</b><small>내 레벨이 지역 레벨보다 1~15레벨 구간에서 3, 16~31에서 4, 32 이상에서 5까지 높은 동안 경험치가 100%입니다. 그보다 높으면 크게 깎입니다.</small></p>
+      <p data-i18n-html="cg.p35" class="cg-tip"><b>아이템 필터</b><small>1.0은 아이템이 쏟아집니다. NeverSink 필터(캠페인은 Semi-Strict)를 쓰지 않으면 정작 주울 것이 안 보입니다.</small></p>
+    </div>
+    <ul class="cg-chk" data-ids="c23 c24 c25 c26 c27 c28"></ul>
+  </section>
+  <div class="rule"><span>LEVELING ROUTINE</span></div>
+  <h2 data-i18n-html="cg.h29" class="sec" id="routine">레벨링 루틴 — 막히기 전에 하는 다섯 가지</h2>
+  <ol class="steps">
+    <li data-i18n-html="cg.li1"><span class="node num">1</span><span class="txt"><b>레벨업하면 마을 상점부터</b><small>마을 상점은 레벨업할 때마다 품목이 새로고침됩니다. 무기 베이스는 6~10레벨마다 교체하세요.</small></span></li>
+    <li data-i18n-html="cg.li2"><span class="node num">2</span><span class="txt"><b>더 높은 레벨 미가공 젬으로 주력 스킬 레벨업</b><small>젬은 쓰면 크지 않습니다. 주얼러 오브(하급 3홈 → 상급 4홈 → 완전 5홈)는 주력 스킬 하나에 몰아줍니다.</small></span></li>
+    <li data-i18n-html="cg.li3"><span class="node num">3</span><span class="txt"><b>액트 보스를 잡으면 캐릭터 시트 열기</b><small>원소 저항 세 가지를 확인하세요. 음수는 절대 금지, 목표는 75%입니다.</small></span></li>
+    <li data-i18n-html="cg.li4"><span class="node num">4</span><span class="txt"><b>지도의 + 아이콘 확인</b><small>아직 안 받은 영구 보상입니다. 정신력·저항·생명력·패시브 포인트는 캐릭터마다 다시 챙겨야 합니다.</small></span></li>
+    <li data-i18n-html="cg.li5"><span class="node num">5</span><span class="txt"><b>막히면 무기 → 젬 → 저항 → 영구 보상 순서로</b><small>딜이 안 박히면 무기와 젬 레벨, 맞으면 녹으면 저항과 생명력을 먼저 봅니다. 자세한 진단은 액트 막힘 3분 진단 페이지에 있습니다.</small></span></li>
+  </ol>
+  <div class="linkgrid">
+    <a data-i18n-html="cg.a10" class="linkcard" href="./act-survival.html"><span class="ar">→</span><b>액트 막힘 3분 진단</b><small>무기·저항·젬·영구 보상을 순서대로 확인</small></a>
+    <a data-i18n-html="cg.a11" class="linkcard" href="./spirit-guide.html"><span class="ar">→</span><b>정신력 100 총정리</b><small>액트1 +30 · 액트3 +30 · 액트5 +40과 점유 비용</small></a>
+    <a data-i18n-html="cg.a12" class="linkcard" href="./ascendancy-trials.html"><span class="ar">→</span><b>전직(어센던시) 시험 8점</b><small>세케마 명예·유물과 혼돈 시련 페널티</small></a>
+    <a data-i18n-html="cg.a13" class="linkcard" href="./defense-calculator.html"><span class="ar">→</span><b>저항 · 방어력 계산기</b><small>액트 페널티를 반영한 유효 저항과 75%까지 부족분</small></a>
+  </div>
+
+  <div class="rule"><span>FAQ</span></div>
+  <h2 data-i18n-html="cg.h210" class="sec" id="faq">자주 묻는 질문</h2>
+  <details class="faq"><summary data-i18n-html="cg.summary1">진행률은 어디에 저장되나요?</summary><div class="a"><p data-i18n-html="cg.p36">브라우저 localStorage에 항목별로 저장되며, 홈의 생존 체크 탭과 같은 저장값을 씁니다. 서버로 보내지 않습니다.</p></div></details>
+  <details class="faq"><summary data-i18n-html="cg.summary2">영구 보상은 캐릭터마다 다시 받아야 하나요?</summary><div class="a"><p data-i18n-html="cg.p37">네. 정신력·저항·생명력·패시브 포인트는 캐릭터마다 다시 챙겨야 합니다. 분해 작업대 해금만 계정당 한 번입니다.</p></div></details>
+  <details class="faq"><summary data-i18n-html="cg.summary3">1.0에서 바뀐 위치가 있나요?</summary><div class="a"><p data-i18n-html="cg.p38">정신력 +40이 인터루드(산 크리아르)에서 액트5 블라이트의 심장으로 옮겨졌습니다. 5·6막 보스도 저항 페널티가 있지만 패치노트에 정확한 수치가 없어 캐릭터 시트로 확인해야 합니다.</p></div></details>
+  <details class="faq"><summary data-i18n-html="cg.summary4">체크가 풀리지 않게 하려면?</summary><div class="a"><p data-i18n-html="cg.p39">같은 브라우저·같은 주소에서 열면 유지됩니다. 시크릿 모드나 다른 기기에서는 새로 시작합니다.</p></div></details>
+  <details class="faq"><summary data-i18n-html="cg.summary5">이 데이터의 기준 패치는?</summary><div class="a"><p data-i18n-html="cg.p40">1.0.0c (Hotfix 5) · 2026-12-22 기준입니다. 보상 위치와 수칙은 GGG 1.0·1.0.0c 패치노트와 공개 가이드(poe2.mgn.gg, games.gg, outputlag, POE2GG, 인벤 정리글)를 교차 확인했습니다.</p></div></details>
+
+  <div hidden id="cg-tpl">
+    <span data-i18n-html="cg.c1t">리그는 '레이클라스트의 정복자들'에서 캐릭터 생성</span>
+    <span data-i18n-html="cg.c1r">스탠다드 아님</span>
+    <span data-i18n-html="cg.c1w">스탠다드는 리그 콘텐츠와 경제가 비어 있습니다. 시즌 보상도 리그에서만.</span>
+    <span data-i18n-html="cg.c2t">NeverSink 아이템 필터 적용 (캠페인은 Semi-Strict)</span>
+    <span data-i18n-html="cg.c2r">1.0.0 버전</span>
+    <span data-i18n-html="cg.c2w">1.0은 아이템이 쏟아집니다. 필터가 없으면 정작 주울 것이 안 보입니다. '매우 엄격' 이상은 레벨링에 필요한 베이스까지 숨깁니다.</span>
+    <span data-i18n-html="cg.c3t">주력 스킬 하나를 정하고 미가공 스킬 젬을 그 스킬로 깎기</span>
+    <span data-i18n-html="cg.c3r">스킬은 드롭되지 않음</span>
+    <span data-i18n-html="cg.c3w">미가공 젬을 우클릭해 원하는 스킬을 고릅니다. 초반엔 젬 레벨이 딜의 큰 부분입니다.</span>
+    <span data-i18n-html="cg.c4t">프레이쏜 의식 제단 4곳 → 연무 속의 왕</span>
+    <span data-i18n-html="cg.c4r">정신력 +30 · 미가공 정신력 젬</span>
+    <span data-i18n-html="cg.c4w">전령·소환수·지속 버프의 연료. 캠페인 전체 정신력 100의 첫 30.</span>
+    <span data-i18n-html="cg.c5t">클리어펠 썩은 무리 베이라</span>
+    <span data-i18n-html="cg.c5r">냉기 저항 +10% (영구)</span>
+    <span data-i18n-html="cg.c5w">1막 마지막 보스 지오너 백작이 냉기 피해입니다. 이 보상 + 사파이어 호신부로 대비.</span>
+    <span data-i18n-html="cg.c6t">사냥터 까마귀종 · 오검농지 우나의 류트</span>
+    <span data-i18n-html="cg.c6r">패시브 포인트 +2 씩</span>
+    <span data-i18n-html="cg.c6w">보스마다 '특화의 서'가 드롭됩니다. 우클릭해서 먹어야 실제로 적용됩니다.</span>
+    <span data-i18n-html="cg.c7t">오검저택 살아있는 의례 양초 덩어리</span>
+    <span data-i18n-html="cg.c7r">최대 생명력 +20 (영구)</span>
+    <span data-i18n-html="cg.c7w">1층 보스입니다. 생명력은 캠페인 내내 곧 생존률.</span>
+    <span data-i18n-html="cg.c8t">오검마을 렌리의 대장장이 도구</span>
+    <span data-i18n-html="cg.c8r">분해 작업대 해금</span>
+    <span data-i18n-html="cg.c8w">홈·품질이 붙은 장비를 분해해 숙련공의 오브·숫돌을 모읍니다. 계정당 한 번 해금.</span>
+    <span data-i18n-html="cg.c9t">발바라 처치 → 진 바리야 → 세케마의 시련</span>
+    <span data-i18n-html="cg.c9r">첫 전직(어센던시) 포인트</span>
+    <span data-i18n-html="cg.c9w">배반자의 통로에서 발바라를 잡고 시련(지역 22)으로. 액트3 '카오스의 시련'으로도 1·2차 전직이 열립니다.</span>
+    <span data-i18n-html="cg.c10t">데샤르의 첨탑 가루칸의 자매들</span>
+    <span data-i18n-html="cg.c10r">번개 저항 +10% (영구)</span>
+    <span data-i18n-html="cg.c10w">2막 마지막 보스 자만라가 번개 피해입니다. 보스 전에 반드시.</span>
+    <span data-i18n-html="cg.c11t">무기 베이스 교체 (레벨 6~10마다)</span>
+    <span data-i18n-html="cg.c11r">공격 빌드 딜의 대부분</span>
+    <span data-i18n-html="cg.c11w">1막 무기를 2막 후반까지 들고 가지 마세요. 마을 상점은 레벨업마다 새로고침됩니다. 주문 빌드는 '모든 ○○ 주문 스킬 레벨 +'를 찾습니다.</span>
+    <span data-i18n-html="cg.c12t">2막 보스 처치 후 원소 저항 -10% 확인</span>
+    <span data-i18n-html="cg.c12r">저항 페널티 시작</span>
+    <span data-i18n-html="cg.c12w">액트 보스를 잡을 때마다 원소 저항이 깎입니다(2막 -10 · 3막 -20 · 4막 -30). 캐릭터 시트를 확인하세요.</span>
+    <span data-i18n-html="cg.c13t">아자크 습지대 의식지역 이그나그두크</span>
+    <span data-i18n-html="cg.c13r">정신력 +30 (가장 많이 놓침)</span>
+    <span data-i18n-html="cg.c13w">의식 제단 지역을 지나치면 그냥 지나갑니다. 지도에 + 아이콘이 뜨면 들어가세요.</span>
+    <span data-i18n-html="cg.c14t">지과니의 기계실 검은턱(Blackjaw)</span>
+    <span data-i18n-html="cg.c14r">화염 저항 +10% (영구)</span>
+    <span data-i18n-html="cg.c14w">세 번째 원소 저항 보상. 이걸로 냉기·번개·화염 +10%가 모두 모입니다.</span>
+    <span data-i18n-html="cg.c15t">'카오스의 시련' 퀘스트 → 두 번째 전직</span>
+    <span data-i18n-html="cg.c15r">전직 2차 포인트</span>
+    <span data-i18n-html="cg.c15w">키메랄 각인 얼티메이텀(레벨 38). 세케마의 시련을 이미 했다면 여기서 2차가 열립니다.</span>
+    <span data-i18n-html="cg.c16t">아자크 습지대 중앙 의식방에서 레벨 올리기</span>
+    <span data-i18n-html="cg.c16r">렙업 사냥터</span>
+    <span data-i18n-html="cg.c16w">보스 앞에서 레벨이 모자라면 체크포인트 부활로 몇 분 사냥합니다.</span>
+    <span data-i18n-html="cg.c17t">패시브는 피해 노드, 생명력·저항은 장비로</span>
+    <span data-i18n-html="cg.c17r">레벨 40~50까지</span>
+    <span data-i18n-html="cg.c17w">초반 방어 노드는 효율이 낮습니다. 1.0에서 초반 치명타 확률 노드도 거의 사라졌으니 캠페인에선 노리지 마세요.</span>
+    <span data-i18n-html="cg.c18t">주얼러 오브는 주력 스킬에</span>
+    <span data-i18n-html="cg.c18r">하급 3홈 → 상급 4홈 → 완전 5홈</span>
+    <span data-i18n-html="cg.c18w">보조 젬을 여러 스킬에 나눠 꽂기보다 주력 하나에 몰아주는 쪽이 셉니다.</span>
+    <span data-i18n-html="cg.c19t">액트5 블라이트의 심장 (Heart of the Blight)</span>
+    <span data-i18n-html="cg.c19r">정신력 +40 → 총 100 완성</span>
+    <span data-i18n-html="cg.c19w">1.0에서 인터루드(산 크리아르)의 +40이 여기로 옮겨졌습니다. 예전 목록은 틀린 위치를 알려줍니다. 할로우 툼에서 들어가는 선택 지역(지역 58).</span>
+    <span data-i18n-html="cg.c20t">액트5 시스턴 '보급 재개' → 최대 생명력 +5%</span>
+    <span data-i18n-html="cg.c20r">영구 생명력</span>
+    <span data-i18n-html="cg.c20w">물레방아의 바퀴벌레 둥지를 부수고 엘위니안의 약병을 사용합니다.</span>
+    <span data-i18n-html="cg.c21t">오리아나의 꿈 · 야수 처치 후 '특화의 서' 우클릭</span>
+    <span data-i18n-html="cg.c21r">무기 세트 패시브 +2 씩</span>
+    <span data-i18n-html="cg.c21w">가방에 들어온 책을 우클릭해야 적용됩니다. 엔드게임 전에 반드시 확인.</span>
+    <span data-i18n-html="cg.c22t">엔드게임 전 저항 75% 점검</span>
+    <span data-i18n-html="cg.c22r">원소 3종</span>
+    <span data-i18n-html="cg.c22w">액트 보스마다 깎인 저항이 누적됩니다. 5·6막 페널티는 패치노트에 수치가 없으니 캐릭터 시트로 직접 확인하세요.</span>
+    <span data-i18n-html="cg.c23t">미가공 젬으로 주력 스킬 레벨업</span>
+    <span data-i18n-html="cg.c23r">젬은 쓰면 크지 않음</span>
+    <span data-i18n-html="cg.c23w">더 높은 레벨 미가공 젬을 먹여야 오릅니다. 액트 1 젬을 액트 3까지 들고 다니는 게 가장 흔한 실수.</span>
+    <span data-i18n-html="cg.c24t">정신력 젬은 스킬창(G)에서 점유 아이콘을 눌러 켜기</span>
+    <span data-i18n-html="cg.c24r">넣기만 하면 안 켜짐</span>
+    <span data-i18n-html="cg.c24w">전령·지속 버프는 슬롯에 넣은 뒤 아이콘을 눌러야 정신력을 점유하고 켜집니다.</span>
+    <span data-i18n-html="cg.c25t">패시브 오착은 두건 쓴 자에게 골드로 되돌리기</span>
+    <span data-i18n-html="cg.c25r">1.0 · 캐릭터당 자유</span>
+    <span data-i18n-html="cg.c25w">1칸씩 되돌릴 수 있습니다. 캐릭터를 새로 키울 필요가 없습니다.</span>
+    <span data-i18n-html="cg.c26t">미가공 젬 재선택도 두건 쓴 자에게 (1.0 신규)</span>
+    <span data-i18n-html="cg.c26r">골드 소액</span>
+    <span data-i18n-html="cg.c26w">1.0에서 젬을 되돌려 다시 고를 수 있게 됐습니다. 초반 실험 부담이 줄었습니다.</span>
+    <span data-i18n-html="cg.c27t">질주 중 피격 주의 — 몹 무리 앞에서 공격 한 번</span>
+    <span data-i18n-html="cg.c27r">3초 다운</span>
+    <span data-i18n-html="cg.c27w">달리는 중 한 대 맞으면 넘어져 죽기 쉽습니다. 무리에 가까워지면 공격으로 질주를 끊으세요.</span>
+    <span data-i18n-html="cg.c28t">지역 레벨 -3~-5 안에서 사냥</span>
+    <span data-i18n-html="cg.c28r">경험치 100% 구간</span>
+    <span data-i18n-html="cg.c28w">1~15레벨 -3, 16~31 -4, 32+ -5까지 100%. 2레벨만 넘어도 크게 깎입니다.</span>
+  </div>
+
+  <script>
+  (function(){
+    function T(k){ return (window.POE2 && POE2.t) ? POE2.t(k) : k; }
+    function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+    function render(){
+      document.querySelectorAll("ul.cg-chk").forEach(function(ul){
+        var ids=(ul.getAttribute("data-ids")||"").split(" ");
+        ul.innerHTML=ids.map(function(id){
+          var k="poe2.check."+id;
+          return '<li><label class="ci"><input type="checkbox" data-k="'+k+'"'+(lsGet(k)?' checked':'')+'><span class="bx"></span><span class="tx"><b>'+T("cg."+id+"t")+'</b><em>'+T("cg."+id+"r")+'</em><small>'+T("cg."+id+"w")+'</small></span></label></li>';
+        }).join("");
+      });
+      refresh();
+    }
+    function refresh(){
+      var total=0, done=0;
+      document.querySelectorAll("ul.cg-chk input[type=checkbox]").forEach(function(i){ total++; if(i.checked) done++; });
+      document.querySelectorAll("section.cg-act").forEach(function(sec){
+        var ins=sec.querySelectorAll("input[type=checkbox]"), c=0;
+        ins.forEach(function(i){ if(i.checked) c++; });
+        var lbl=sec.querySelector(".cnt"); if(lbl) lbl.textContent=c+"/"+ins.length;
+      });
+      var fill=document.getElementById("cg-fill"), num=document.getElementById("cg-num");
+      if(fill) fill.style.width=(total?Math.round(done/total*100):0)+"%";
+      if(num) num.textContent=done+" / "+total;
+    }
+    document.addEventListener("change",function(e){
+      var inp=e.target; if(!inp||inp.type!=="checkbox"||!inp.getAttribute("data-k")) return;
+      try{ if(inp.checked) localStorage.setItem(inp.getAttribute("data-k"),"1"); else localStorage.removeItem(inp.getAttribute("data-k")); }catch(err){}
+      refresh();
+    });
+    document.addEventListener("click",function(e){
+      var b=e.target&&e.target.closest?e.target.closest("#cg-reset"):null; if(!b) return;
+      document.querySelectorAll("ul.cg-chk input[type=checkbox]").forEach(function(i){ i.checked=false; try{ localStorage.removeItem(i.getAttribute("data-k")); }catch(err){} });
+      refresh();
+    });
+    function boot(){ render(); if(window.POE2 && POE2.onChange) POE2.onChange(function(){ render(); }); }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  })();
+  </script>
+<footer>
+  <div class="wrap">
+    <nav class="pages" aria-label="사이트 페이지" data-i18n-aria="nav.footAria">
+      <a href="./index.html" data-i18n="nav.home">홈 · 30초 추천</a>
+      <a href="./starter-builds.html" data-i18n="nav.builds">스타터 티어</a>
+      <a href="./campaign-guide.html" data-i18n="nav.campaign">캠페인 공략</a>
+      <a href="./uniques-db.html" data-i18n="nav.uniques">유니크 DB</a>
+      <a href="./ascendancy-trials.html" data-i18n="nav.trials">전직 시험</a>
+      <a href="./spirit-guide.html" data-i18n="nav.spirit">정신력 100</a>
+      <a href="./act-survival.html" data-i18n="nav.act">액트 막힘</a>
+      <a href="./currency-crafting.html" data-i18n="nav.currency">화폐 가이드</a>
+      <a href="./defense-calculator.html" data-i18n="nav.defense">저항 계산기</a>
+      <a href="./pob-compare.html" data-i18n="nav.pob">빌드 비교</a>
+      <a href="./about.html" data-i18n="nav.about">소개</a>
+      <a href="./privacy.html" data-i18n="nav.privacy">개인정보처리방침</a>
+    </nav>
+    <h4>SOURCES</h4>
+    <div class="links">
+      <a href="https://poe2.mgn.gg/1-0-patch-notes" target="_blank" rel="noopener nofollow" data-i18n="campaign-guide.src1">1.0 패치노트 요약</a>
+      <a href="https://games.gg/path-of-exile-2/guides/path-of-exile-2-permanent-buffs/" target="_blank" rel="noopener nofollow" data-i18n="campaign-guide.src2">영구 버프 목록</a>
+      <a href="https://outputlag.com/guides/path-of-exile-2-1-0-campaign-acts-zones-bosses/" target="_blank" rel="noopener nofollow" data-i18n="campaign-guide.src3">1.0 캠페인 보스·지역</a>
+      <a href="https://poe2dex.com/acts" target="_blank" rel="noopener nofollow" data-i18n="campaign-guide.src4">Acts 1–6 보상 추적 (PoE2Dex)</a>
+      <a href="https://poe2box.com/guides/en-act1-6-permanent-buffs.html" target="_blank" rel="noopener nofollow" data-i18n="campaign-guide.src5">Act 1–6 permanent buffs (PoE2Box)</a>
+      <a href="https://poe2source.com/poe2/run-mode" target="_blank" rel="noopener nofollow" data-i18n="campaign-guide.src6">캠페인 체크리스트 (PoE Source)</a>
+    </div>
+    <p data-i18n="campaign-guide.foot">데이터 기준: 패치 1.0.0c (Hotfix 5) · 2026-12-22. 보상 위치·수칙은 GGG 1.0·1.0.0c 패치노트와 공개 가이드(poe2.mgn.gg, games.gg, outputlag, poe2dex, poe2box, 인벤 정리글)를 교차 확인했습니다. 5·6막 저항 페널티 수치는 패치노트에 없어 캐릭터 시트로 직접 확인하는 것이 정확합니다.</p>
+    <p class="sig" data-i18n="foot.sig">엑자일의 정복자들 리그 · 첫 캐릭터를 위한 카드</p>
+  </div>
+</footer>
+</body>
+</html>
