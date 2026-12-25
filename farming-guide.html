@@ -33,6 +33,7 @@
 <meta property="og:title" content="POE2 1.0 한국식 쌀먹 가이드 — 화폐 파밍 루트 12종·순수익 계산기 | POE2 입문 나침반">
 <meta property="og:description" content="패스 오브 엑자일 2 1.0(1.0.1) 화폐 파밍 가이드. 대탐험·심연·의식·환영·균열·보스 러시·시련·크래프팅·플리핑 등 자본별 파밍 루트 12종, 시간당 순수익·ROI·손익분기 계산기와 런 기록, 거래소 골드 수수료와 가격·정산 팁, 흔한 함정 5가지.">
 <meta property="og:url" content="https://poe2-compass.pages.dev/farming-guide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "쌀먹이 현금 거래(RMT)인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 이 페이지에서 쌀먹은 인게임 화폐(오브·징조·촉매 등)를 효율적으로 파밍·거래해 게임 안에서 부를 쌓는 일을 말합니다. 현금 거래·대리·계정 공유는 약관 위반으로 계정 정지 대상이라 다루지 않습니다."}}, {"@type": "Question", "name": "무자본·입문이 가장 먼저 할 것은?", "acceptedAnswer": {"@type": "Answer", "text": "T15 경로석을 굴릴 수 있게 되는 즉시 대탐험 화폐 상자 연금술 파밍(01번)이 가장 간단합니다. 서판도 없고, 위험한 잔류물을 건너뛰면 아무 빌드나 할 수 있습니다. 그 전에는 저티어 지도로 아틀라스 진행과 장비를 먼저 챙깁니다."}}, {"@type": "Question", "name": "1.0에서 지금 제일 좋은 파밍은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "12월 셋째 주 기준 Maxroll(12-17)과 Kami Labs(12-20) 둘 다 대탐험 화폐 상자를 S로, 심연을 A로 봤습니다. 균열·의식·보스 러시는 빌드와 투자금에 따라 평가가 갈립니다. 내 빌드가 안정적으로 도는지가 등급보다 중요합니다."}}, {"@type": "Question", "name": "1 Divine은 Exalted 몇 개인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2026-12-25 기준 약 309~319 Exalted입니다(Exile Radar 319 · poe2scout 318.9 · poe2economy 309.4, 12-24 22:00~12-25 01:00 UTC). 리그 초반 25 Ex에서 며칠 만에 300 Ex까지 올랐고, 최근 7일 사이 최저 243·최고 346 Ex를 오갔습니다. 계산기의 환율을 직접 바꿔 쓰세요."}}, {"@type": "Question", "name": "창작자 수치(시간당 몇 Div)를 믿어도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "그 사람의 장비·빌드·시세·운이 반영된 개인 기록이거나 추정입니다. 보장이 아니고, 시세가 바뀌면 금방 어긋납니다. 이 페이지도 수치를 등급·범위·기준일·주장으로만 표기했으니, 내 런 로그로 직접 확인하는 쪽이 정확합니다."}}, {"@type": "Question", "name": "골드가 부족한데 어떻게 모으나요?", "acceptedAnswer": {"@type": "Answer", "text": "1.0.0c에서 엔드게임 병력 비용이 절반으로 줄었고, 1.0.1에서 지휘관으로 지도 실행 시 필요·소모되는 전력이 더 줄었습니다. '지도 내 골드 획득 증가' 서판, 정복자 임무 종료 보상, 성 보물 창고, 활주로(캐스트어웨이) 유니크 맵이 골드 수급처입니다. 아이템 희귀도가 높으면 골드로 바뀌는 비율이 낮아지니 골드가 목표면 희귀도를 낮추세요."}}]}</script>
 <script src="./assets/i18n/farming-guide.js" defer></script>
 <script src="./assets/lang.js" defer></script>
 </head>
@@ -72,6 +73,9 @@
         <a href="./act-survival.html" data-nav="act-survival" data-i18n="nav.act">액트 막힘</a>
         <a href="./currency-crafting.html" data-nav="currency-crafting" data-i18n="nav.currency">화폐 가이드</a>
         <a href="./farming-guide.html" data-nav="farming-guide" aria-current="page" data-i18n="nav.farming">쌀먹 가이드</a>
+        <a href="./endgame-progression.html" data-nav="endgame-progression" data-i18n="nav.endgame">엔드게임 가이드</a>
+        <a href="./build-mechanics-guide.html" data-nav="build-mechanics-guide" data-i18n="nav.mechanics">메커니즘 해설</a>
+        <a href="./beginner-mistakes.html" data-nav="beginner-mistakes" data-i18n="nav.mistakes">입문 실수 15</a>
       </div>
     </details>
     <details class="nav-more"><summary data-i18n="nav.tools">도구</summary>
@@ -554,8 +558,17 @@
     <li class="fg-trap" data-i18n-html="fg.trap5"><span class="fg-tnum num">05</span><b>계산 없는 감과 런 로그 없는 반복</b><p>투자비·수수료를 빼지 않은 번 돈은 수익이 아닙니다. 같은 지도를 돌 때마다 위 계산기로 10판 기록을 남기고, 시간당 순수익과 손익분기를 비교하세요. 손익분기 아래인 파밍을 계속 돌고 있다면 콘텐츠를 바꾸거나 빌드를 먼저 올려야 합니다.</p></li>
   </ol>
 
-  <div class="rule"><span>FAQ</span></div>
-  <h2 data-i18n-html="fg.h25" class="sec" id="faq">자주 묻는 질문</h2>
+    <div class="rule"><span>WORKED EXAMPLE</span></div>
+  <h2 data-i18n-html="fg.h25" class="sec" id="example">예시 — 계산기 기본값 한 판을 읽는 법</h2>
+  <div class="prose">
+    <p data-i18n-html="fg.p3"><b>입력</b> — 계산기 기본값은 투자 50 Ex, 총 획득 가치 600 Ex(2 Div), 수수료·기타 10 Ex, 소요 시간 30분, 환율 300 Ex입니다. 결과는 순수익 540 Ex(≈1.8 Div), 시간당 1,080 Ex/h(≈3.6 Div/h), ROI 900%, 손익분기 획득액 60 Ex입니다.</p>
+    <p data-i18n-html="fg.p4"><b>읽는 법</b> — 손익분기 60 Ex는 투자 50 Ex와 기타 10 Ex를 회수하는 데 필요한 획득액입니다. 한 판에서 60 Ex 이상을 건졌다면 남는 판입니다. 시간당 1,080 Ex/h가 목표보다 낮다면 판당 수익보다 소요 시간이 긴 경우가 많으니, 하이드아웃 정리 시간을 줄이거나 판을 짧게 끊어 보세요.</p>
+    <p data-i18n-html="fg.p5"><b>비교 예시</b> — 같은 30분이라도 서판·경로석값을 투자에 넣지 않으면 수익이 실제보다 좋아 보입니다. 01번 대탐험 화폐 상자처럼 서판 없이 도는 루트는 투자란이 작고, 10번 8옵션 타락 대탐험처럼 서판 하나에 디바인 1~3개가 드는 루트는 투자란이 큽니다. 두 루트를 같은 조건에서 비교하려면 ‘회당 투자 비용’에 서판·경로석·바알 오브 값을 모두 넣으세요.</p>
+    <p data-i18n-html="fg.p6"><b>기록 습관</b> — 같은 루트를 10판 기록하면 평균 시간당 순수익이 나옵니다. 3판 이하의 결과는 운에 크게 흔들리니, 기록을 보고 서판 투자를 늘리거나 루트를 바꾸세요. 저장된 기록은 이 브라우저에만 최대 20건 남습니다.</p>
+  </div>
+
+<div class="rule"><span>FAQ</span></div>
+  <h2 data-i18n-html="fg.h26" class="sec" id="faq">자주 묻는 질문</h2>
   <details class="faq"><summary data-i18n="fg.faq1q">쌀먹이 현금 거래(RMT)인가요?</summary><div class="a" data-i18n-html="fg.faq1a">아니요. 이 페이지에서 쌀먹은 인게임 화폐(오브·징조·촉매 등)를 효율적으로 파밍·거래해 게임 안에서 부를 쌓는 일을 말합니다. 현금 거래·대리·계정 공유는 약관 위반으로 계정 정지 대상이라 다루지 않습니다.</div></details>
   <details class="faq"><summary data-i18n="fg.faq2q">무자본·입문이 가장 먼저 할 것은?</summary><div class="a" data-i18n-html="fg.faq2a">T15 경로석을 굴릴 수 있게 되는 즉시 대탐험 화폐 상자 연금술 파밍(01번)이 가장 간단합니다. 서판도 없고, 위험한 잔류물을 건너뛰면 아무 빌드나 할 수 있습니다. 그 전에는 저티어 지도로 아틀라스 진행과 장비를 먼저 챙깁니다.</div></details>
   <details class="faq"><summary data-i18n="fg.faq3q">1.0에서 지금 제일 좋은 파밍은 무엇인가요?</summary><div class="a" data-i18n-html="fg.faq3a">12월 셋째 주 기준 Maxroll(12-17)과 Kami Labs(12-20) 둘 다 대탐험 화폐 상자를 S로, 심연을 A로 봤습니다. 균열·의식·보스 러시는 빌드와 투자금에 따라 평가가 갈립니다. 내 빌드가 안정적으로 도는지가 등급보다 중요합니다.</div></details>
@@ -842,6 +855,9 @@
       <a href="./act-survival.html" data-i18n="nav.act">액트 막힘</a>
       <a href="./currency-crafting.html" data-i18n="nav.currency">화폐 가이드</a>
       <a href="./farming-guide.html" data-i18n="nav.farming">쌀먹 가이드</a>
+      <a href="./endgame-progression.html" data-i18n="nav.endgame">엔드게임 가이드</a>
+      <a href="./build-mechanics-guide.html" data-i18n="nav.mechanics">메커니즘 해설</a>
+      <a href="./beginner-mistakes.html" data-i18n="nav.mistakes">입문 실수 15</a>
       <a href="./defense-calculator.html" data-i18n="nav.defense">저항 계산기</a>
       <a href="./pob-compare.html" data-i18n="nav.pob">빌드 비교</a>
       <a href="./about.html" data-i18n="nav.about">소개</a>

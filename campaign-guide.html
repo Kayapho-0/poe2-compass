@@ -10,12 +10,12 @@
 <meta name="google-site-verification" content="Y326fFnNPCX1C-b8WJOAD9W-u5FisNqVxiM7HN39fFc" />
 <meta name="google-adsense-account" content="ca-pub-8540178118395444">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8540178118395444" crossorigin="anonymous"></script>
-<link rel="canonical" href="https://poe2-compass.pages.dev/campaign-guide.html">
-<link rel="alternate" hreflang="ko" href="https://poe2-compass.pages.dev/campaign-guide.html?lang=ko">
-<link rel="alternate" hreflang="en" href="https://poe2-compass.pages.dev/campaign-guide.html?lang=en">
-<link rel="alternate" hreflang="ja" href="https://poe2-compass.pages.dev/campaign-guide.html?lang=ja">
-<link rel="alternate" hreflang="zh-Hans" href="https://poe2-compass.pages.dev/campaign-guide.html?lang=zh">
-<link rel="alternate" hreflang="x-default" href="https://poe2-compass.pages.dev/campaign-guide.html">
+<link rel="canonical" href="https://poe2-compass.pages.dev/campaign-guide">
+<link rel="alternate" hreflang="ko" href="https://poe2-compass.pages.dev/campaign-guide?lang=ko">
+<link rel="alternate" hreflang="en" href="https://poe2-compass.pages.dev/campaign-guide?lang=en">
+<link rel="alternate" hreflang="ja" href="https://poe2-compass.pages.dev/campaign-guide?lang=ja">
+<link rel="alternate" hreflang="zh-Hans" href="https://poe2-compass.pages.dev/campaign-guide?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://poe2-compass.pages.dev/campaign-guide">
 <link rel="stylesheet" href="./assets/site.css">
 <meta property="og:image" content="https://poe2-compass.pages.dev/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -32,7 +32,8 @@
 <meta property="og:site_name" content="POE2 입문 나침반">
 <meta property="og:title" content="POE2 캠페인 공략 1~6막 — 영구 보상 체크리스트와 보스 팁 | POE2 입문 나침반">
 <meta property="og:description" content="패스 오브 엑자일 2 1.0 캠페인 1~6막 공략. 액트별 영구 보상(정신력·저항·생명력·패시브) 체크리스트와 진행률 저장, 보스 공략 팁, 레벨링 루틴, 지역 레벨 경험치 구간을 정리했습니다.">
-<meta property="og:url" content="https://poe2-compass.pages.dev/campaign-guide.html">
+<meta property="og:url" content="https://poe2-compass.pages.dev/campaign-guide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "진행률은 어디에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "브라우저 localStorage에 항목별로 저장되며, 홈의 생존 체크 탭과 같은 저장값을 씁니다. 서버로 보내지 않습니다."}}, {"@type": "Question", "name": "영구 보상은 캐릭터마다 다시 받아야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 정신력·저항·생명력·패시브 포인트는 캐릭터마다 다시 챙겨야 합니다. 분해 작업대 해금만 계정당 한 번입니다."}}, {"@type": "Question", "name": "1.0에서 바뀐 위치가 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "정신력 +40이 인터루드(산 크리아르)에서 액트5 블라이트의 심장으로 옮겨졌습니다. 5·6막 보스도 저항 페널티가 있지만 패치노트에 정확한 수치가 없어 캐릭터 시트로 확인해야 합니다."}}, {"@type": "Question", "name": "체크가 풀리지 않게 하려면?", "acceptedAnswer": {"@type": "Answer", "text": "같은 브라우저·같은 주소에서 열면 유지됩니다. 시크릿 모드나 다른 기기에서는 새로 시작합니다."}}, {"@type": "Question", "name": "이 데이터의 기준 패치는?", "acceptedAnswer": {"@type": "Answer", "text": "1.0.1 (Hotfix 5) · 2026-12-25 기준입니다. 보상 위치와 수칙은 GGG 1.0·1.0.0c·1.0.1 패치노트와 공개 가이드(poe2.mgn.gg, games.gg, outputlag, POE2GG, 인벤 정리글)를 교차 확인했습니다. 1.0.1은 액트 캠페인 보상 위치를 바꾸지 않았습니다."}}]}</script>
 <script src="./assets/i18n/campaign-guide.js" defer></script>
 <script src="./assets/lang.js" defer></script>
 </head>
@@ -72,6 +73,9 @@
         <a href="./act-survival.html" data-nav="act-survival" data-i18n="nav.act">액트 막힘</a>
         <a href="./currency-crafting.html" data-nav="currency-crafting" data-i18n="nav.currency">화폐 가이드</a>
         <a href="./farming-guide.html" data-nav="farming-guide" data-i18n="nav.farming">쌀먹 가이드</a>
+        <a href="./endgame-progression.html" data-nav="endgame-progression" data-i18n="nav.endgame">엔드게임 가이드</a>
+        <a href="./build-mechanics-guide.html" data-nav="build-mechanics-guide" data-i18n="nav.mechanics">메커니즘 해설</a>
+        <a href="./beginner-mistakes.html" data-nav="beginner-mistakes" data-i18n="nav.mistakes">입문 실수 15</a>
       </div>
     </details>
     <details class="nav-more"><summary data-i18n="nav.tools">도구</summary>
@@ -195,7 +199,16 @@
     <li data-i18n-html="cg.li4"><span class="node num">4</span><span class="txt"><b>지도의 + 아이콘 확인</b><small>아직 안 받은 영구 보상입니다. 정신력·저항·생명력·패시브 포인트는 캐릭터마다 다시 챙겨야 합니다.</small></span></li>
     <li data-i18n-html="cg.li5"><span class="node num">5</span><span class="txt"><b>막히면 무기 → 젬 → 저항 → 영구 보상 순서로</b><small>딜이 안 박히면 무기와 젬 레벨, 맞으면 녹으면 저항과 생명력을 먼저 봅니다. 자세한 진단은 액트 막힘 3분 진단 페이지에 있습니다.</small></span></li>
   </ol>
-  <div class="linkgrid">
+    <div class="rule"><span>WORKED EXAMPLE</span></div>
+  <h2 data-i18n-html="cg.h210" class="sec" id="example">예시 — 액트 3에서 막힌 캐릭터를 3분에 진단</h2>
+  <div class="prose">
+    <p data-i18n-html="cg.p36"><b>상황</b> — 액트 3 지과니 직전, 번개 저항 28%(괄호 58%), 화염 35%(괄호 65%), 냉기 50%(괄호 80%), 주력 스킬 젬 레벨 9, 무기는 액트 1 석궁, 정신력 30. 지도에 + 아이콘이 두 개 남아 있습니다.</p>
+    <p data-i18n-html="cg.p37"><b>순서</b> — ① 무기: 베이스가 지역 레벨보다 한참 뒤처졌으므로 마을 상점에서 최신 석궁으로 교체합니다. ② 저항: 액트 3 누적 -20% 기준으로 번개는 37%p, 화염은 30%p가 부족합니다. Storm·Desert 룬과 에센스로 먼저 채웁니다. ③ 젬: 더 높은 레벨 미가공 젬으로 주력 스킬을 올립니다. ④ 영구 보상: 지도의 + 아이콘을 따라 이그나그두크(+30 정신력)와 검은턱(화염 저항 +10%)을 챙깁니다.</p>
+    <p data-i18n-html="cg.p38"><b>결과를 예상해 보기</b> — 정신력이 60이 되면 30짜리 전령을 하나 더 켤 수 있고, 화염 저항 보상 +10%를 받으면 화염 저항의 괄호 합계가 75%가 되어 부족분이 30%p에서 20%p로 줄어듭니다. 네 가지를 다 하면 같은 장비로 액트 4를 넘길 수 있게 됩니다.</p>
+    <p data-i18n-html="cg.p39"><b>체크리스트로 쓰기</b> — 이 페이지의 영구 보상 28항목과 홈의 생존 체크 탭은 같은 저장값을 씁니다. 놓친 보상은 액트별 칸을 비워 두고 다음에 이어 받으세요.</p>
+  </div>
+
+<div class="linkgrid">
     <a data-i18n-html="cg.a10" class="linkcard" href="./act-survival.html"><span class="ar">→</span><b>액트 막힘 3분 진단</b><small>무기·저항·젬·영구 보상을 순서대로 확인</small></a>
     <a data-i18n-html="cg.a11" class="linkcard" href="./spirit-guide.html"><span class="ar">→</span><b>정신력 100 총정리</b><small>액트1 +30 · 액트3 +30 · 액트5 +40과 점유 비용</small></a>
     <a data-i18n-html="cg.a12" class="linkcard" href="./ascendancy-trials.html"><span class="ar">→</span><b>전직(어센던시) 시험 8점</b><small>세케마 명예·유물과 혼돈 시련 페널티</small></a>
@@ -203,12 +216,12 @@
   </div>
 
   <div class="rule"><span>FAQ</span></div>
-  <h2 data-i18n-html="cg.h210" class="sec" id="faq">자주 묻는 질문</h2>
-  <details class="faq"><summary data-i18n-html="cg.summary1">진행률은 어디에 저장되나요?</summary><div class="a"><p data-i18n-html="cg.p36">브라우저 localStorage에 항목별로 저장되며, 홈의 생존 체크 탭과 같은 저장값을 씁니다. 서버로 보내지 않습니다.</p></div></details>
-  <details class="faq"><summary data-i18n-html="cg.summary2">영구 보상은 캐릭터마다 다시 받아야 하나요?</summary><div class="a"><p data-i18n-html="cg.p37">네. 정신력·저항·생명력·패시브 포인트는 캐릭터마다 다시 챙겨야 합니다. 분해 작업대 해금만 계정당 한 번입니다.</p></div></details>
-  <details class="faq"><summary data-i18n-html="cg.summary3">1.0에서 바뀐 위치가 있나요?</summary><div class="a"><p data-i18n-html="cg.p38">정신력 +40이 인터루드(산 크리아르)에서 액트5 블라이트의 심장으로 옮겨졌습니다. 5·6막 보스도 저항 페널티가 있지만 패치노트에 정확한 수치가 없어 캐릭터 시트로 확인해야 합니다.</p></div></details>
-  <details class="faq"><summary data-i18n-html="cg.summary4">체크가 풀리지 않게 하려면?</summary><div class="a"><p data-i18n-html="cg.p39">같은 브라우저·같은 주소에서 열면 유지됩니다. 시크릿 모드나 다른 기기에서는 새로 시작합니다.</p></div></details>
-  <details class="faq"><summary data-i18n-html="cg.summary5">이 데이터의 기준 패치는?</summary><div class="a"><p data-i18n-html="cg.p40">1.0.1 (Hotfix 5) · 2026-12-25 기준입니다. 보상 위치와 수칙은 GGG 1.0·1.0.0c·1.0.1 패치노트와 공개 가이드(poe2.mgn.gg, games.gg, outputlag, POE2GG, 인벤 정리글)를 교차 확인했습니다. 1.0.1은 액트 캠페인 보상 위치를 바꾸지 않았습니다.</p></div></details>
+  <h2 data-i18n-html="cg.h211" class="sec" id="faq">자주 묻는 질문</h2>
+  <details class="faq"><summary data-i18n-html="cg.summary1">진행률은 어디에 저장되나요?</summary><div class="a"><p data-i18n-html="cg.p40">브라우저 localStorage에 항목별로 저장되며, 홈의 생존 체크 탭과 같은 저장값을 씁니다. 서버로 보내지 않습니다.</p></div></details>
+  <details class="faq"><summary data-i18n-html="cg.summary2">영구 보상은 캐릭터마다 다시 받아야 하나요?</summary><div class="a"><p data-i18n-html="cg.p41">네. 정신력·저항·생명력·패시브 포인트는 캐릭터마다 다시 챙겨야 합니다. 분해 작업대 해금만 계정당 한 번입니다.</p></div></details>
+  <details class="faq"><summary data-i18n-html="cg.summary3">1.0에서 바뀐 위치가 있나요?</summary><div class="a"><p data-i18n-html="cg.p42">정신력 +40이 인터루드(산 크리아르)에서 액트5 블라이트의 심장으로 옮겨졌습니다. 5·6막 보스도 저항 페널티가 있지만 패치노트에 정확한 수치가 없어 캐릭터 시트로 확인해야 합니다.</p></div></details>
+  <details class="faq"><summary data-i18n-html="cg.summary4">체크가 풀리지 않게 하려면?</summary><div class="a"><p data-i18n-html="cg.p43">같은 브라우저·같은 주소에서 열면 유지됩니다. 시크릿 모드나 다른 기기에서는 새로 시작합니다.</p></div></details>
+  <details class="faq"><summary data-i18n-html="cg.summary5">이 데이터의 기준 패치는?</summary><div class="a"><p data-i18n-html="cg.p44">1.0.1 (Hotfix 5) · 2026-12-25 기준입니다. 보상 위치와 수칙은 GGG 1.0·1.0.0c·1.0.1 패치노트와 공개 가이드(poe2.mgn.gg, games.gg, outputlag, POE2GG, 인벤 정리글)를 교차 확인했습니다. 1.0.1은 액트 캠페인 보상 위치를 바꾸지 않았습니다.</p></div></details>
 
   <div hidden id="cg-tpl">
     <span data-i18n-html="cg.c1t">리그는 '레이클라스트의 정복자들'에서 캐릭터 생성</span>
@@ -349,6 +362,9 @@
       <a href="./act-survival.html" data-i18n="nav.act">액트 막힘</a>
       <a href="./currency-crafting.html" data-i18n="nav.currency">화폐 가이드</a>
       <a href="./farming-guide.html" data-i18n="nav.farming">쌀먹 가이드</a>
+      <a href="./endgame-progression.html" data-i18n="nav.endgame">엔드게임 가이드</a>
+      <a href="./build-mechanics-guide.html" data-i18n="nav.mechanics">메커니즘 해설</a>
+      <a href="./beginner-mistakes.html" data-i18n="nav.mistakes">입문 실수 15</a>
       <a href="./defense-calculator.html" data-i18n="nav.defense">저항 계산기</a>
       <a href="./pob-compare.html" data-i18n="nav.pob">빌드 비교</a>
       <a href="./about.html" data-i18n="nav.about">소개</a>

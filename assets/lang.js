@@ -75,7 +75,7 @@
     set('meta[property="og:description"]', 'content', desc);
     set('meta[name="twitter:description"]', 'content', desc);
     set('meta[property="og:locale"]', 'content', OG_LOCALE[lang]);
-    var path = location.pathname.replace(/index\.html$/, '').replace(/\/farming-guide\.html$/, '/farming-guide');
+    var path = location.pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
     if (/(^|\.)github\.io$/i.test(location.hostname) && path.indexOf('/poe2-compass/') === 0) path = path.slice('/poe2-compass'.length);
     var url = BASE + path;
     if (path === '/' || path === '') url = BASE + '/';

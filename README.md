@@ -18,20 +18,29 @@
 | `uniques-db.html` | 1.0 유니크 DB — 신규·개편·1.0.1 활성화 21종 검색·슬롯/패치 필터, 패치 변경 이력(1.0.1 Hotfix 5까지), 빌드별 추천, 가격 등급(2026-12-13 기준) |
 | `campaign-guide.html` | 캠페인 1~6막 공략 — 액트별 영구 보상 체크리스트 28항목(localStorage, 홈과 공유)·진행률, 보스 팁, 레벨링 루틴 |
 | `farming-guide.html` | 한국식 쌀먹 가이드 — 자본별 화폐 파밍 루트 12종 비교 탐색기(자본 칩·키워드 검색), 순수익·시간당 수익·ROI·손익분기 계산기와 런 기록 20건(localStorage `poe2.farm.calc.v1`·`poe2.farm.runs.v1`), 거래소 골드 수수료·가격·정산 팁, 흔한 함정 5, FAQ 6. canonical은 확장자 없는 `/farming-guide` |
+| `endgame-progression.html` | 엔드게임 진입 & 아틀라스 진행 — 캠페인 직후 10분 점검, 첫 경로석과 티어업 순서, 6·8옵션 경로석·서판 운용, 정복자·세비라, 엔드게임 전직 5~8점, 흔한 실수 7, 첫 3일 로드맵, FAQ 7. canonical `/endgame-progression` |
+| `build-mechanics-guide.html` | 전투·방어 메커니즘 해설 — 1.0 치명타 개편 이후 딜 구조(비치명타 91%), 피해 유형별 대응표, 저항·방어도·회피·ES 우선순위와 계산 예시, 보조 젬 연결 원칙, 패시브 트리 효율, 전환점 사례, 오해 5. canonical `/build-mechanics-guide` |
+| `beginner-mistakes.html` | 입문자 실수 15선 — 10초 체크리스트, 캠페인·저항·정신력·화폐·거래·빌드·엔드게임 실수 15개를 증상→원인→해결 순서로, 번외 3, FAQ 6. canonical `/beginner-mistakes` |
 | `ascendancy-trials.html` | 전직(어센던시) 시험 — 8점 로드맵, 세케마의 시련 명예·유물 세팅, 혼돈의 시련 디버프 선택, 전직 변경 |
-| `about.html` | 사이트 소개 · 데이터 기준 · 제작 방식 |
-| `privacy.html` | 개인정보처리방침(쿠키 · 로컬스토리지 · 애드센스 안내) |
-| `404.html` | GitHub Pages 404 |
+| `about.html` | 사이트 소개 · 데이터 기준 · 데이터 검증 절차 4단계 · 편집 기준 · 업데이트 이력 · 정정/문의 안내 |
+| `privacy.html` | 개인정보처리방침(로컬스토리지 저장 항목 · Google AdSense `ca-pub-8540178118395444` 쿠키와 거부 방법 · Cloudflare Pages·GitHub Pages 호스팅 접속 기록) · 최종 개정 2026-12-25 |
+| `404.html` | 404 — `noindex,follow`, 광고 스크립트·canonical 제외 |
 | `assets/site.css` | 서브페이지 공용 스타일(index.html은 자체 인라인 CSS) |
 | `assets/lang.js` | 4개 언어 런타임 — `?lang=` → localStorage → 브라우저 언어 순으로 고르고, `data-i18n*` 자리를 채우며 `html lang`·title·OG·canonical을 맞춥니다 |
 | `assets/i18n/<page>.js` | 페이지별 ko/en/ja/zh 문자열 (빌드 산출물) |
 | `assets/pob-nodes.js` | PoB2 비교기용 1.0 주요 패시브 노드 id→이름·종류(1,605개) + 클래스·전직 4개 언어 표기 (공식 1.0.0 트리 데이터에서 생성) |
 | `og.jpg` | OG/Twitter 카드 1200×630 |
 
+## 크롤러·광고 품질
+
+- 모든 페이지(404 제외)에 애드센스 로더(`ca-pub-8540178118395444`), canonical, hreflang 5종, FAQPage JSON-LD(FAQ가 있는 13페이지, 상위 8문항)가 들어 있습니다.
+- canonical·hreflang·og:url·`sitemap.xml`은 Cloudflare Pages가 실제로 서빙하는 확장자 없는 URL(`https://poe2-compass.pages.dev/<page>`)로 통일했습니다(16 URL, lastmod 2026-12-25).
+- `ads.txt`: `google.com, pub-8540178118395444, DIRECT, f08c47fec0942fa0`.
+
 ## 4개 언어
 
 - 전환: 우측 상단 `KO / EN / JA / 中文`. 선택은 `localStorage`(`poe2-lang`)에 남고 URL에는 `?lang=en` 형태로 반영됩니다.
-- 번역 범위: 내비·헤더·푸터, 30초 진단(문항·결과 카드·성장 로드맵), 직업 도감, 생존 체크리스트 28항목, 패시브 트리 뷰어 UI(단계·노드 패널·안내), 가이드 8종 본문 전체(계산기·빌드 비교기·쌀먹 가이드 UI·결과 문구 포함), about·privacy, 모든 페이지 `<meta name="description">`. 계산기·비교기 결과 문구는 페이지 안 숨김 `data-i18n` 템플릿(`POE2.t(key, vars)`)을 씁니다.
+- 번역 범위: 내비·헤더·푸터, 30초 진단(문항·결과 카드·성장 로드맵), 직업 도감, 생존 체크리스트 28항목, 패시브 트리 뷰어 UI(단계·노드 패널·안내), 가이드 13종 본문 전체(계산기·빌드 비교기·쌀먹 가이드 UI·결과 문구 포함), about·privacy, 모든 페이지 `<meta name="description">`. 계산기·비교기 결과 문구는 페이지 안 숨김 `data-i18n` 템플릿(`POE2.t(key, vars)`)을 씁니다.
 - 패시브 노드 이름은 게임 표기 그대로 영문을 쓰고, 한국어에서만 뜻풀이를 덧붙입니다.
 - `hreflang`(ko/en/ja/zh-Hans/x-default)은 모든 페이지 `<head>`와 `sitemap.xml`에 들어 있습니다.
 - 번역 원본은 `work/poe2/i18n/`(추출·검수 스크립트 포함)에서 관리하고 `work/poe2/assemble.py`가 `index.html`에 인라인합니다(미니앱은 외부 요청이 없어야 하므로).
