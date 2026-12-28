@@ -36,6 +36,8 @@
 - 모든 페이지(404 제외)에 애드센스 로더(`ca-pub-8540178118395444`), canonical, hreflang 5종, FAQPage JSON-LD(FAQ가 있는 13페이지, 상위 8문항)가 들어 있습니다.
 - canonical·hreflang·og:url·`sitemap.xml`은 Cloudflare Pages가 실제로 서빙하는 확장자 없는 URL(`https://poe2-compass.pages.dev/<page>`)로 통일했습니다(16 URL, lastmod 2026-12-25).
 - `ads.txt`: `google.com, pub-8540178118395444, DIRECT, f08c47fec0942fa0`.
+- 내부 내비게이션·본문 링크(`<a href>`)도 확장자 없는 URL(`./page`, 홈은 `./`)로 통일해 `.html` → 308 리다이렉트 홉을 없앴습니다(2026-12-28).
+- 자매 사이트 푸터(`calc-moa`, `lookoutside-map`, `trollheim-guide`, `meshkit3d`, `itdod-map`)에서 이 사이트와 장문 가이드 3편으로 연결됩니다(2026-12-28).
 
 ## 4개 언어
 
