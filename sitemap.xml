@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://poe2-compass.pages.dev/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://poe2-compass.pages.dev/?lang=ko"/>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://poe2-compass.pages.dev/starter-builds</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://poe2-compass.pages.dev/starter-builds?lang=ko"/>
@@ -25,7 +25,7 @@
   </url>
   <url>
     <loc>https://poe2-compass.pages.dev/campaign-guide</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://poe2-compass.pages.dev/campaign-guide?lang=ko"/>
@@ -36,7 +36,7 @@
   </url>
   <url>
     <loc>https://poe2-compass.pages.dev/uniques-db</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://poe2-compass.pages.dev/uniques-db?lang=ko"/>
@@ -47,7 +47,7 @@
   </url>
   <url>
     <loc>https://poe2-compass.pages.dev/ascendancy-trials</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://poe2-compass.pages.dev/ascendancy-trials?lang=ko"/>
@@ -58,7 +58,7 @@
   </url>
   <url>
     <loc>https://poe2-compass.pages.dev/spirit-guide</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://poe2-compass.pages.dev/spirit-guide?lang=ko"/>
@@ -69,7 +69,7 @@
   </url>
   <url>
     <loc>https://poe2-compass.pages.dev/act-survival</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://poe2-compass.pages.dev/act-survival?lang=ko"/>
@@ -80,7 +80,7 @@
   </url>
   <url>
     <loc>https://poe2-compass.pages.dev/currency-crafting</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://poe2-compass.pages.dev/currency-crafting?lang=ko"/>
@@ -91,7 +91,7 @@
   </url>
   <url>
     <loc>https://poe2-compass.pages.dev/defense-calculator</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://poe2-compass.pages.dev/defense-calculator?lang=ko"/>
@@ -102,7 +102,7 @@
   </url>
   <url>
     <loc>https://poe2-compass.pages.dev/pob-compare</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://poe2-compass.pages.dev/pob-compare?lang=ko"/>
@@ -113,7 +113,7 @@
   </url>
   <url>
     <loc>https://poe2-compass.pages.dev/farming-guide</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://poe2-compass.pages.dev/farming-guide?lang=ko"/>
@@ -124,7 +124,7 @@
   </url>
   <url>
     <loc>https://poe2-compass.pages.dev/endgame-progression</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://poe2-compass.pages.dev/endgame-progression?lang=ko"/>
@@ -135,7 +135,7 @@
   </url>
   <url>
     <loc>https://poe2-compass.pages.dev/build-mechanics-guide</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://poe2-compass.pages.dev/build-mechanics-guide?lang=ko"/>
@@ -146,7 +146,7 @@
   </url>
   <url>
     <loc>https://poe2-compass.pages.dev/beginner-mistakes</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://poe2-compass.pages.dev/beginner-mistakes?lang=ko"/>
@@ -157,7 +157,7 @@
   </url>
   <url>
     <loc>https://poe2-compass.pages.dev/about</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://poe2-compass.pages.dev/about?lang=ko"/>
@@ -168,7 +168,7 @@
   </url>
   <url>
     <loc>https://poe2-compass.pages.dev/privacy</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://poe2-compass.pages.dev/privacy?lang=ko"/>
