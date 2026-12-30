@@ -1,6 +1,6 @@
 # POE2 입문 나침반
 
-패스 오브 엑자일 2(1.0 / 패치 1.0.1 Hotfix 6) 입문 사이트. **한국어 · English · 日本語 · 简体中文** 4개 언어. 외부 CDN·추적 스크립트 없이 정적 파일만으로 동작합니다.
+패스 오브 엑자일 2(1.0 / 패치 1.0.1 Hotfix 7) 입문 사이트. **한국어 · English · 日本語 · 简体中文** 4개 언어. 외부 CDN·추적 스크립트 없이 정적 파일만으로 동작합니다.
 
 공개 주소: https://poe2-compass.pages.dev/
 
@@ -15,7 +15,7 @@
 | `currency-crafting.html` | 1.0 화폐·크래프팅 입문 — 오브별 1.0 효과와 캠페인 사용 순서, 아껴야 할 오브, 룬·소켓·품질·에센스, 거래소 시세 확인 |
 | `defense-calculator.html` | 저항·방어력 계산기 — 액트별 저항 페널티와 75%까지 부족 수치(입력값은 localStorage `poe2.def.v1`에 저장), 카오스 저항·방어도·회피·ES 조합 팁 |
 | `pob-compare.html` | PoB2 빌드 비교기 — Path of Building 2 공유 코드(URL-safe Base64 + zlib) 두 개를 브라우저에서만 해독해 패시브 트리 차이·스킬 보조 젬·장비 슬롯을 비교, AI 질문용 요약 프롬프트 복사. 샘플 빌드 2개 내장 |
-| `uniques-db.html` | 1.0 유니크 DB — 신규·개편·1.0.1 활성화 21종 검색·슬롯/패치 필터, 패치 변경 이력(1.0.1 Hotfix 6까지), 빌드별 추천, 가격 등급(2026-12-13 기준) |
+| `uniques-db.html` | 1.0 유니크 DB — 신규·개편·1.0.1 활성화 21종 검색·슬롯/패치 필터, 패치 변경 이력(1.0.1 Hotfix 7까지), 빌드별 추천, 가격 등급(2026-12-13 기준) |
 | `campaign-guide.html` | 캠페인 1~6막 공략 — 액트별 영구 보상 체크리스트 28항목(localStorage, 홈과 공유)·진행률, 보스 팁, 레벨링 루틴 |
 | `farming-guide.html` | 한국식 쌀먹 가이드 — 자본별 화폐 파밍 루트 12종 비교 탐색기(자본 칩·키워드 검색), 순수익·시간당 수익·ROI·손익분기 계산기와 런 기록 20건(localStorage `poe2.farm.calc.v1`·`poe2.farm.runs.v1`), 거래소 골드 수수료·가격·정산 팁, 흔한 함정 5, FAQ 6. canonical은 확장자 없는 `/farming-guide` |
 | `endgame-progression.html` | 엔드게임 진입 & 아틀라스 진행 — 캠페인 직후 10분 점검, 첫 경로석과 티어업 순서, 6·8옵션 경로석·서판 운용, 정복자·세비라, 엔드게임 전직 5~8점, 흔한 실수 7, 첫 3일 로드맵, FAQ 7. canonical `/endgame-progression` |
@@ -34,7 +34,7 @@
 ## 크롤러·광고 품질
 
 - 모든 페이지(404 제외)에 애드센스 로더(`ca-pub-8540178118395444`), canonical, hreflang 5종, FAQPage JSON-LD(FAQ가 있는 13페이지, 상위 8문항)가 들어 있습니다.
-- canonical·hreflang·og:url·`sitemap.xml`은 Cloudflare Pages가 실제로 서빙하는 확장자 없는 URL(`https://poe2-compass.pages.dev/<page>`)로 통일했습니다(16 URL, lastmod 2026-12-29).
+- canonical·hreflang·og:url·`sitemap.xml`은 Cloudflare Pages가 실제로 서빙하는 확장자 없는 URL(`https://poe2-compass.pages.dev/<page>`)로 통일했습니다(16 URL, lastmod 2026-12-30).
 - `ads.txt`: `google.com, pub-8540178118395444, DIRECT, f08c47fec0942fa0`.
 - 내부 내비게이션·본문 링크(`<a href>`)도 확장자 없는 URL(`./page`, 홈은 `./`)로 통일해 `.html` → 308 리다이렉트 홉을 없앴습니다(2026-12-28).
 - 자매 사이트 푸터(`calc-moa`, `lookoutside-map`, `trollheim-guide`, `meshkit3d`, `itdod-map`)에서 이 사이트와 장문 가이드 3편으로 연결됩니다(2026-12-28).
@@ -80,7 +80,7 @@ python3 assemble.py        # index.orig.html(원본) + web/*.css|js + 위 데이
 
 ## 원칙
 
-- 기준 패치와 기준일을 항상 표시합니다(현재 1.0.1 (Hotfix 6) / 기준일 2026-12-29).
+- 기준 패치와 기준일을 항상 표시합니다(현재 1.0.1 (Hotfix 7) / 기준일 2026-12-30).
 - 확인되지 않은 수치는 쓰지 않습니다. 트리 좌표·연결선·노드 이름은 공식 데이터, 찍는 순서는 가이드 + 최단 경로 계산이며 그 사실을 화면에 적습니다.
 - 티어리스트가 갈리면 갈린다고 적습니다.
 - `index.html`은 미니앱과 오프라인 단일 파일 실행을 함께 지원해야 하므로 **외부 리소스를 추가하지 않습니다.**
