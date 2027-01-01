@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title data-i18n="build-mechanics-guide.title">POE2 1.0 전투·방어 메커니즘 해설 — 치명타 개편 이후 딜 구조와 생존 우선순위 | POE2 입문 나침반</title>
-<meta name="description" data-i18n-content="build-mechanics-guide.desc" content="패스 오브 엑자일 2 1.0(1.0.1 Hotfix 8) 핵심 메커니즘 해설. 1.0 치명타 개편 이후 딜 구조, 피해 유형별 대응표, 저항·방어도·회피·에너지 보호막 우선순위와 계산 예시, 보조 젬 연결 원칙, 패시브 트리 효율 읽는 법, 전환점 사례.">
+<meta name="description" data-i18n-content="build-mechanics-guide.desc" content="패스 오브 엑자일 2 1.0(1.0.1 Hotfix 9) 핵심 메커니즘 해설. 1.0 치명타 개편 이후 딜 구조, 피해 유형별 대응표, 저항·방어도·회피·에너지 보호막 우선순위와 계산 예시, 보조 젬 연결 원칙, 패시브 트리 효율 읽는 법, 전환점 사례.">
 <meta name="theme-color" content="#12100d">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="google-site-verification" content="Y326fFnNPCX1C-b8WJOAD9W-u5FisNqVxiM7HN39fFc" />
@@ -26,14 +26,14 @@
 <meta property="og:locale:alternate" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="POE2 1.0 전투·방어 메커니즘 해설 — 치명타 개편 이후 딜 구조와 생존 우선순위 | POE2 입문 나침반">
-<meta name="twitter:description" content="패스 오브 엑자일 2 1.0(1.0.1 Hotfix 8) 핵심 메커니즘 해설. 1.0 치명타 개편 이후 딜 구조, 피해 유형별 대응표, 저항·방어도·회피·에너지 보호막 우선순위와 계산 예시, 보조 젬 연결 원칙, 패시브 트리 효율 읽는 법, 전환점 사례.">
+<meta name="twitter:description" content="패스 오브 엑자일 2 1.0(1.0.1 Hotfix 9) 핵심 메커니즘 해설. 1.0 치명타 개편 이후 딜 구조, 피해 유형별 대응표, 저항·방어도·회피·에너지 보호막 우선순위와 계산 예시, 보조 젬 연결 원칙, 패시브 트리 효율 읽는 법, 전환점 사례.">
 <meta name="twitter:image" content="https://poe2-compass.pages.dev/og.jpg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="POE2 입문 나침반">
 <meta property="og:title" content="POE2 1.0 전투·방어 메커니즘 해설 — 치명타 개편 이후 딜 구조와 생존 우선순위 | POE2 입문 나침반">
-<meta property="og:description" content="패스 오브 엑자일 2 1.0(1.0.1 Hotfix 8) 핵심 메커니즘 해설. 1.0 치명타 개편 이후 딜 구조, 피해 유형별 대응표, 저항·방어도·회피·에너지 보호막 우선순위와 계산 예시, 보조 젬 연결 원칙, 패시브 트리 효율 읽는 법, 전환점 사례.">
+<meta property="og:description" content="패스 오브 엑자일 2 1.0(1.0.1 Hotfix 9) 핵심 메커니즘 해설. 1.0 치명타 개편 이후 딜 구조, 피해 유형별 대응표, 저항·방어도·회피·에너지 보호막 우선순위와 계산 예시, 보조 젬 연결 원칙, 패시브 트리 효율 읽는 법, 전환점 사례.">
 <meta property="og:url" content="https://poe2-compass.pages.dev/build-mechanics-guide">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1.0에서 치명타는 왜 못 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "패시브 트리가 재구성되며 초반 치명타 확률 노드 대부분이 사라졌기 때문입니다. 치명타를 쓰려면 Hinekora's Sight(확정 치명타), Abyssus, Atsak's Sight처럼 장비에서 확률을 끌어와야 합니다. 2026-12-25 기준 비치명타 빌드 비중은 91%입니다."}}, {"@type": "Question", "name": "방어도·회피·에너지 보호막 중 무엇이 먼저인가요?", "acceptedAnswer": {"@type": "Answer", "text": "원소 저항 75%(오버캡 20~30%p) → 생명력·에너지 보호막 총량 → 방어도·회피 순입니다. 방어도는 물리 타격에만 작용하고 큰 타격일수록 효율이 떨어지며, 회피는 확률이라 뚫리면 그대로 맞습니다."}}, {"@type": "Question", "name": "보조 젬은 몇 개까지 꽂나요?", "acceptedAnswer": {"@type": "Answer", "text": "기본 2홈에서 주얼러 오브(레서·그레이터·퍼펙트)로 3·4·5홈이 됩니다. 보조 젬은 장비가 아니라 스킬 젬 자체에 꽂고, 주력 스킬 하나에 몰아주는 편이 셉니다."}}, {"@type": "Question", "name": "패시브를 잘못 찍었는데 캐릭터를 새로 만들어야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 1.0에서는 두건 쓴 자에게 골드로 패시브를 1칸씩 되돌릴 수 있고, 미가공 젬 재선택도 골드로 됩니다. 먼저 환불하세요."}}, {"@type": "Question", "name": "정신력이 부족해 보조 젬을 못 꽂는데요?", "acceptedAnswer": {"@type": "Answer", "text": "Precision·Deadly Herald처럼 정신력을 직접 쓰는 보조가 비용을 더합니다. 예약 효율을 올리거나 셉터로 최대 정신력을 늘리고, 꼭 필요한 보조만 남기세요."}}, {"@type": "Question", "name": "이 페이지의 기준 패치는?", "acceptedAnswer": {"@type": "Answer", "text": "1.0.1 (Hotfix 8) · 2026-12-31 기준입니다. 방어 공식·수치는 1.0 게임 데이터와 PoE2DB, 1.0 기준 공개 가이드를 교차 확인했고, 계산 예시는 공식을 설명하기 위한 편집 예시입니다."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1.0에서 치명타는 왜 못 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "패시브 트리가 재구성되며 초반 치명타 확률 노드 대부분이 사라졌기 때문입니다. 치명타를 쓰려면 Hinekora's Sight(확정 치명타), Abyssus, Atsak's Sight처럼 장비에서 확률을 끌어와야 합니다. 2026-12-25 기준 비치명타 빌드 비중은 91%입니다."}}, {"@type": "Question", "name": "방어도·회피·에너지 보호막 중 무엇이 먼저인가요?", "acceptedAnswer": {"@type": "Answer", "text": "원소 저항 75%(오버캡 20~30%p) → 생명력·에너지 보호막 총량 → 방어도·회피 순입니다. 방어도는 물리 타격에만 작용하고 큰 타격일수록 효율이 떨어지며, 회피는 확률이라 뚫리면 그대로 맞습니다."}}, {"@type": "Question", "name": "보조 젬은 몇 개까지 꽂나요?", "acceptedAnswer": {"@type": "Answer", "text": "기본 2홈에서 주얼러 오브(레서·그레이터·퍼펙트)로 3·4·5홈이 됩니다. 보조 젬은 장비가 아니라 스킬 젬 자체에 꽂고, 주력 스킬 하나에 몰아주는 편이 셉니다."}}, {"@type": "Question", "name": "패시브를 잘못 찍었는데 캐릭터를 새로 만들어야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 1.0에서는 두건 쓴 자에게 골드로 패시브를 1칸씩 되돌릴 수 있고, 미가공 젬 재선택도 골드로 됩니다. 먼저 환불하세요."}}, {"@type": "Question", "name": "정신력이 부족해 보조 젬을 못 꽂는데요?", "acceptedAnswer": {"@type": "Answer", "text": "Precision·Deadly Herald처럼 정신력을 직접 쓰는 보조가 비용을 더합니다. 예약 효율을 올리거나 셉터로 최대 정신력을 늘리고, 꼭 필요한 보조만 남기세요."}}, {"@type": "Question", "name": "이 페이지의 기준 패치는?", "acceptedAnswer": {"@type": "Answer", "text": "1.0.1 (Hotfix 9) · 2027-01-01 기준입니다. 방어 공식·수치는 1.0 게임 데이터와 PoE2DB, 1.0 기준 공개 가이드를 교차 확인했고, 계산 예시는 공식을 설명하기 위한 편집 예시입니다."}}]}</script>
 <script src="./assets/i18n/build-mechanics-guide.js" defer></script>
 <script src="./assets/lang.js" defer></script>
 </head>
@@ -42,7 +42,7 @@
 
 <header class="mast">
   <div class="wrap">
-    <div class="kicker"><span class="dot"></span><span data-i18n="kicker">PATH OF EXILE 2 · 패치 1.0.1 (Hotfix 8)</span>
+    <div class="kicker"><span class="dot"></span><span data-i18n="kicker">PATH OF EXILE 2 · 패치 1.0.1 (Hotfix 9)</span>
       <div class="langsw" role="group" aria-label="Language">
         <button type="button" data-lang="ko" aria-pressed="true">KO</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -55,7 +55,7 @@
     <div class="chips">
       <span class="chip" data-i18n-html="build-mechanics-guide.chip1">비치명타 빌드 <b class="num">91%</b></span>
       <span class="chip" data-i18n-html="build-mechanics-guide.chip2">저항 → 총량 → 방어도 순서</span>
-      <span class="chip hot" data-i18n-html="build-mechanics-guide.chip3">2026-12-31 기준</span>
+      <span class="chip hot" data-i18n-html="build-mechanics-guide.chip3">2027-01-01 기준</span>
     </div>
   </div>
 </header>
@@ -92,7 +92,7 @@
 <main class="wrap" id="main">
 
   <h1 data-i18n-html="bm.h11" class="page">전투·방어 메커니즘 해설 — 1.0 <em>치명타 개편 이후의 딜과 생존</em></h1>
-  <p data-i18n-html="bm.p1" class="pmeta">기준 패치 1.0.1 (Hotfix 8) · 2026-12-31 · 1.0 게임 데이터·패치노트 교차 확인</p>
+  <p data-i18n-html="bm.p1" class="pmeta">기준 패치 1.0.1 (Hotfix 9) · 2027-01-01 · 1.0 게임 데이터·패치노트 교차 확인</p>
 
   <div class="prose">
     <p data-i18n-html="bm.p2" class="lead">1.0에서 가장 크게 바뀐 것은 스킬 하나가 아니라 <b>딜이 어디서 나오고, 어떤 피해가 나를 죽이는가</b>의 구조입니다. 패시브 트리가 전면 재구성되고 초반 치명타 확률 노드 대부분이 사라졌으며, 2026-12-25 기준 래더 상위 빌드의 대부분은 치명타 없이 굴러갑니다.</p>
@@ -222,7 +222,7 @@
   <details class="faq"><summary data-i18n-html="bm.summary3">보조 젬은 몇 개까지 꽂나요?</summary><div class="a"><p data-i18n-html="bm.p25">기본 2홈에서 주얼러 오브(레서·그레이터·퍼펙트)로 3·4·5홈이 됩니다. 보조 젬은 장비가 아니라 스킬 젬 자체에 꽂고, 주력 스킬 하나에 몰아주는 편이 셉니다.</p></div></details>
   <details class="faq"><summary data-i18n-html="bm.summary4">패시브를 잘못 찍었는데 캐릭터를 새로 만들어야 하나요?</summary><div class="a"><p data-i18n-html="bm.p26">아니요. 1.0에서는 두건 쓴 자에게 골드로 패시브를 1칸씩 되돌릴 수 있고, 미가공 젬 재선택도 골드로 됩니다. 먼저 환불하세요.</p></div></details>
   <details class="faq"><summary data-i18n-html="bm.summary5">정신력이 부족해 보조 젬을 못 꽂는데요?</summary><div class="a"><p data-i18n-html="bm.p27">Precision·Deadly Herald처럼 정신력을 직접 쓰는 보조가 비용을 더합니다. 예약 효율을 올리거나 셉터로 최대 정신력을 늘리고, 꼭 필요한 보조만 남기세요.</p></div></details>
-  <details class="faq"><summary data-i18n-html="bm.summary6">이 페이지의 기준 패치는?</summary><div class="a"><p data-i18n-html="bm.p28">1.0.1 (Hotfix 8) · 2026-12-31 기준입니다. 방어 공식·수치는 1.0 게임 데이터와 PoE2DB, 1.0 기준 공개 가이드를 교차 확인했고, 계산 예시는 공식을 설명하기 위한 편집 예시입니다.</p></div></details>
+  <details class="faq"><summary data-i18n-html="bm.summary6">이 페이지의 기준 패치는?</summary><div class="a"><p data-i18n-html="bm.p28">1.0.1 (Hotfix 9) · 2027-01-01 기준입니다. 방어 공식·수치는 1.0 게임 데이터와 PoE2DB, 1.0 기준 공개 가이드를 교차 확인했고, 계산 예시는 공식을 설명하기 위한 편집 예시입니다.</p></div></details>
 <footer>
   <div class="wrap">
     <nav class="pages" aria-label="사이트 페이지" data-i18n-aria="nav.footAria">
@@ -250,15 +250,16 @@
       <a href="https://pathofexile2.com/community/post/33477" target="_blank" rel="noopener nofollow" data-i18n="build-mechanics-guide.src3">1.0.1 Hotfix 6 (GGG)</a>
       <a href="https://pathofexile2.com/community/post/33665" target="_blank" rel="noopener nofollow" data-i18n="build-mechanics-guide.src4">1.0.1 Hotfix 7 (GGG)</a>
       <a href="https://pathofexile2.com/community/post/35082" target="_blank" rel="noopener nofollow" data-i18n="build-mechanics-guide.src5">1.0.1 Hotfix 8 (GGG)</a>
-      <a href="https://poe2.mgn.gg/1-0-patch-notes" target="_blank" rel="noopener nofollow" data-i18n="build-mechanics-guide.src6">1.0 패치노트 요약</a>
-      <a href="https://poe2db.tw/" target="_blank" rel="noopener nofollow" data-i18n="build-mechanics-guide.src7">PoE2DB</a>
-      <a href="https://poe2source.com/learn/poe2/foundations/survival-resistances" target="_blank" rel="noopener nofollow" data-i18n="build-mechanics-guide.src8">Survival & resistances (PoE Source, 1.0)</a>
-      <a href="https://conquestcapped.com/guides/path-of-exile-2/defences/" target="_blank" rel="noopener nofollow" data-i18n="build-mechanics-guide.src9">Defences Explained (ConquestCapped, 1.0)</a>
-      <a href="https://mobalytics.gg/poe-2/guides/armour" target="_blank" rel="noopener nofollow" data-i18n="build-mechanics-guide.src10">Armour Explained (Mobalytics, 1.0)</a>
-      <a href="https://raiddex.com/en/path-of-exile-2/guides/defences" target="_blank" rel="noopener nofollow" data-i18n="build-mechanics-guide.src11">Armour vs Evasion vs ES (raiddex)</a>
-      <a href="https://exiledb.com/tools/spirit" target="_blank" rel="noopener nofollow" data-i18n="build-mechanics-guide.src12">정신력 점유 데이터(1.0.0)</a>
+      <a href="https://pathofexile2.com/community/post/36526" target="_blank" rel="noopener nofollow" data-i18n="build-mechanics-guide.src6">1.0.1 Hotfix 9 (GGG)</a>
+      <a href="https://poe2.mgn.gg/1-0-patch-notes" target="_blank" rel="noopener nofollow" data-i18n="build-mechanics-guide.src7">1.0 패치노트 요약</a>
+      <a href="https://poe2db.tw/" target="_blank" rel="noopener nofollow" data-i18n="build-mechanics-guide.src8">PoE2DB</a>
+      <a href="https://poe2source.com/learn/poe2/foundations/survival-resistances" target="_blank" rel="noopener nofollow" data-i18n="build-mechanics-guide.src9">Survival & resistances (PoE Source, 1.0)</a>
+      <a href="https://conquestcapped.com/guides/path-of-exile-2/defences/" target="_blank" rel="noopener nofollow" data-i18n="build-mechanics-guide.src10">Defences Explained (ConquestCapped, 1.0)</a>
+      <a href="https://mobalytics.gg/poe-2/guides/armour" target="_blank" rel="noopener nofollow" data-i18n="build-mechanics-guide.src11">Armour Explained (Mobalytics, 1.0)</a>
+      <a href="https://raiddex.com/en/path-of-exile-2/guides/defences" target="_blank" rel="noopener nofollow" data-i18n="build-mechanics-guide.src12">Armour vs Evasion vs ES (raiddex)</a>
+      <a href="https://exiledb.com/tools/spirit" target="_blank" rel="noopener nofollow" data-i18n="build-mechanics-guide.src13">정신력 점유 데이터(1.0.0)</a>
     </div>
-    <p data-i18n="build-mechanics-guide.foot">데이터 기준: 패치 1.0.1 (Hotfix 8) · 2026-12-31. 저항·방어 공식과 수치는 1.0 게임 데이터와 PoE2DB, 1.0 기준 공개 가이드(PoE Source·ConquestCapped·Mobalytics·raiddex)를 교차 확인했습니다. 계산 예시는 공개된 공식을 설명하기 위한 편집 예시이며 실제 캐릭터 수치가 아닙니다.</p>
+    <p data-i18n="build-mechanics-guide.foot">데이터 기준: 패치 1.0.1 (Hotfix 9) · 2027-01-01. 저항·방어 공식과 수치는 1.0 게임 데이터와 PoE2DB, 1.0 기준 공개 가이드(PoE Source·ConquestCapped·Mobalytics·raiddex)를 교차 확인했습니다. 계산 예시는 공개된 공식을 설명하기 위한 편집 예시이며 실제 캐릭터 수치가 아닙니다.</p>
     <p class="sig" data-i18n="foot.sig">엑자일의 정복자들 리그 · 첫 캐릭터를 위한 카드</p>
   </div>
 </footer>
